@@ -6,6 +6,7 @@ APK=${1:?usage: frames.sh <apk>}
 cd "$(dirname "$0")/.."
 COMMIT=$(git rev-parse HEAD)
 SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+AAPT=${ANDROID_SDK_ROOT:-/workspace/toolchain/android-sdk}/build-tools/34.0.0/aapt2
 DIR=/tmp/meshmesh-frames
 OUT=frames
 rm -rf "$OUT" && mkdir -p "$OUT"
@@ -41,8 +42,8 @@ cat > "$OUT/manifest.json" <<JSON
     "apk": "$(basename "$APK")",
     "apkSha256": "$SHA",
     "commit": "$COMMIT",
-    "versionName": "$(aapt2 dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")",
-    "versionCode": "$(aapt2 dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")",
+    "versionName": "$("$AAPT" dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")",
+    "versionCode": "$("$AAPT" dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")",
     "shotAt": "$(date -Iseconds)",
     "frames": $(ls "$OUT"/*.png | xargs -n1 basename | jq -R . | jq -s .)
 }

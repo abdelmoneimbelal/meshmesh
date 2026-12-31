@@ -37,6 +37,23 @@ try {
 }
 if (tagCommit !== manifest.commit) fail(`tag ${tag} points at ${tagCommit}, the frames came from ${manifest.commit}`);
 
+// The version has to be in the manifest and has to match both the tag and the apk,
+// or a build with the wrong versionCode could be published under a good tag.
+const aapt = `${process.env.ANDROID_SDK_ROOT || '/workspace/toolchain/android-sdk'}/build-tools/34.0.0/aapt2`;
+let badging = '';
+try {
+    badging = execFileSync(aapt, ['dump', 'badging', apk], { encoding: 'utf8' }).split('\n')[0];
+} catch {
+    fail(`could not read the apk's badging with ${aapt}`);
+}
+const code = /versionCode='(\d+)'/.exec(badging)?.[1];
+const name = /versionName='([^']*)'/.exec(badging)?.[1];
+if (!code || !name) fail('the apk does not declare a versionCode and versionName');
+if (!manifest.versionCode || !manifest.versionName) fail('the frames manifest has no versionCode/versionName');
+if (manifest.versionCode !== code) fail(`frames manifest says versionCode ${manifest.versionCode}, the apk says ${code}`);
+if (manifest.versionName !== name) fail(`frames manifest says versionName ${manifest.versionName}, the apk says ${name}`);
+if (!tag.replace(/^v/, '').startsWith(name)) fail(`tag ${tag} does not match versionName ${name}`);
+
 for (const frame of manifest.frames) {
     if (!fs.existsSync(`frames/${frame}`)) fail(`frame ${frame} is listed but missing`);
     const size = fs.statSync(`frames/${frame}`).size;

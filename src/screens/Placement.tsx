@@ -7,6 +7,7 @@
 import React, { useEffect, useState } from 'react';
 import { Mascot } from '../brand/mascot';
 import { AppBar, Bar, Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
+import { Player } from '../ds/player';
 import { localeOf, num, t } from '../i18n';
 import { PASSAGE_BY_ID } from '../test/questions';
 import type { Level, Question, SkillArea } from '../test/questions';
@@ -44,14 +45,9 @@ function QuestionView(props: {
             {q.audioId ? (
                 <Card>
                     <p className="m-tiny">{t('اسمع السؤال', 'Listen')}</p>
-                    <audio
-                        controls
-                        preload="auto"
-                        src={`audio/${q.audioId}.wav`}
-                        style={{ width: '100%', marginTop: 10 }}
-                        aria-label={t('تسجيل صوتي للسؤال', 'Question audio')}
-                    />
-                    <p className="m-small" style={{ marginTop: 8 }}>{t('تقدر تسمعه أكتر من مرة.', 'You can play it more than once.')}</p>
+                    <div style={{ marginTop: 10 }}>
+                        <Player src={`audio/${q.audioId}.wav`} label={t('تسجيل السؤال', 'Question audio')} />
+                    </div>
                 </Card>
             ) : null}
             {passage ? (
