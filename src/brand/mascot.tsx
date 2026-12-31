@@ -4,6 +4,40 @@
  */
 export type Mood = 'idle' | 'happy' | 'cheer' | 'sad';
 
+export const AVATAR_TINTS: { id: string; fur: string; cream: string; ear: string }[] = [
+    { id: 'ember', fur: '#F3A15C', cream: '#FCE3CB', ear: '#E08F4C' },
+    { id: 'slate', fur: '#9AA6B2', cream: '#EDF1F5', ear: '#7C8794' },
+    { id: 'mint', fur: '#7FD6B4', cream: '#E7FAF1', ear: '#5FB695' },
+    { id: 'sky', fur: '#8FB8F0', cream: '#E7F0FE', ear: '#6C97D4' },
+    { id: 'plum', fur: '#C39BE0', cream: '#F4EAFB', ear: '#A67CC6' },
+    { id: 'sand', fur: '#E3C88E', cream: '#FBF1DC', ear: '#C9AC6E' },
+];
+
+/** The mascot's face, recoloured: the same character, six coats, no emoji font involved. */
+export function Avatar(props: { id: string; size?: number; className?: string }) {
+    const size = props.size || 56;
+    const tint = AVATAR_TINTS.find((x) => x.id === props.id) || AVATAR_TINTS[0];
+    const face =
+        '<path d="M26 46 L19 12 L52 32 Z" fill="' + tint.fur + '" stroke="' + tint.fur + '" stroke-width="7" stroke-linejoin="round"/>' +
+        '<path d="M94 46 L101 12 L68 32 Z" fill="' + tint.fur + '" stroke="' + tint.fur + '" stroke-width="7" stroke-linejoin="round"/>' +
+        '<path d="M29 42 L25 23 L44 34 Z" fill="' + tint.cream + '"/>' +
+        '<path d="M91 42 L95 23 L76 34 Z" fill="' + tint.cream + '"/>' +
+        '<ellipse cx="60" cy="64" rx="41" ry="37" fill="' + tint.fur + '"/>' +
+        '<ellipse cx="60" cy="77" rx="20" ry="14" fill="' + tint.cream + '"/>' +
+        '<circle cx="46" cy="62" r="5.4" fill="#3B2417"/><circle cx="74" cy="62" r="5.4" fill="#3B2417"/>' +
+        '<circle cx="47.8" cy="60" r="1.7" fill="#fff"/><circle cx="75.8" cy="60" r="1.7" fill="#fff"/>' +
+        '<path d="M56.5 72 h7 l-3.5 4.2 z" fill="#C9603C"/>' +
+        '<path d="M60 76 v4 M60 80 q-6 5 -11 1 M60 80 q6 5 11 1" fill="none" stroke="#8A5330" stroke-width="2.6" stroke-linecap="round"/>';
+    return (
+        <span
+            className={props.className}
+            style={{ display: 'inline-grid', placeItems: 'center', width: size, height: size, borderRadius: size * 0.28, background: 'color-mix(in srgb, ' + tint.fur + ' 18%, var(--m-surface))', overflow: 'hidden' }}
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: '<svg viewBox="10 8 100 92" width="' + size + '" height="' + size + '">' + face + '</svg>' }}
+        />
+    );
+}
+
 const BASE =
     '<path d="M96 92 q16 2 12 -16 q-2 -8 -8 -6" fill="none" stroke="#E08F4C" stroke-width="9" stroke-linecap="round"/>' +
     '<path d="M26 46 L19 12 L52 32 Z" fill="#F3A15C" stroke="#F3A15C" stroke-width="7" stroke-linejoin="round"/>' +

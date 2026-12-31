@@ -18,7 +18,7 @@ WORK=$ROOT/android/build
 echo "== web bundle"
 cd "$ROOT"
 $ES src/main.tsx --bundle --outfile="$ROOT/android/assets/www/app.js" --minify --format=iife \
-  --jsx=automatic --target=es2018 --define:process.env.NODE_ENV='"production"' \
+  --jsx=automatic --target=es2018 --define:process.env.NODE_ENV='"production"' --define:__APP_VERSION__="\"$VN\"" \
   --loader:.woff2=dataurl
 
 cd "$ROOT/android"

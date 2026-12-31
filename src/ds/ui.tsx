@@ -85,17 +85,19 @@ export function Ring(props: { value: number; max: number; size?: number; label?:
     return (
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
             <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--m-surface-2)" strokeWidth="7" />
-            <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={r}
-                fill="none"
-                stroke="var(--m-brand)"
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeDasharray={`${c * pct} ${c}`}
-                transform={`rotate(-90 ${size / 2} ${size / 2})`}
-            />
+            {pct > 0 ? (
+                <circle
+                    cx={size / 2}
+                    cy={size / 2}
+                    r={r}
+                    fill="none"
+                    stroke="var(--m-brand)"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeDasharray={`${c * pct} ${c}`}
+                    transform={`rotate(-90 ${size / 2} ${size / 2})`}
+                />
+            ) : null}
             {props.label ? (
                 <text x="50%" y="53%" textAnchor="middle" dominantBaseline="middle" className="m-ring-text" fill="var(--m-ink)">
                     {props.label}

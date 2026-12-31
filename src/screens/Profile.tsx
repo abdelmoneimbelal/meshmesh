@@ -1,53 +1,162 @@
-import React from 'react';
-import { Mascot } from '../brand/mascot';
+import React, { useState } from 'react';
+import { Avatar } from '../brand/mascot';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
-import { t, useLang } from '../i18n';
-import { useTheme } from '../i18n/theme';
+import { t } from '../i18n';
+import { AVATARS, GOALS, NAME_MAX, PURPOSES, SKILLS, validName } from '../store/profile';
+import type { Cefr, Profile as ProfileModel, Purpose, Skill } from '../store/profile';
 import type { Route } from '../nav/tabbar';
 
-export function Profile(props: { onGo: (r: Route) => void }) {
-    const lang = useLang();
-    const theme = useTheme();
+const PURPOSE_LABEL: Record<Purpose, [string, string]> = {
+    work: ['الشغل', 'Work'],
+    travel: ['السفر', 'Travel'],
+    study: ['الدراسة', 'Study'],
+    interviews: ['الانترفيوهات', 'Interviews'],
+    daily: ['الكلام اليومي', 'Everyday talk'],
+    media: ['أفلام ومسلسلات', 'Films and series'],
+};
+const SKILL_LABEL: Record<Skill, [string, string]> = {
+    speaking: ['الكلام', 'Speaking'],
+    listening: ['الاستماع', 'Listening'],
+    reading: ['القراءة', 'Reading'],
+    writing: ['الكتابة', 'Writing'],
+    vocabulary: ['الكلمات', 'Vocabulary'],
+    grammar: ['القواعد', 'Grammar'],
+};
+const LEVELS: Cefr[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileModel) => void; onGo: (r: Route) => void }) {
+    const [editing, setEditing] = useState(false);
+    const [draft, setDraft] = useState<ProfileModel>(props.profile);
+    const p = editing ? draft : props.profile;
+    const nameOk = validName(draft.displayName);
+
+    const save = () => {
+        props.onSave({ ...draft, displayName: draft.displayName.trim() });
+        setEditing(false);
+    };
+
     return (
         <Screen>
-            <div>
-                <p className="m-tiny">{t('بياناتك', 'Your details')}</p>
-                <h1 className="m-display">{t('حسابي', 'Profile')}</h1>
+            <div className="m-spread">
+                <div>
+                    <p className="m-tiny">{t('بياناتك', 'Your details')}</p>
+                    <h1 className="m-display">{t('حسابي', 'Profile')}</h1>
+                </div>
+                <Button variant={editing ? 'quiet' : 'ghost'} onClick={() => { setDraft(props.profile); setEditing(!editing); }}>
+                    {editing ? t('إلغاء', 'Cancel') : t('تعديل', 'Edit')}
+                </Button>
             </div>
 
             <Card>
                 <div className="m-row" style={{ gap: 14 }}>
-                    <Mascot mood="happy" size={72} />
+                    <Avatar id={p.avatar} size={64} />
                     <div className="m-grow">
-                        <h3 className="m-head">{t('ضيف في مشمش', 'Guest on Meshmesh')}</h3>
+                        <h3 className="m-head">{p.displayName}</h3>
                         <p className="m-small" style={{ marginTop: 4 }}>
-                            {t('الحساب والتزامن بين الأجهزة هييجوا في مرحلة جاية. بياناتك دلوقتي على الموبايل بس.', 'Accounts and sync arrive in a later phase. For now your data stays on this phone.')}
+                            {p.cefrLevel ? t(`المستوى ${p.cefrLevel} · البداية`, `Level ${p.cefrLevel} · starting point`) : t('المستوى لسه مش معروف', 'Level not set yet')}
                         </p>
                     </div>
                 </div>
             </Card>
 
-            <Card>
-                <div className="m-stack">
-                    <div className="m-spread">
-                        <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('لغة الواجهة', 'Interface language')}</span>
-                        <Chip brand>{lang === 'ar' ? t('العربية', 'Arabic') : t('English', 'English')}</Chip>
+            {editing ? (
+                <Card>
+                    <div className="m-stack">
+                        <div className="m-field">
+                            <span className="m-tiny">{t('الاسم', 'Name')}</span>
+                            <input className="m-input" value={draft.displayName} maxLength={NAME_MAX} onChange={(e) => setDraft({ ...draft, displayName: e.target.value })} />
+                            {!nameOk ? <span style={{ color: 'var(--m-danger)', fontSize: 'var(--m-small)' }}>{t(`الاسم لازم يكون من حرف لـ ${NAME_MAX}`, `The name must be 1 to ${NAME_MAX} characters`)}</span> : null}
+                        </div>
+                        <div>
+                            <p className="m-tiny">{t('الشكل', 'Avatar')}</p>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginTop: 8 }}>
+                                {AVATARS.map((a) => (
+                                    <button key={a} type="button" aria-pressed={draft.avatar === a} aria-label={a} onClick={() => setDraft({ ...draft, avatar: a })}
+                                        style={{ display: 'grid', placeItems: 'center', minHeight: 54, borderRadius: 'var(--m-r-md)', cursor: 'pointer', border: `1px solid ${draft.avatar === a ? 'var(--m-brand)' : 'var(--m-line)'}`, background: draft.avatar === a ? 'var(--m-brand-soft)' : 'var(--m-surface)' }}>
+                                        <Avatar id={a} size={40} />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        <div>
+                            <p className="m-tiny">{t('الهدف', 'Purpose')}</p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                                {PURPOSES.map((x) => {
+                                    const on = draft.purposes.includes(x);
+                                    return (
+                                        <button key={x} type="button" aria-pressed={on} onClick={() => setDraft({ ...draft, purposes: on ? draft.purposes.filter((y) => y !== x) : [...draft.purposes, x] })}
+                                            className={`m-chip${on ? ' m-chip-brand' : ''}`} style={{ cursor: 'pointer', border: 0, font: 'inherit' }}>
+                                            {t(...PURPOSE_LABEL[x])}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        <div>
+                            <p className="m-tiny">{t('المهارات', 'Skills')}</p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                                {SKILLS.map((x) => {
+                                    const on = draft.skills.includes(x);
+                                    return (
+                                        <button key={x} type="button" aria-pressed={on} onClick={() => setDraft({ ...draft, skills: on ? draft.skills.filter((y) => y !== x) : [...draft.skills, x] })}
+                                            className={`m-chip${on ? ' m-chip-brand' : ''}`} style={{ cursor: 'pointer', border: 0, font: 'inherit' }}>
+                                            {t(...SKILL_LABEL[x])}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        <div>
+                            <p className="m-tiny">{t('المستوى', 'Level')}</p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                                {LEVELS.map((l) => (
+                                    <button key={l} type="button" aria-pressed={draft.cefrLevel === l} onClick={() => setDraft({ ...draft, cefrLevel: draft.cefrLevel === l ? null : l })}
+                                        className={`m-chip${draft.cefrLevel === l ? ' m-chip-brand' : ''}`} style={{ cursor: 'pointer', border: 0, font: 'inherit' }}>
+                                        {l}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        <div>
+                            <p className="m-tiny">{t('الوقت اليومي', 'Daily goal')}</p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                                {GOALS.map((g) => (
+                                    <button key={g} type="button" aria-pressed={draft.dailyGoalMinutes === g} onClick={() => setDraft({ ...draft, dailyGoalMinutes: g })}
+                                        className={`m-chip${draft.dailyGoalMinutes === g ? ' m-chip-brand' : ''}`} style={{ cursor: 'pointer', border: 0, font: 'inherit' }}>
+                                        {g} {t('دقيقة', 'min')}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
                     </div>
-                    <div className="m-spread">
-                        <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('المظهر', 'Theme')}</span>
-                        <Chip>{theme === 'system' ? t('جهازك', 'System') : theme === 'dark' ? t('داكن', 'Dark') : t('فاتح', 'Light')}</Chip>
+                    <div style={{ marginTop: 16 }}>
+                        <Button block variant="brand" disabled={!nameOk} onClick={save}>{t('احفظ', 'Save')}</Button>
                     </div>
-                    <div className="m-spread">
-                        <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('لغة التعلّم', 'Learning language')}</span>
-                        <Chip>English</Chip>
-                    </div>
-                </div>
-                <div style={{ marginTop: 14 }}>
-                    <Button block variant="quiet" onClick={() => props.onGo('settings')}>{t('افتح الإعدادات', 'Open settings')}</Button>
-                </div>
-            </Card>
-
-            <Note>{t('لغة الواجهة مستقلة عن لغة التعلّم: تقدر تقرا التطبيق بالعربي وتتعلم إنجليزي.', 'The interface language is independent of the learning language: Arabic UI, English learning.')}</Note>
+                </Card>
+            ) : (
+                <>
+                    <Card>
+                        <div className="m-stack">
+                            <div className="m-spread">
+                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('هدفك', 'Your purpose')}</span>
+                                <span className="m-small">{p.purposes.map((x) => t(...PURPOSE_LABEL[x])).join(' · ') || t('مش محدد', 'Not set')}</span>
+                            </div>
+                            <div className="m-spread">
+                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('المهارات', 'Skills')}</span>
+                                <span className="m-small">{p.skills.map((x) => t(...SKILL_LABEL[x])).join(' · ') || t('مش محدد', 'Not set')}</span>
+                            </div>
+                            <div className="m-spread">
+                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('الوقت اليومي', 'Daily goal')}</span>
+                                <Chip brand>{p.dailyGoalMinutes} {t('دقيقة', 'min')}</Chip>
+                            </div>
+                        </div>
+                        <div style={{ marginTop: 14 }}>
+                            <Button block variant="quiet" onClick={() => props.onGo('settings')}>{t('افتح الإعدادات', 'Open settings')}</Button>
+                        </div>
+                    </Card>
+                    <Note>{t('كل ده متخزن على الموبايل بس. مفيش حساب ولا إيميل ولا سيرفر.', 'All of this lives on this phone. No account, no email, no server.')}</Note>
+                </>
+            )}
         </Screen>
     );
 }

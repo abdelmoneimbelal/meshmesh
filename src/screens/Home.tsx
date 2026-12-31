@@ -4,15 +4,18 @@ import { Button, Card, Chip, Empty, Note, Screen } from '../ds/ui';
 import { t } from '../i18n';
 import type { Route } from '../nav/tabbar';
 
-export function Home(props: { onGo: (r: Route) => void }) {
+import type { Profile as ProfileModel } from '../store/profile';
+
+export function Home(props: { profile: ProfileModel; onGo: (r: Route) => void }) {
     const hour = new Date().getHours();
     const hello = hour >= 5 && hour < 12 ? t('صباح الخير', 'Good morning') : t('مساء الخير', 'Good evening');
+    const first = props.profile.displayName.split(' ')[0];
     return (
         <Screen>
             <div className="m-spread">
                 <div>
                     <p className="m-tiny">{hello}</p>
-                    <h1 className="m-display">{t('مشمش', 'Meshmesh')}</h1>
+                    <h1 className="m-display">{t(`أهلاً ${first}`, `Hi ${first}`)}</h1>
                 </div>
                 <button type="button" className="m-icon-btn" aria-label={t('الإعدادات', 'Settings')} onClick={() => props.onGo('settings')}>
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">

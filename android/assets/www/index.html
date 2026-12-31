@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
     <meta name="theme-color" content="#faf9f6">
     <title>Meshmesh</title>
+    <script>
+        /* Theme and direction are set before the bundle runs, so the first paint is right. */
+        try {
+            var th = localStorage.getItem('meshmesh:theme.v1');
+            if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
+            var lg = localStorage.getItem('meshmesh:lang.v1');
+            if (lg === 'en' || lg === 'ar') { document.documentElement.lang = lg; document.documentElement.dir = lg === 'en' ? 'ltr' : 'rtl'; }
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="app.css">
 </head>
 <body>
