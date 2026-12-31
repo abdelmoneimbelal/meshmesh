@@ -158,7 +158,7 @@ export function Review(props: { level: Cefr; onBack: () => void }) {
                             : t('مفيش مستحق النهاردة. تقدر تراجع المحفوظة أو الصعبة.', 'Nothing is due today. You can review your saved or difficult words.')}
                     </p>
                     <div className="m-stack" style={{ marginTop: 12 }}>
-                        <Button variant="brand" block onClick={() => start('due')}>{t('ابدأ مراجعة المستحق', 'Start the due review')}</Button>
+                        <Button variant="solid" block onClick={() => start('due')}>{t('ابدأ مراجعة المستحق', 'Start the due review')}</Button>
                         <Button block variant="quiet" onClick={() => start('saved')}>{t(`راجع المحفوظة (${stats.saved})`, `Review saved (${stats.saved})`)}</Button>
                         <Button block variant="quiet" onClick={() => start('difficult')}>{t(`راجع الصعبة (${stats.difficult})`, `Review difficult (${stats.difficult})`)}</Button>
                     </div>
