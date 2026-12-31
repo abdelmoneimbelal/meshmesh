@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, Chip, Note, Seg, Screen, Button } from '../ds/ui';
+import { AppBar, Card, Chip, Note, Seg, Screen, Button } from '../ds/ui';
 import { t, setLang, useLang } from '../i18n';
 import type { Lang } from '../i18n';
 import { setTheme, useTheme } from '../i18n/theme';
@@ -45,14 +45,7 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
 
     return (
         <Screen>
-            <div className="m-row">
-                <button type="button" className="m-icon-btn" aria-label={t('رجوع', 'Back')} onClick={props.onBack}>
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </button>
-                <h1 className="m-title">{t('الإعدادات', 'Settings')}</h1>
-            </div>
+            <AppBar title={t('الإعدادات', 'Settings')} onBack={props.onBack} backLabel={t('رجوع', 'Back')} />
 
             <Card>
                 <p className="m-tiny">{t('لغة الواجهة', 'Interface language')}</p>

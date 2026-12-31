@@ -59,11 +59,19 @@ export function Chip(props: { children: React.ReactNode; brand?: boolean }) {
 export function Seg<T extends string>(props: { value: T; options: { key: T; label: string }[]; onPick: (key: T) => void }) {
     return (
         <div className="m-seg" role="group">
-            {props.options.map((o) => (
-                <button key={o.key} type="button" className="m-seg-item" aria-pressed={props.value === o.key} onClick={() => props.onPick(o.key)}>
-                    {o.label}
-                </button>
-            ))}
+            {props.options.map((o) => {
+                const on = props.value === o.key;
+                return (
+                    <button key={o.key} type="button" className="m-seg-item" aria-pressed={on} onClick={() => props.onPick(o.key)}>
+                        {on ? (
+                            <svg className="m-seg-check" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        ) : null}
+                        {o.label}
+                    </button>
+                );
+            })}
         </div>
     );
 }
@@ -147,6 +155,43 @@ export function ErrorNote(props: { children: React.ReactNode }) {
 
 export function Note(props: { children: React.ReactNode }) {
     return <div className="m-note">{props.children}</div>;
+}
+
+/** The one back control. Same place, same shape, both directions. */
+export function BackButton(props: { label: string; onClick: () => void }) {
+    return (
+        <button type="button" className="m-icon-btn m-back" aria-label={props.label} onClick={props.onClick}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+        </button>
+    );
+}
+
+/** A screen header: back on the inline start, title filling the rest. */
+export function AppBar(props: { title: string; onBack?: () => void; backLabel: string; right?: React.ReactNode }) {
+    return (
+        <div className="m-appbar">
+            {props.onBack ? <BackButton label={props.backLabel} onClick={props.onBack} /> : null}
+            <h1 className="m-title m-appbar-title">{props.title}</h1>
+            {props.right || null}
+        </div>
+    );
+}
+
+/**
+ * Sticky action footer. Reserves its own height in the flow so nothing can end
+ * underneath it, and floats above the nav (or sits on the bottom edge alone).
+ */
+export function Footer(props: { children: React.ReactNode; solo?: boolean }) {
+    return (
+        <>
+            <div className="m-footer-space" aria-hidden="true" />
+            <div className={`m-footer${props.solo ? ' m-footer-solo' : ''}`}>
+                <div className="m-footer-row">{props.children}</div>
+            </div>
+        </>
+    );
 }
 
 export function Splash(props: { mark: React.ReactNode; name: string; tagline: string }) {

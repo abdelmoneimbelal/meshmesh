@@ -1,21 +1,25 @@
 import React from 'react';
 import { Mascot } from '../brand/mascot';
 import { Button, Card, Chip, Empty, Note, Screen } from '../ds/ui';
-import { t } from '../i18n';
+import { greetingWithName, num, t } from '../i18n';
 import type { Route } from '../nav/tabbar';
+import type { Level } from '../test/questions';
+import { TEST_LENGTH } from '../test/engine';
 
 import type { Profile as ProfileModel } from '../store/profile';
 
-export function Home(props: { profile: ProfileModel; onGo: (r: Route) => void }) {
+export function Home(props: { profile: ProfileModel; onGo: (r: Route) => void; bestLevel?: Level | null }) {
     const hour = new Date().getHours();
     const hello = hour >= 5 && hour < 12 ? t('صباح الخير', 'Good morning') : t('مساء الخير', 'Good evening');
-    const first = props.profile.displayName.split(' ')[0];
+    // A name from another script stays in its own run, so nothing reshapes it.
+    const greet = greetingWithName(props.profile.displayName);
     return (
         <Screen>
             <div className="m-spread">
-                <div>
+                <div className="m-grow">
                     <p className="m-tiny">{hello}</p>
-                    <h1 className="m-display">{t(`أهلاً ${first}`, `Hi ${first}`)}</h1>
+                    <h1 className="m-display">{greet.line}</h1>
+                    {greet.name ? <p className="m-body" style={{ marginTop: 2 }}><bdi dir="auto">{greet.name}</bdi></p> : null}
                 </div>
                 <button type="button" className="m-icon-btn" aria-label={t('الإعدادات', 'Settings')} onClick={() => props.onGo('settings')}>
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -46,12 +50,30 @@ export function Home(props: { profile: ProfileModel; onGo: (r: Route) => void })
 
             <Card>
                 <div className="m-spread" style={{ marginBottom: 10 }}>
+                    <h3 className="m-head">{t('اختبار تحديد المستوى', 'Placement test')}</h3>
+                    {props.bestLevel ? <Chip brand>{props.bestLevel}</Chip> : <Chip>{t('لسه معملتهوش', 'Not taken yet')}</Chip>}
+                </div>
+                <p className="m-small" style={{ marginBottom: 12 }}>
+                    {props.bestLevel
+                        ? t('آخر نتيجة محفوظة عندك. تقدر تعيده في أي وقت، والنتايج القديمة بتفضل.', 'Your saved result. You can retake it any time and the older results stay.')
+                        : t(
+                              `${num(TEST_LENGTH)} سؤال في الكلمات والقواعد والقراءة والاستماع، من غير نت، والنتيجة بتتحفظ على الموبايل.`,
+                              `${TEST_LENGTH} questions on vocabulary, grammar, reading and listening, offline, saved on this phone.`
+                          )}
+                </p>
+                <Button block variant="brand" onClick={() => props.onGo('placement')}>
+                    {props.bestLevel ? t('افتح نتيجتك', 'Open your result') : t('ابدأ الاختبار', 'Start the test')}
+                </Button>
+            </Card>
+
+            <Card>
+                <div className="m-spread" style={{ marginBottom: 10 }}>
                     <h3 className="m-head">{t('يومك', 'Your day')}</h3>
                     <Chip>{t('لسه فاضي', 'Nothing yet')}</Chip>
                 </div>
                 <Empty
                     title={t('مفيش درس النهاردة', 'No lesson today')}
-                    line={t('المحتوى التعليمي بيتبني في مرحلة جاية. الشاشة دي هتعرض درسك اليومي أول ما يوصل.', 'The learning content arrives in a later phase. This card will hold your daily lesson once it does.')}
+                    line={t('الدروس بتيجي في مرحلة جاية. الشاشة دي هتعرض درسك اليومي أول ما يوصل.', 'Lessons arrive in a later phase. This card will hold your daily lesson once they do.')}
                 />
             </Card>
 
@@ -76,7 +98,7 @@ export function Home(props: { profile: ProfileModel; onGo: (r: Route) => void })
                 </Card>
             </div>
 
-            <Note>{t('دي نسخة الأساس: الهوية والتصميم والتنقل. الدروس والمحتوى والذكاء الاصطناعي مش جزء من المرحلة دي.', 'This is the foundation build: identity, design system and navigation. Lessons, content and AI are not part of this phase.')}</Note>
+            <Note>{t('الاختبار شغال بالكامل من غير نت. الدروس والمحتوى اليومي والذكاء الاصطناعي لسه مش جزء من النسخة دي.', 'The test runs fully offline. Lessons, daily content and AI are not part of this build yet.')}</Note>
         </Screen>
     );
 }

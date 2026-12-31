@@ -1,0 +1,135 @@
+{
+  "id": "fixture-attempt",
+  "testVersion": 1,
+  "seed": "fixture-seed-3",
+  "selfLevel": "A2",
+  "startedAt": "2026-01-01T10:00:00.000Z",
+  "answers": [
+    {
+      "qid": "v-a2-01",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "v-a1-02",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "v-a2-02",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "v-a2-03",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "v-a1-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "v-b1-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "v-b1-02",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "g-a2-02",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "g-a2-03",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "g-b1-01",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "f-a2-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "g-b1-02",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "f-b1-01",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "g-b1-03",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "c-b1-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "c-b1-02",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "c-a2-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "r-b1-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "r-b1-02",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "r-a2-02",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "r-a2-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "l-b1-02",
+      "given": 99,
+      "correct": false
+    },
+    {
+      "qid": "l-b1-01",
+      "given": 0,
+      "correct": true
+    },
+    {
+      "qid": "l-b2-01",
+      "given": 0,
+      "correct": true
+    }
+  ],
+  "last": {
+    "id": "l-b2-02",
+    "type": "listening",
+    "level": "B2",
+    "skill": "listening"
+  }
+}

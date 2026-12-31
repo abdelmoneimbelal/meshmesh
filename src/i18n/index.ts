@@ -61,3 +61,41 @@ export function useLang(): Lang {
     }, []);
     return snap;
 }
+
+/**
+ * A greeting that survives a name from another script. An Arabic name inside an
+ * English line breaks its own shaping ("Hi معـنم"), so the name is only dropped
+ * into the sentence when it shares the interface's script; otherwise the
+ * greeting stays neutral and the name is shown on its own line.
+ */
+const ARABIC = /[\u0600-\u06FF]/;
+
+export function scriptOf(value: string): 'ar' | 'latin' | 'other' {
+    if (ARABIC.test(value)) return 'ar';
+    if (/[A-Za-z]/.test(value)) return 'latin';
+    return 'other';
+}
+
+/** Digits in the script of the interface language. */
+export function num(value: number | string, lang: Lang = current): string {
+    const digits = '٠١٢٣٤٥٦٧٨٩';
+    const text = String(value);
+    return lang === 'ar' ? text.replace(/[0-9]/g, (d) => digits[Number(d)]) : text;
+}
+
+/** The date locale that matches the interface language. */
+export function localeOf(lang: Lang = current): string {
+    return lang === 'ar' ? 'ar-EG' : 'en-GB';
+}
+
+export function firstNameOf(displayName: string): string {
+    return displayName.trim().split(/\s+/)[0] || '';
+}
+
+export function greetingWithName(displayName: string, lang: Lang = current): { line: string; name: string } {
+    const first = firstNameOf(displayName);
+    const sameScript = scriptOf(first) === (lang === 'ar' ? 'ar' : 'latin');
+    if (!first) return { line: t('أهلاً بيك', 'Welcome back'), name: '' };
+    if (!sameScript) return { line: t('أهلاً بيك', 'Welcome back'), name: first };
+    return { line: t(`أهلاً ${first}`, `Hi ${first}`), name: '' };
+}

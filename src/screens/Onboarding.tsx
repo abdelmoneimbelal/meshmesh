@@ -4,7 +4,7 @@
  */
 import React, { useState } from 'react';
 import { Avatar, Mascot } from '../brand/mascot';
-import { Button, Card, Chip, Note, Screen } from '../ds/ui';
+import { BackButton, Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
 import { t } from '../i18n';
 import { AVATARS, GOALS, NAME_MAX, PURPOSES, SKILLS, validName } from '../store/profile';
 import type { Cefr, Draft, Purpose, Skill } from '../store/profile';
@@ -13,7 +13,7 @@ const LABELS: Record<Purpose, [string, string]> = {
     work: ['الشغل', 'Work'],
     travel: ['السفر', 'Travel'],
     study: ['الدراسة', 'Study'],
-    interviews: ['الانترفيوهات', 'Interviews'],
+    interviews: ['مقابلات عمل', 'Job interviews'],
     daily: ['الكلام اليومي', 'Everyday talk'],
     media: ['أفلام ومسلسلات', 'Films and series'],
 };
@@ -67,15 +67,7 @@ export function Onboarding(props: {
         </div>
     );
 
-    const back = step > 0 ? (
-        <button type="button" className="m-icon-btn" aria-label={t('رجوع', 'Back')} onClick={() => go(step - 1)}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        </button>
-    ) : (
-        <span style={{ width: 42 }} />
-    );
+    const back = step > 0 ? <BackButton label={t('رجوع', 'Back')} onClick={() => go(step - 1)} /> : <span style={{ width: 42 }} />;
 
     const head = (title: string, lead?: string) => (
         <>
@@ -104,7 +96,7 @@ export function Onboarding(props: {
                     </div>
                 </Card>
                 {props.recovered ? <Note>{t('كانت فيه بيانات قديمة بايظة، شلناها على جنب وبدأنا نضيف.', 'Some old data was unreadable, so it was set aside and we started clean.')}</Note> : null}
-                <Button block variant="brand" onClick={() => go(1)}>{t('يلا بينا', "Let's go")}</Button>
+                <Footer solo><Button variant="brand" onClick={() => go(1)}>{t('يلا بينا', "Let's go")}</Button></Footer>
             </Screen>
         );
     }
@@ -150,7 +142,7 @@ export function Onboarding(props: {
                         ))}
                     </div>
                 </Card>
-                <Button block variant="brand" disabled={!validName(d.displayName)} onClick={() => go(2)}>{t('التالي', 'Next')}</Button>
+                <Footer solo><Button variant="brand" disabled={!validName(d.displayName)} onClick={() => go(2)}>{t('التالي', 'Next')}</Button></Footer>
             </Screen>
         );
     }
@@ -185,7 +177,7 @@ export function Onboarding(props: {
                         );
                     })}
                 </div>
-                <Button block variant="brand" disabled={d.purposes.length === 0} onClick={() => go(3)}>{t('التالي', 'Next')}</Button>
+                <Footer solo><Button variant="brand" disabled={d.purposes.length === 0} onClick={() => go(3)}>{t('التالي', 'Next')}</Button></Footer>
             </Screen>
         );
     }
@@ -220,7 +212,7 @@ export function Onboarding(props: {
                         );
                     })}
                 </div>
-                <Button block variant="brand" disabled={d.skills.length === 0} onClick={() => go(4)}>{t('التالي', 'Next')}</Button>
+                <Footer solo><Button variant="brand" disabled={d.skills.length === 0} onClick={() => go(4)}>{t('التالي', 'Next')}</Button></Footer>
             </Screen>
         );
     }
@@ -266,7 +258,7 @@ export function Onboarding(props: {
                         {t('مش عارف · سيبها عليّا', "I don't know yet")}
                     </button>
                 </div>
-                <Button block variant="brand" onClick={() => go(5)}>{t('التالي', 'Next')}</Button>
+                <Footer solo><Button variant="brand" onClick={() => go(5)}>{t('التالي', 'Next')}</Button></Footer>
             </Screen>
         );
     }
@@ -299,14 +291,14 @@ export function Onboarding(props: {
                         </button>
                     ))}
                 </div>
-                <Button block variant="brand" onClick={() => go(6)}>{t('التالي', 'Next')}</Button>
+                <Footer solo><Button variant="brand" onClick={() => go(6)}>{t('التالي', 'Next')}</Button></Footer>
             </Screen>
         );
     }
 
     const toggles: { key: 'soundEffects' | 'reminders' | 'reduceMotion' | 'largeText'; ar: string; en: string; noteAr?: string; noteEn?: string }[] = [
         { key: 'soundEffects', ar: 'أصوات', en: 'Sound effects' },
-        { key: 'reminders', ar: 'تذكير يومي', en: 'Daily reminder', noteAr: 'مش متاح على الويب في النسخة دي', noteEn: 'not available on this build' },
+        { key: 'reminders', ar: 'تذكير يومي', en: 'Daily reminder', noteAr: 'مش متاح في النسخة دي', noteEn: 'not available on this build' },
         { key: 'reduceMotion', ar: 'تقليل الحركة', en: 'Reduce motion' },
         { key: 'largeText', ar: 'خط أكبر', en: 'Larger text' },
     ];
@@ -369,7 +361,7 @@ export function Onboarding(props: {
                     </div>
                 </div>
             </Card>
-            <Button block variant="brand" onClick={() => props.onDone({ ...d, step: 6 })}>{t('خلّصنا', 'Finish')}</Button>
+            <Footer solo><Button variant="brand" onClick={() => props.onDone({ ...d, step: 6 })}>{t('خلّصنا', 'Finish')}</Button></Footer>
         </Screen>
     );
 }

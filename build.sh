@@ -15,6 +15,8 @@ KP=$ROOT/keys/meshmesh-release.pass
 OUT=${MESH_OUT:-/downloads/Meshmesh_${VN}.apk}
 WORK=$ROOT/android/build
 
+echo "== audio"
+cd "$ROOT" && node scripts/audio-manifest.mjs
 echo "== web bundle"
 cd "$ROOT"
 $ES src/main.tsx --bundle --outfile="$ROOT/android/assets/www/app.js" --minify --format=iife \

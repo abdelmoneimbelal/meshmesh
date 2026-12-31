@@ -10,8 +10,11 @@ import { Learn, Practice, Progress } from './screens/Simple';
 import { Profile } from './screens/Profile';
 import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
+import { Placement } from './screens/Placement';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
+import { loadAttempts, loadInProgress } from './store/attempts';
+import type { Attempt, InProgress } from './store/attempts';
 
 export function App() {
     useLang();
@@ -21,6 +24,8 @@ export function App() {
     const [recovered, setRecovered] = useState(false);
     const [ready, setReady] = useState(false);
     const [route, setRoute] = useState<Route>('home');
+    const [attempts, setAttempts] = useState<Attempt[]>([]);
+    const [inProgress, setInProgress] = useState<InProgress | null>(null);
 
     useEffect(() => {
         initLang();
@@ -33,6 +38,8 @@ export function App() {
             const resumed = loadDraft();
             setDraft(resumed.value || emptyDraft(initLang()));
         }
+        setAttempts(loadAttempts().value || []);
+        setInProgress(loadInProgress().value);
         setReady(true);
         const id = window.setTimeout(() => setBooted(true), 700);
         return () => window.clearTimeout(id);
@@ -79,18 +86,32 @@ export function App() {
                 return <Learn />;
             case 'practice':
                 return <Practice />;
-            case 'progress':
-                return <Progress />;
             case 'profile':
-                return <Profile profile={profile} onSave={save} onGo={go} />;
+                return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
                 return <Settings profile={profile} onSave={save} onBack={() => go('profile')} onGo={go} />;
+            case 'placement':
+                return (
+                    <Placement
+                        profile={profile}
+                        attempts={attempts}
+                        onAttempts={(list) => {
+                            setAttempts(list);
+                            setInProgress(loadInProgress().value);
+                        }}
+                        onAdoptLevel={(level) => setProfile(saveProfile({ ...profile, cefrLevel: level }))}
+                        onBack={() => go('home')}
+                        resumed={inProgress}
+                    />
+                );
+            case 'progress':
+                return <Progress lastAttempt={attempts[0] || null} />;
             default:
-                return <Home profile={profile} onGo={go} />;
+                return <Home profile={profile} onGo={go} bestLevel={attempts.length ? attempts[0].result.level : null} />;
         }
-    }, [ready, profile, draft, route, recovered]);
+    }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route;
 
     return (
         <div className="m-app">

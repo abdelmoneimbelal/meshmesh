@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { Avatar } from '../brand/mascot';
-import { Button, Card, Chip, Note, Screen } from '../ds/ui';
-import { t } from '../i18n';
+import { Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
+import { localeOf, t } from '../i18n';
 import { AVATARS, GOALS, NAME_MAX, PURPOSES, SKILLS, validName } from '../store/profile';
 import type { Cefr, Profile as ProfileModel, Purpose, Skill } from '../store/profile';
 import type { Route } from '../nav/tabbar';
+import type { Attempt } from '../store/attempts';
 
 const PURPOSE_LABEL: Record<Purpose, [string, string]> = {
     work: ['الشغل', 'Work'],
     travel: ['السفر', 'Travel'],
     study: ['الدراسة', 'Study'],
-    interviews: ['الانترفيوهات', 'Interviews'],
+    interviews: ['مقابلات عمل', 'Job interviews'],
     daily: ['الكلام اليومي', 'Everyday talk'],
     media: ['أفلام ومسلسلات', 'Films and series'],
 };
@@ -24,12 +25,26 @@ const SKILL_LABEL: Record<Skill, [string, string]> = {
 };
 const LEVELS: Cefr[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileModel) => void; onGo: (r: Route) => void }) {
+export function Profile(props: {
+    profile: ProfileModel;
+    onSave: (next: ProfileModel) => void;
+    onGo: (r: Route) => void;
+    lastAttempt?: Attempt | null;
+}) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState<ProfileModel>(props.profile);
     const p = editing ? draft : props.profile;
     const nameOk = validName(draft.displayName);
+    const measured = props.lastAttempt ? props.lastAttempt.result.level : null;
 
+    const begin = () => {
+        setDraft(props.profile);
+        setEditing(true);
+    };
+    const cancel = () => {
+        setDraft(props.profile);
+        setEditing(false);
+    };
     const save = () => {
         props.onSave({ ...draft, displayName: draft.displayName.trim() });
         setEditing(false);
@@ -42,9 +57,9 @@ export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileMo
                     <p className="m-tiny">{t('بياناتك', 'Your details')}</p>
                     <h1 className="m-display">{t('حسابي', 'Profile')}</h1>
                 </div>
-                <Button variant={editing ? 'quiet' : 'ghost'} onClick={() => { setDraft(props.profile); setEditing(!editing); }}>
-                    {editing ? t('إلغاء', 'Cancel') : t('تعديل', 'Edit')}
-                </Button>
+                {editing ? null : (
+                    <Button variant="ghost" onClick={begin}>{t('تعديل', 'Edit')}</Button>
+                )}
             </div>
 
             <Card>
@@ -52,9 +67,14 @@ export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileMo
                     <Avatar id={p.avatar} size={64} />
                     <div className="m-grow">
                         <h3 className="m-head">{p.displayName}</h3>
-                        <p className="m-small" style={{ marginTop: 4 }}>
-                            {p.cefrLevel ? t(`المستوى ${p.cefrLevel} · البداية`, `Level ${p.cefrLevel} · starting point`) : t('المستوى لسه مش معروف', 'Level not set yet')}
-                        </p>
+                        <div className="m-row" style={{ gap: 8, marginTop: 6 }}>
+                            {p.cefrLevel ? <Chip brand>{p.cefrLevel}</Chip> : <Chip>{t('من غير مستوى', 'No level yet')}</Chip>}
+                            <span className="m-small">
+                                {measured === p.cefrLevel && measured
+                                    ? t('مقاس بالاختبار', 'measured by the test')
+                                    : t('نقطة البداية', 'starting point')}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </Card>
@@ -79,7 +99,7 @@ export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileMo
                             </div>
                         </div>
                         <div>
-                            <p className="m-tiny">{t('الهدف', 'Purpose')}</p>
+                            <p className="m-tiny">{t('المجالات', 'Areas')}</p>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
                                 {PURPOSES.map((x) => {
                                     const on = draft.purposes.includes(x);
@@ -129,16 +149,18 @@ export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileMo
                             </div>
                         </div>
                     </div>
-                    <div style={{ marginTop: 16 }}>
-                        <Button block variant="brand" disabled={!nameOk} onClick={save}>{t('احفظ', 'Save')}</Button>
-                    </div>
+                    <Footer>
+                        <Button variant="quiet" onClick={cancel}>{t('إلغاء', 'Cancel')}</Button>
+                        <Button variant="brand" disabled={!nameOk} onClick={save}>{t('احفظ التعديلات', 'Save changes')}</Button>
+                    </Footer>
                 </Card>
             ) : (
                 <>
                     <Card>
-                        <div className="m-stack">
+                        <h3 className="m-head">{t('هدفك', 'Your goal')}</h3>
+                        <div className="m-stack" style={{ marginTop: 12 }}>
                             <div className="m-spread">
-                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('هدفك', 'Your purpose')}</span>
+                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('المجالات', 'Areas')}</span>
                                 <span className="m-small">{p.purposes.map((x) => t(...PURPOSE_LABEL[x])).join(' · ') || t('مش محدد', 'Not set')}</span>
                             </div>
                             <div className="m-spread">
@@ -149,8 +171,17 @@ export function Profile(props: { profile: ProfileModel; onSave: (next: ProfileMo
                                 <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('الوقت اليومي', 'Daily goal')}</span>
                                 <Chip brand>{p.dailyGoalMinutes} {t('دقيقة', 'min')}</Chip>
                             </div>
+                            {props.lastAttempt ? (
+                                <div className="m-spread">
+                                    <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('آخر اختبار', 'Last test')}</span>
+                                    <span className="m-small">
+                                        {props.lastAttempt.result.level} · {new Date(props.lastAttempt.completedAt).toLocaleDateString(localeOf())}
+                                    </span>
+                                </div>
+                            ) : null}
                         </div>
-                        <div style={{ marginTop: 14 }}>
+                        <div className="m-stack" style={{ marginTop: 14 }}>
+                            <Button block variant="quiet" onClick={() => props.onGo('placement')}>{t('اختبار تحديد المستوى', 'Placement test')}</Button>
                             <Button block variant="quiet" onClick={() => props.onGo('settings')}>{t('افتح الإعدادات', 'Open settings')}</Button>
                         </div>
                     </Card>

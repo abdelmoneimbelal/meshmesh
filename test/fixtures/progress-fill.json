@@ -1,0 +1,67 @@
+{
+  "id": "fixture-fill",
+  "testVersion": 1,
+  "seed": "fixture-fill-0",
+  "selfLevel": "A2",
+  "startedAt": "2026-01-01T10:00:00.000Z",
+  "answers": [
+    {
+      "qid": "v-a2-01",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-a1-02",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-a1-03",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-a1-01",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-a2-02",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-a2-03",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "v-b1-01",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "g-a1-03",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "g-a1-01",
+      "given": 0,
+      "correct": false
+    },
+    {
+      "qid": "g-a1-02",
+      "given": 0,
+      "correct": false
+    }
+  ],
+  "last": {
+    "id": "f-a2-01",
+    "type": "fill",
+    "prompt": "Complete with one word: I ___ very tired yesterday.",
+    "accepted": [
+      "was"
+    ]
+  }
+}

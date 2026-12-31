@@ -2,7 +2,8 @@
 import React from 'react';
 import { Mascot } from '../brand/mascot';
 import { Card, Chip, Empty, Note, Ring, Screen } from '../ds/ui';
-import { t } from '../i18n';
+import type { Attempt } from '../store/attempts';
+import { localeOf, t } from '../i18n';
 
 function Header(props: { kicker: string; title: string }) {
     return (
@@ -84,7 +85,8 @@ export function Practice() {
     );
 }
 
-export function Progress() {
+export function Progress(props: { lastAttempt?: Attempt | null }) {
+    const last = props.lastAttempt || null;
     return (
         <Screen>
             <Header kicker={t('تقدّمك', 'Your progress')} title={t('تقدّمي', 'Progress')} />
@@ -99,6 +101,19 @@ export function Progress() {
                     </div>
                 </div>
             </Card>
+            {last ? (
+                <Card>
+                    <div className="m-spread">
+                        <div className="m-grow">
+                            <h3 className="m-head">{t('اختبار تحديد المستوى', 'Placement test')}</h3>
+                            <p className="m-small" style={{ marginTop: 4 }}>
+                                {new Date(last.completedAt).toLocaleDateString(localeOf())} · {last.result.correct}/{last.result.total}
+                            </p>
+                        </div>
+                        <Chip brand>{last.result.level}</Chip>
+                    </div>
+                </Card>
+            ) : null}
             <div className="m-stack">
                 {[
                     { k: t('أيام متواصلة', 'Streak'), v: '0' },

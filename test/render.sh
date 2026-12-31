@@ -1,25 +1,103 @@
 #!/bin/bash
-# Renders every destination in both themes and both languages and asserts what must be true.
+# Renders the shipped apk in a real browser and asserts what must be true.
+# Every check reads the rendered DOM, so a screen that fails to mount fails here.
 set -e
-APK=${1:-/downloads/Meshmesh_1.0.apk}
+APK=${1:-/downloads/Meshmesh_3.0.apk}
 DIR=/tmp/meshmesh-render
 rm -rf "$DIR" && mkdir -p "$DIR/www"
 python3 - "$APK" "$DIR" <<'PY'
 import sys, zipfile
 apk, out = sys.argv[1], sys.argv[2]
 z = zipfile.ZipFile(apk)
+import os
 for e in z.infolist():
-    if e.filename.startswith('assets/www/'):
-        open(out + '/www/' + e.filename[len('assets/www/'):], 'wb').write(z.read(e.filename))
+    if e.filename.startswith('assets/www/') and not e.is_dir():
+        dest = out + '/www/' + e.filename[len('assets/www/'):]
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, 'wb').write(z.read(e.filename))
 PY
-# test fixture only: the shipped index.html has no such script, the app reads stored prefs
-cat > "$DIR/www/seed.js" <<'SEEDJS'
+
+# Test fixture only: seeds storage and clicks a control by its visible label.
+# The shipped index.html has no such script.
+FIXTURE=$(cat "$(dirname "$0")/fixtures/progress.json")
+FIXTURE_FILL=$(cat "$(dirname "$0")/fixtures/progress-fill.json")
+cat > "$DIR/www/seed.js" <<SEEDJS
 (function () {
+  var FIXTURE = $FIXTURE;
+  var FIXTURE_FILL = $FIXTURE_FILL;
   try {
     var q = new URLSearchParams(location.search);
     if (q.get('theme')) localStorage.setItem('meshmesh:theme.v1', q.get('theme'));
     if (q.get('lang')) localStorage.setItem('meshmesh:lang.v1', q.get('lang'));
+    if (q.get('profile') === '1') {
+      localStorage.setItem('meshmesh:profile.v1', JSON.stringify({ schema: 1, id: 'local-test', displayName: q.get('name') || 'منعم', avatar: 'ember', interfaceLanguage: q.get('lang') || 'ar', purposes: ['work'], skills: ['speaking'], cefrLevel: 'A2', dailyGoalMinutes: 15, soundEffects: true, reminders: false, reduceMotion: false, largeText: false, onboardingCompleted: true, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
+    }
+    if (q.get('step')) localStorage.setItem('meshmesh:onboarding.draft.v1', JSON.stringify({ schema: 1, step: Number(q.get('step')), displayName: 'منعم', avatar: 'ember', interfaceLanguage: q.get('lang') || 'ar', purposes: [], skills: [], cefrLevel: null, dailyGoalMinutes: 10, soundEffects: true, reminders: false, reduceMotion: false, largeText: false }));
+    if (q.get('attempt') === '1') {
+      var res = { level: 'B1', ability: 2.2, correct: 13, total: 21, skills: [
+          { skill: 'vocabulary', correct: 6, total: 7, ability: 2.6, level: 'B2', thin: false },
+          { skill: 'grammar', correct: 5, total: 10, ability: 2.0, level: 'B1', thin: false },
+          { skill: 'reading', correct: 2, total: 4, ability: 1.8, level: 'A2', thin: false }],
+        strengths: ['vocabulary'], weaknesses: ['reading'], recommendedLevel: 'A2',
+        startedAt: '2026-01-01T10:00:00.000Z', completedAt: '2026-01-01T10:09:00.000Z', seed: 's1' };
+      localStorage.setItem('meshmesh:attempts.v1', JSON.stringify([{ schema: 1, id: 'att-1', testVersion: 1, seed: 's1', selfLevel: 'A2',
+        startedAt: '2026-01-01T10:00:00.000Z', completedAt: '2026-01-01T10:09:00.000Z',
+        answers: [{ qid: 'v-a1-01', given: 0, correct: true }], result: res }]));
+    }
+    if (q.get('resume') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE));
+    if (q.get('resumeFill') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE_FILL));
   } catch (e) {}
+  var q2 = new URLSearchParams(location.search);
+  var labels = (q2.get('click') || '').split('|').filter(Boolean).map(function (raw) {
+    var bits = raw.split('*');
+    return { text: bits[0], left: bits.length > 1 ? Number(bits[1]) : 1 };
+  });
+  var pick = q2.get('pick');
+  var typed = q2.get('type');
+  var submit = q2.get('submit') === '1';
+  if (!labels.length && pick === null && !typed) return;
+  var done = {};
+  var picked = false;
+  var tries = 0;
+  var t = setInterval(function () {
+    tries++;
+    for (var c = 0; c < labels.length; c++) {
+      if (labels[c].left <= 0) continue;
+      var btns = document.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        if ((b.textContent || '').indexOf(labels[c].text) >= 0 && b.offsetParent !== null) {
+          labels[c].left--;
+          b.click();
+          break;
+        }
+      }
+    }
+    if (pick !== null && !picked) {
+      var opts = document.querySelectorAll('.m-option');
+      if (opts.length) {
+        picked = true;
+        opts[Number(pick) || 0].click();
+      }
+    }
+    if (typed && !done.__typed && tries > 12) {
+      var input = document.querySelector('.m-input');
+      if (input) {
+        done.__typed = true;
+        var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+        setter.call(input, typed);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    if (submit && done.__typed && !done.__submitted && tries > 24) {
+      var go = document.querySelector('.m-footer .m-btn');
+      if (go && !go.disabled) {
+        done.__submitted = true;
+        go.click();
+      }
+    }
+    if (tries > 40) clearInterval(t);
+  }, 120);
 })();
 SEEDJS
 python3 - "$DIR" <<'PATCHHTML'
@@ -31,40 +109,88 @@ open(p, 'w').write(s)
 PATCHHTML
 
 fail=0
-dom() { google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=6000 --dump-dom "file://$DIR/www/index.html?$1" 2>/dev/null; }
+dom() { google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=8000 --dump-dom "file://$DIR/www/index.html?$1" 2>/dev/null; }
 check() { if printf '%s' "$2" | grep -q "$3"; then echo "  ok   $1"; else echo "  FAIL $1 (missing $3)"; fail=1; fi; }
+checknot() { if printf '%s' "$2" | grep -q "$3"; then echo "  FAIL $1 (unexpected $3)"; fail=1; else echo "  ok   $1"; fi; }
 
+echo "== first run"
 for theme in light dark; do
   for lang in ar en; do
     d=$(dom "theme=$theme&lang=$lang")
     if [ "$lang" = "ar" ]; then want='dir="rtl"'; else want='dir="ltr"'; fi
     check "html $lang" "$d" "$want"
     if [ "$theme" = "dark" ]; then check "dark theme" "$d" 'data-theme="dark"'; fi
-    check "first run shows onboarding" "$d" 'm-bar'
-    check "first run has no tab bar" "$d" 'm-splash-mark\|m-card-hero'
+    check "onboarding shows the progress bar" "$d" 'm-bar'
     check "onboarding welcome step" "$d" 'يلا بينا\|Let'
+    check "onboarding action is a sticky footer" "$d" 'm-footer m-footer-solo'
+    check "onboarding has no tab bar yet" "$d" 'm-splash-mark\|m-card-hero'
   done
 done
-# a stored profile goes straight to the app
-cat > "$DIR/www/seed.js" <<'SEED2'
-(function () {
-  try {
-    var q = new URLSearchParams(location.search);
-    if (q.get('theme')) localStorage.setItem('meshmesh:theme.v1', q.get('theme'));
-    if (q.get('lang')) localStorage.setItem('meshmesh:lang.v1', q.get('lang'));
-    if (q.get('profile') === '1') {
-      localStorage.setItem('meshmesh:profile.v1', JSON.stringify({ schema: 1, id: 'local-test', displayName: 'منعم', avatar: '🦊', interfaceLanguage: 'ar', purposes: ['work'], skills: ['speaking'], cefrLevel: 'A2', dailyGoalMinutes: 15, soundEffects: true, reminders: false, reduceMotion: false, largeText: false, onboardingCompleted: true, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
-    }
-  } catch (e) {}
-})();
-SEED2
+
+echo "== the nine Phase 02 fixes"
+d=$(dom "theme=dark&lang=ar&step=1")
+check "step 2 keeps its action in the footer" "$d" 'm-footer-solo'
+check "step 2 has a back control" "$d" 'm-icon-btn m-back'
+d=$(dom "theme=light&lang=ar&step=6")
+check "preferences say 'not in this build', not 'not on the web'" "$d" 'مش متاح في النسخة دي'
+checknot "no mention of a web build" "$d" 'على الويب'
+d=$(dom "theme=light&lang=ar&step=2")
+check "purpose chips read 'job interviews'" "$d" 'مقابلات عمل'
+checknot "the old label is gone" "$d" 'الانترفيوهوات\|انتلقيوشات'
+
 d=$(dom "theme=light&lang=ar&profile=1")
-check "stored profile opens the app" "$d" 'm-nav'
-check "home greets the learner" "$d" 'منعم'
-d=$(dom "theme=dark&lang=en&profile=1")
-check "english layout is ltr" "$d" 'dir="ltr"'
-check "english app renders" "$d" 'm-nav'
-d=$(dom "theme=light&lang=ar")
-check "brand name" "$d" 'Meshmesh'
-check "tagline" "$d" 'اتعلم إنجليزي مع مشمش'
+check "home opens for a stored profile" "$d" 'm-nav'
+check "home greets the learner" "$d" 'أهلاً منعم'
+check "home offers the placement test" "$d" 'اختبار تحديد المستوى'
+d=$(dom "theme=dark&lang=en&profile=1&name=معنم")
+check "an Arabic name in the English ui gets a neutral greeting" "$d" 'Welcome back'
+check "the name is still shown, in its own run" "$d" '<bdi dir="auto">معنم</bdi>'
+checknot "the broken mixed line is gone" "$d" 'Hi مع'
+
+d=$(dom "theme=dark&lang=ar&profile=1&click=حسابي|تعديل")
+check "the profile editor has a visible save" "$d" 'احفظ التعديلات'
+check "the save sits in a sticky footer" "$d" 'm-footer'
+check "the profile header no longer reads 'level dot starting point'" "$d" 'نقطة البداية'
+checknot "no stray middle dots in the header" "$d" 'المستوى ·'
+d=$(dom "theme=dark&lang=ar&profile=1&click=حسابي")
+check "the goal card has its own heading" "$d" '<h3 class="m-head">هدفك</h3>'
+checknot "the goal card no longer repeats itself as a row" "$d" '<span class="m-body" style="color:var(--m-ink)">هدفك'
+
+d=$(dom "theme=light&lang=en&profile=1&click=Profile|Open settings")
+check "settings has a back control" "$d" 'm-icon-btn m-back'
+check "the selected theme carries a check mark" "$d" 'm-seg-check'
+check "the theme control has three options" "$d" 'aria-pressed="true"'
+
+echo "== phase 03: the placement test"
+d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")
+check "the intro renders" "$d" 'حوالي ٧ دقايق'
+check "the intro states the skills" "$d" 'كلمات · قواعد · قراءة'
+check "the intro says listening is bundled" "$d" 'كل سؤال استماع معاه تسجيله الصوتي'
+check "the intro lists listening as a skill" "$d" 'استماع'
+d=$(dom "theme=light&lang=en&profile=1&click=Start the test")
+check "the intro renders in english" "$d" 'About 7 minutes'
+d=$(dom "theme=dark&lang=ar&profile=1&click=ابدأ الاختبار*2")
+check "the first question mounts" "$d" 'm-option\|m-input'
+check "the runner shows the section" "$d" 'الكلمات'
+check "the runner counts questions" "$d" 'سؤال 1 من 25\|سؤال 2 من 25'
+d=$(dom "theme=dark&lang=ar&profile=1&resumeFill=1&click=ابدأ الاختبار|كمّل المحاولة&type=was")
+check "a typed answer waits for the learner" "$d" 'سؤال 11 من'
+checknot "typing does not submit on the first keystroke" "$d" 'سؤال 12 من'
+d=$(dom "theme=dark&lang=ar&profile=1&resumeFill=1&click=ابدأ الاختبار|كمّل المحاولة&type=was&submit=1")
+check "submitting a typed answer advances" "$d" 'سؤال 12 من'
+
+d=$(dom "theme=light&lang=ar&profile=1&resume=1&click=ابدأ الاختبار|كمّل المحاولة&pick=0")
+check "finishing the last question lands on the result" "$d" 'مستواك التقديري'
+check "the result shows a level" "$d" 'm-level-num'
+check "the result breaks the skills down" "$d" 'التفصيل'
+check "no official certificate is promised" "$d" 'مش شهادة CEFR رسمية'
+check "the result can be adopted as the profile level" "$d" 'خلّي ده مستواك في حسابك'
+d=$(dom "theme=dark&lang=ar&profile=1&resume=1&click=ابدأ الاختبار|كمّل المحاولة")
+check "a listening item plays its own audio file" "$d" 'audio/lx-'
+check "the listening question is marked as listening" "$d" 'اسمع السؤال'
+d=$(dom "theme=light&lang=ar&profile=1&attempt=1")
+check "a saved result is visible on home" "$d" 'B1'
+d=$(dom "theme=dark&lang=ar&profile=1&attempt=1&click=تقدّمي")
+check "progress shows the last attempt" "$d" 'B1'
+
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }

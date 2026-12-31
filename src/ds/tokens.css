@@ -112,7 +112,10 @@ body { font-family: var(--m-f); -webkit-font-smoothing: antialiased; }
   padding-bottom: calc(var(--m-nav-h) + 52px + env(safe-area-inset-bottom, 0px));
   scroll-padding-bottom: calc(var(--m-nav-h) + 52px + env(safe-area-inset-bottom, 0px));
 }
-.m-screen { padding: var(--m-5) var(--m-5) var(--m-6); display: flex; flex-direction: column; gap: var(--m-4); }
+.m-screen {
+  padding: calc(var(--m-5) + env(safe-area-inset-top, 0px)) var(--m-5) var(--m-6);
+  display: flex; flex-direction: column; gap: var(--m-4);
+}
 .m-stack { display: flex; flex-direction: column; gap: var(--m-3); }
 .m-row { display: flex; align-items: center; gap: var(--m-3); }
 .m-spread { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); }
@@ -192,10 +195,15 @@ html[data-theme="dark"] .m-card-hero { background: linear-gradient(150deg, #ff8a
   background: transparent; color: var(--m-ink-2);
   font: inherit; font-size: var(--m-t-small); font-weight: 700; cursor: pointer;
 }
-.m-seg-item[aria-pressed="true"] { background: var(--m-surface); color: var(--m-ink); box-shadow: var(--m-shadow-float); }
+.m-seg-item[aria-pressed="true"] {
+  background: var(--m-brand); color: var(--m-brand-ink);
+  box-shadow: var(--m-shadow-float);
+}
+.m-seg-item { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.m-seg-check { width: 13px; height: 13px; flex: 0 0 auto; }
 
 /* progress */
-.m-bar { height: 8px; border-radius: var(--m-r-pill); background: var(--m-surface-2); overflow: hidden; }
+.m-bar { height: 8px; border-radius: var(--m-r-pill); background: var(--m-surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--m-line); }
 .m-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--m-brand); transition: width .3s ease; }
 .m-ring-text { font-size: var(--m-t-small); font-weight: 800; }
 
@@ -236,3 +244,63 @@ html[data-theme="dark"] .m-card-hero { background: linear-gradient(150deg, #ff8a
 /* accessibility preferences, set on <html> from the profile */
 html.m-reduce-motion *, html.m-reduce-motion *::before, html.m-reduce-motion *::after { transition: none !important; animation: none !important; }
 html.m-large-text { font-size: 112%; }
+
+/* ============================================================
+   Phase 03 — headers, sticky footers, the placement test.
+   ============================================================ */
+
+/* One back rule for the whole app: the control sits at the inline start
+   (right in Arabic, left in English) and its chevron points that way. */
+.m-back svg { transform: scaleX(1); }
+html[dir="rtl"] .m-back svg { transform: scaleX(-1); }
+
+.m-appbar { display: flex; align-items: center; gap: var(--m-3); }
+.m-appbar-title { flex: 1 1 auto; min-width: 0; }
+
+/* Sticky action footer. It reserves its own space in the flow, so no screen
+   can end underneath it, and it sits above the floating nav. */
+.m-footer-space { height: 78px; flex: 0 0 auto; }
+.m-footer {
+  position: fixed; inset-inline: 0; z-index: 45;
+  bottom: calc(var(--m-nav-h) + 14px + env(safe-area-inset-bottom, 0px));
+  padding: var(--m-3) var(--m-5);
+  background: color-mix(in srgb, var(--m-canvas) 92%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-top: 1px solid var(--m-line);
+}
+.m-footer-solo { bottom: 0; padding-bottom: calc(var(--m-3) + env(safe-area-inset-bottom, 0px)); }
+.m-footer-row { display: flex; gap: var(--m-3); align-items: center; }
+.m-footer-row > .m-btn { flex: 1 1 auto; }
+
+/* Placement test */
+.m-q-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); }
+.m-passage {
+  border: 1px solid var(--m-line); border-radius: var(--m-r-md);
+  background: var(--m-surface-2); padding: var(--m-4);
+  font-size: var(--m-t-body); line-height: 1.85; color: var(--m-ink);
+}
+.m-option {
+  display: flex; align-items: center; gap: var(--m-3);
+  width: 100%; min-height: 56px; padding: var(--m-3) var(--m-4);
+  border: 1px solid var(--m-line); border-radius: var(--m-r-md);
+  background: var(--m-surface); color: var(--m-ink);
+  font: inherit; font-size: var(--m-t-body); font-weight: 600; text-align: start;
+  cursor: pointer;
+}
+.m-option[aria-pressed="true"] { border-color: var(--m-brand); background: var(--m-brand-soft); color: var(--m-brand); }
+.m-option-key {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: var(--m-surface-2); color: var(--m-ink-2);
+  font-size: var(--m-t-small); font-weight: 800;
+}
+.m-option[aria-pressed="true"] .m-option-key { background: var(--m-brand); color: var(--m-brand-ink); }
+
+.m-level { display: flex; align-items: baseline; gap: var(--m-2); }
+.m-level-num { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--m-brand); }
+
+.m-skill-row { display: grid; gap: 6px; }
+.m-skill-line { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); }
+
+.m-feedback { display: flex; gap: var(--m-4); align-items: center; }
+.m-verdict { display: grid; gap: var(--m-2); }
