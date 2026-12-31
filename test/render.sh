@@ -142,6 +142,10 @@ d=$(dom "theme=light&lang=ar&profile=1")
 check "home opens for a stored profile" "$d" 'm-nav'
 check "home greets the learner" "$d" 'أهلاً منعم'
 check "home offers the placement test" "$d" 'اختبار تحديد المستوى'
+d=$(dom "theme=light&lang=en&profile=1")
+check "home states the same length as the test" "$d" '25 questions on vocabulary, grammar, reading and listening'
+d=$(dom "theme=light&lang=ar&profile=1")
+check "the arabic home states the same length" "$d" '٢٥ سؤال'
 d=$(dom "theme=dark&lang=en&profile=1&name=معنم")
 check "an Arabic name in the English ui gets a neutral greeting" "$d" 'Welcome back'
 check "the name is still shown, in its own run" "$d" '<bdi dir="auto">معنم</bdi>'
