@@ -61,7 +61,7 @@ export function Player(props: { src: string; label: string }) {
             </button>
             <div className="m-player-body">
                 <div className="m-player-line">
-                    <span className="m-small" style={{ color: 'var(--m-ink)' }}>{props.label}</span>
+                    <span className="m-small" dir="auto" style={{ color: 'var(--m-ink)' }}>{props.label}</span>
                     <span className="m-player-time" dir="ltr">{clock(position)} / {duration ? clock(duration) : '—'}</span>
                 </div>
                 <div className="m-player-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
@@ -76,6 +76,7 @@ export function Player(props: { src: string; label: string }) {
                 src={props.src}
                 preload="metadata"
                 onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+                onDurationChange={(e) => setDuration(e.currentTarget.duration)}
                 onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
                 onEnded={() => {
                     setPlaying(false);
