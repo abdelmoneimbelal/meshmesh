@@ -118,7 +118,7 @@ export function Speaking(props: { level: string; onBack: () => void }) {
                             </span>
                             <Chip brand={c.state === 'available'}>{stateLabel(c.state)}</Chip>
                         </div>
-                        <p className="m-small" style={{ marginTop: 4 }}>{c.detail}</p>
+                        <p className="m-small" style={{ marginTop: 4 }}>{t(c.detail.ar, c.detail.en)}</p>
                     </div>
                 ))}
                 <Note>

@@ -29,9 +29,9 @@ test('recording is available only with a microphone, a recorder and a secure con
 test('speech recognition is reported unsupported when the API is absent', () => {
     const caps = c.probe(base);
     assert.equal(c.stateOf(caps, 'recognition').state, 'unsupported');
-    assert.ok(c.stateOf(caps, 'recognition').detail.length > 10);
+    assert.ok(c.stateOf(caps, 'recognition').detail.ar.length > 10);
 });
 
 test('every capability carries a plain reason', () => {
-    for (const cap of c.probe(base)) assert.ok(cap.detail && cap.detail.length > 5, `${cap.key} has no reason`);
+    for (const cap of c.probe(base)) assert.ok(cap.detail && cap.detail.ar.length > 5 && cap.detail.en.length > 5, `${cap.key} has no reason in one language`);
 });
