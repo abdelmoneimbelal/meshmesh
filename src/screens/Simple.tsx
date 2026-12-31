@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Mascot } from '../brand/mascot';
 import { BidiText, Button, Card, Chip, Dialog, Empty, Note, Ring, Screen } from '../ds/ui';
 import { CONTENT } from '../content';
+import { Player } from '../ds/player';
 import type { Lesson } from '../content/types';
 import type { Attempt } from '../store/attempts';
 import { localeOf, t } from '../i18n';
@@ -102,6 +103,16 @@ export function Learn() {
                         {open.examples.map((ex, i) => (
                             <p key={i} className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{ex.text}</p>
                         ))}
+                        {open.exercises.some((e) => e.kind === 'listen') ? (
+                            <div className="m-stack" style={{ marginTop: 8 }}>
+                                <p className="m-tiny">{t('تسجيلات الدرس', 'The lesson’s clips')}</p>
+                                {open.exercises
+                                    .filter((e) => e.kind === 'listen')
+                                    .map((e) => (
+                                        <Player key={e.id} src={`audio/${(e as { audioId: string }).audioId}.wav`} label={e.prompt} />
+                                    ))}
+                            </div>
+                        ) : null}
                         <div style={{ marginTop: 8 }}>
                             <Button block variant="quiet" disabled onClick={() => undefined}>
                                 {t('التمارين التفاعلية في المرحلة الجاية', 'Interactive exercises arrive next phase')}

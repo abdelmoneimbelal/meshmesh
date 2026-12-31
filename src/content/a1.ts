@@ -5,9 +5,11 @@
 import type { LevelPackage } from './types';
 import { A1_U1_LESSONS } from './a1-u1';
 import { A1_U2_LESSONS } from './a1-u2';
+import { A1_U3_LESSONS } from './a1-u3';
+import { A1_U4_LESSONS } from './a1-u4';
 
 export const A1: LevelPackage = {
-    version: 2,
+    version: 3,
     level: 'A1',
     title: { ar: 'المستوى المبتدئ', en: 'Beginner' },
     units: [
@@ -27,8 +29,24 @@ export const A1: LevelPackage = {
             summary: { ar: 'العيلة، واللي موجود في البيت، وحروف المكان.', en: 'Family, what is in the house, and place prepositions.' },
             lessonIds: A1_U2_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u3',
+            level: 'A1',
+            order: 3,
+            title: { ar: 'أكل وشرب', en: 'Food and drink' },
+            summary: { ar: 'تطلب في كافيه، وتقول بتحب إيه، وتقرا منيو.', en: 'Order in a cafe, say what you like, and read a menu.' },
+            lessonIds: A1_U3_LESSONS.map((l) => l.id),
+        },
+        {
+            id: 'a1-u4',
+            level: 'A1',
+            order: 4,
+            title: { ar: 'الوقت واليوم', en: 'Time and days' },
+            summary: { ar: 'أيام الأسبوع، والساعة، ويومك في جمل.', en: 'The days, the clock, and your day in sentences.' },
+            lessonIds: A1_U4_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -54,6 +72,21 @@ export const A1: LevelPackage = {
         { id: 'a1-w-coffee', level: 'A1', word: 'coffee', meaning: { ar: 'قهوة' }, ipa: '/ˈkɒfi/', example: 'A coffee is fifteen pounds.', category: 'food' },
         { id: 'a1-w-open', level: 'A1', word: 'open', meaning: { ar: 'يفتح / مفتوح' }, ipa: '/ˈəʊpən/', example: 'The cafe is open at nine.', category: 'daily' },
         { id: 'a1-w-closed', level: 'A1', word: 'closed', meaning: { ar: 'مقفول' }, ipa: '/kləʊzd/', example: 'We are closed on Friday.', category: 'daily' },
+        { id: 'a1-w-bread', level: 'A1', word: 'bread', meaning: { ar: 'عيش' }, ipa: '/bred/', example: 'I want bread, please.', category: 'food' },
+        { id: 'a1-w-water', level: 'A1', word: 'water', meaning: { ar: 'مياه' }, ipa: '/ˈwɔːtə/', example: 'Can I have water?', category: 'food' },
+        { id: 'a1-w-tea', level: 'A1', word: 'tea', meaning: { ar: 'شاي' }, ipa: '/tiː/', example: 'A tea is eight pounds.', category: 'food' },
+        { id: 'a1-w-chicken', level: 'A1', word: 'chicken', meaning: { ar: 'فراخ' }, ipa: '/ˈtʃɪkɪn/', example: 'The chicken is very good.', category: 'food' },
+        { id: 'a1-w-like', level: 'A1', word: 'like', meaning: { ar: 'يحب' }, ipa: '/laɪk/', example: 'I like tea.', category: 'feelings' },
+        { id: 'a1-w-monday', level: 'A1', word: 'Monday', meaning: { ar: 'الاتنين' }, ipa: '/ˈmʌndeɪ/', example: 'I work on Monday.', category: 'time' },
+        { id: 'a1-w-friday', level: 'A1', word: 'Friday', meaning: { ar: 'الجمعة' }, ipa: '/ˈfraɪdeɪ/', example: 'The shop is closed on Friday.', category: 'time' },
+        { id: 'a1-w-time', level: 'A1', word: 'time', meaning: { ar: 'وقت' }, ipa: '/taɪm/', example: 'What time is it?', category: 'time' },
+        { id: 'a1-w-morning', level: 'A1', word: 'morning', meaning: { ar: 'الصبح' }, ipa: '/ˈmɔːnɪŋ/', example: 'I wake up in the morning.', category: 'time' },
+        { id: 'a1-w-work', level: 'A1', word: 'work', meaning: { ar: 'شغل / يشتغل' }, ipa: '/wɜːk/', example: 'I go to work at eight.', category: 'daily' },
+        { id: 'a1-w-wake', level: 'A1', word: 'wake up', meaning: { ar: 'يصحى' }, ipa: '/weɪk ʌp/', example: 'I wake up at seven.', category: 'daily' },
+        { id: 'a1-w-cheap', level: 'A1', word: 'cheap', meaning: { ar: 'رخيص' }, ipa: '/tʃiːp/', example: 'Water is cheap here.', category: 'shopping' },
+        { id: 'a1-w-price', level: 'A1', word: 'price', meaning: { ar: 'سعر' }, ipa: '/praɪs/', example: 'What is the price?', category: 'shopping' },
+        { id: 'a1-w-order', level: 'A1', word: 'order', meaning: { ar: 'يطلب' }, ipa: '/ˈɔːdə/', example: 'I order tea every morning.', category: 'food' },
+        { id: 'a1-w-menu', level: 'A1', word: 'menu', meaning: { ar: 'قائمة الطعام' }, ipa: '/ˈmenjuː/', example: 'Can I see the menu?', category: 'food' },
     ],
     grammar: [
         {
@@ -130,6 +163,36 @@ export const A1: LevelPackage = {
                 { wrong: 'in school (meeting a friend)', right: 'at school', why: { ar: 'at مع الأماكن العامة زي المدرسة.', en: 'At is used for public places like school.' } },
             ],
             practiceIds: ['a1-u2-l3-e1', 'a1-u2-l3-e2', 'a1-u2-l3-e3'],
+        },
+        {
+            id: 'a1-g-present-simple',
+            level: 'A1',
+            title: { ar: 'المضارع البسيط', en: 'The present simple' },
+            explanation: {
+                ar: ['بنستخدمه للروتين والحقائق: I work, I like, I wake up.', 'مع he وshe وit الفعل بياخد s: she works.'],
+                en: ['Used for routines and facts: I work, I like, I wake up.', 'With he/she/it the verb takes s: she works.'],
+            },
+            examples: ['I work on Sunday.', 'She works in a bank.', 'They like coffee.'],
+            commonMistakes: [
+                { wrong: 'She work here.', right: 'She works here.', why: { ar: 'مع she الفعل بياخد s.', en: 'With she the verb takes s.' } },
+                { wrong: 'I works here.', right: 'I work here.', why: { ar: 'مع I مفيش s.', en: 'With I there is no s.' } },
+            ],
+            practiceIds: ['a1-u4-l3-e1', 'a1-u4-l3-e2', 'a1-u4-l3-e6'],
+        },
+        {
+            id: 'a1-g-likes',
+            level: 'A1',
+            title: { ar: 'like / don’t like', en: 'like / don’t like' },
+            explanation: {
+                ar: ['don’t مع I وyou وwe وthey، وdoesn’t مع he وshe وit.', 'لو جاي بعد like فعل تاني، الفعل التاني بياخد ing: I like reading.'],
+                en: ['Don’t with I/you/we/they; doesn’t with he/she/it.', 'If another verb follows like, it takes -ing: I like reading.'],
+            },
+            examples: ['I like tea.', 'She doesn’t like fish.', 'Do you like reading?'],
+            commonMistakes: [
+                { wrong: 'I doesn’t like tea.', right: 'I don’t like tea.', why: { ar: 'doesn’t مع he وshe وit بس.', en: 'Doesn’t belongs to he/she/it only.' } },
+                { wrong: 'I like read.', right: 'I like reading.', why: { ar: 'بعد like الفعل التاني بياخد ing.', en: 'After like the second verb takes -ing.' } },
+            ],
+            practiceIds: ['a1-u3-l2-e1', 'a1-u3-l2-e2', 'a1-u3-l2-e4'],
         },
     ],
 };

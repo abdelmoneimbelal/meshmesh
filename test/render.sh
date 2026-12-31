@@ -170,7 +170,7 @@ d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
-check "learn states the counts" "$d" '9 درس'
+check "learn states the counts" "$d" '17 درس'
 check "learn marks the other levels as coming" "$d" 'قريب'
 d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
@@ -180,6 +180,9 @@ check "a lesson shows its explanation" "$d" 'الشرح'
 check "the lesson says the exercises come later" "$d" 'التمارين التفاعلية في المرحلة الجاية'
 check "English inside Arabic is isolated for bidi" "$d" '<bdi dir="ltr">'
 check "the English run keeps its full stop" "$d" 'ten.</bdi>'
+d=$(dom "theme=dark&lang=ar&profile=1&click=التعلّم|استماع: في الكافيه")
+check "a listening lesson carries its clips" "$d" 'audio/a1-lx-01.wav'
+check "the clip has a player" "$d" 'm-player-btn'
 
 echo "== phase 03: the placement test"
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")

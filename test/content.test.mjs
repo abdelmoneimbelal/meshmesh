@@ -112,5 +112,5 @@ test('the known gaps are exactly the ones we report', () => {
     // A1 currently covers three of the six skills. If a skill is added, this test
     // should fail so the report is updated with it.
     const skills = new Set(A1.lessons.map((l) => l.skill));
-    assert.deepEqual([...skills].sort(), ['grammar', 'reading', 'vocabulary']);
+    assert.deepEqual([...skills].sort(), ['grammar', 'listening', 'reading', 'vocabulary']);
 });
