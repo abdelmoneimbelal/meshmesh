@@ -172,6 +172,8 @@ check "practice shows how many words are due" "$d" 'مستحقة'
 d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9")
 check "the review screen asks for a meaning" "$d" 'إيه معنى الكلمة دي؟'
 check "the review screen offers four meanings" "$d" 'm-option'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9")
+check "a word with a clip offers its pronunciation" "$d" 'اسمع الكلمة'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
