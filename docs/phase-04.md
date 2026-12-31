@@ -99,3 +99,9 @@ Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v5.0/me
 - Curriculum reaches C2: 6 levels, 87 lessons, 441 exercises, 143 words, 29 grammar topics.
 - Learn no longer marks any level as coming; `test/render.sh` now asserts all six levels appear and that nothing says قريب.
 - Open: C1 and C2 listening lessons await the eight clips (scripts sent to main). Outside content: no spaced repetition, no per-word audio, progress is device-local with no backup, no reminders, placement test is text-only, no search or dictionary, nothing social.
+
+## After the curriculum — v5.2 and the pronunciation plumbing
+
+- v5.2 (versionCode 17, commit b8673169): the vocabulary review queue. `src/store/review.ts` holds the schedule (boxes with intervals 0/1/3/7/16/35 days, a wrong answer back to box 1), `src/screens/Review.tsx` runs a ten-word session, and Practice shows the due count. Device-local, like progress.
+- Pronunciation plumbing, not yet released: `scripts/pron-manifest.mjs` writes `src/content/pron-manifest.ts` from the clips actually bundled, and `src/ds/pron.tsx` renders a play button only for a word that has one. With no clips yet the list is empty and no button appears. `test/content.test.mjs` checks the manifest only names real words.
+- Open: the 143 pronunciation clips (word list sent to main), then a build that ships them as its own release.

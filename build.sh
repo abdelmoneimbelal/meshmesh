@@ -19,6 +19,7 @@ echo "== content"
 cd "$ROOT" && node scripts/validate-content.mjs
 echo "== audio"
 cd "$ROOT" && node scripts/audio-manifest.mjs
+node scripts/pron-manifest.mjs
 echo "== web bundle"
 cd "$ROOT"
 $ES src/main.tsx --bundle --outfile="$ROOT/android/assets/www/app.js" --minify --format=iife \

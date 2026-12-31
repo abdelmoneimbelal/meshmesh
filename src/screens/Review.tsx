@@ -7,6 +7,7 @@ import React, { useMemo, useState } from 'react';
 import { CONTENT } from '../content';
 import type { Cefr, VocabularyEntry } from '../content/types';
 import { Button, Card, Chip, Screen } from '../ds/ui';
+import { PronButton } from '../ds/pron';
 import { t } from '../i18n';
 import { dueCount, loadReview, nextDue, record, saveReview, startSession } from '../store/review';
 import type { ReviewState } from '../store/review';
@@ -130,9 +131,12 @@ export function Review(props: { level: Cefr; onBack: () => void }) {
                     <Chip>{word ? word.level : ''}</Chip>
                 </div>
                 <p className="m-small" style={{ marginBottom: 6 }}>{t('إيه معنى الكلمة دي؟', 'What does this word mean?')}</p>
-                <h1 className="m-display" dir="ltr" style={{ textAlign: 'start' }}>
-                    {word ? word.word : ''}
-                </h1>
+                <div className="m-spread" style={{ alignItems: 'center' }}>
+                    <h1 className="m-display" dir="ltr" style={{ textAlign: 'start' }}>
+                        {word ? word.word : ''}
+                    </h1>
+                    {word ? <PronButton id={word.id} /> : null}
+                </div>
                 {word && word.ipa ? (
                     <p className="m-small" dir="ltr" style={{ textAlign: 'start' }}>{word.ipa}</p>
                 ) : null}

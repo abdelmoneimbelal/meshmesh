@@ -124,3 +124,13 @@ test('the known gaps are exactly the ones we report', () => {
     const skills = new Set(A1.lessons.map((l) => l.skill));
     assert.deepEqual([...skills].sort(), ['grammar', 'listening', 'reading', 'vocabulary']);
 });
+
+// Pronunciation clips are generated at build time; the list may only contain words that ship.
+test('the pronunciation manifest only names real words', async () => {
+    const { PRON_IDS } = await import('/tmp/meshmesh-pron.mjs');
+    const pkg = (await import('/tmp/meshmesh-content.mjs')).CONTENT;
+    const words = new Set(pkg.levels.flatMap((p) => p.vocabulary.map((w) => w.id)));
+    assert.ok(Array.isArray(PRON_IDS), 'PRON_IDS must be a list');
+    for (const id of PRON_IDS) assert.ok(words.has(id), `${id} is not a word in the package`);
+    assert.equal(new Set(PRON_IDS).size, PRON_IDS.length, 'PRON_IDS repeats a word');
+});
