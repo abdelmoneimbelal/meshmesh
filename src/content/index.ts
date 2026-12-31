@@ -1,0 +1,11 @@
+/** The shipped content package. Levels are added here as they are written. */
+import { A1 } from './a1';
+import type { ContentPackage } from './types';
+
+export const CONTENT: ContentPackage = {
+    formatVersion: 1,
+    generatedAt: '2026-12-31',
+    levels: [A1],
+};
+
+export const LEVELS_IN_PACKAGE = CONTENT.levels.map((l) => l.level);
