@@ -11,7 +11,7 @@ export function Profile(props: { onGo: (r: Route) => void }) {
     return (
         <Screen>
             <div>
-                <p className="m-tiny">{t('حسابي', 'My account')}</p>
+                <p className="m-tiny">{t('بياناتك', 'Your details')}</p>
                 <h1 className="m-display">{t('حسابي', 'Profile')}</h1>
             </div>
 
