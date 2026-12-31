@@ -20,9 +20,9 @@ function Header(props: { kicker: string; title: string }) {
 export function Learn() {
     const [open, setOpen] = useState<Lesson | null>(null);
     const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-    const pkg = CONTENT.levels[0];
-    const lessons = pkg ? pkg.lessons.length : 0;
-    const exercises = pkg ? pkg.lessons.reduce((n, l) => n + l.exercises.length, 0) : 0;
+    const totalLessons = CONTENT.levels.reduce((n, p) => n + p.lessons.length, 0);
+    const totalExercises = CONTENT.levels.reduce((n, p) => n + p.lessons.reduce((m, l) => m + l.exercises.length, 0), 0);
+    const have = new Set(CONTENT.levels.map((p) => p.level));
 
     return (
         <Screen>
@@ -34,57 +34,59 @@ export function Learn() {
                         <h3 className="m-head">{t('المنهج من A1 لـ C2', 'The course from A1 to C2')}</h3>
                         <p className="m-small" style={{ marginTop: 4 }}>
                             {t(
-                                `${lessons} درس و${exercises} تمرين في المستوى الأول، وكلهم متخزنين جوه التطبيق.`,
-                                `${lessons} lessons and ${exercises} exercises in the first level, all stored inside the app.`
+                                `${totalLessons} درس و${totalExercises} تمرين في ${CONTENT.levels.length} مستويات، وكلهم متخزنين جوه التطبيق.`,
+                                `${totalLessons} lessons and ${totalExercises} exercises across ${CONTENT.levels.length} levels, all stored inside the app.`
                             )}
                         </p>
                     </div>
-                    <Chip brand>A1</Chip>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
                     {levels.map((l) => (
-                        <span key={l} className={`m-chip${l === 'A1' ? ' m-chip-brand' : ''}`}>
+                        <span key={l} className={`m-chip${have.has(l as never) ? ' m-chip-brand' : ''}`}>
                             {l}
-                            {l !== 'A1' ? ` · ${t('قريب', 'soon')}` : ''}
+                            {have.has(l as never) ? '' : ` · ${t('قريب', 'soon')}`}
                         </span>
                     ))}
                 </div>
             </Card>
 
-            {pkg
-                ? pkg.units.map((unit) => (
-                      <Card key={unit.id}>
-                          <div className="m-spread" style={{ marginBottom: 10 }}>
-                              <div className="m-grow">
-                                  <h3 className="m-head">{t(unit.title.ar, unit.title.en)}</h3>
-                                  <p className="m-small" style={{ marginTop: 4 }}>{t(unit.summary.ar, unit.summary.en)}</p>
-                              </div>
-                              <Chip>{unit.lessonIds.length}</Chip>
-                          </div>
-                          <div className="m-stack">
-                              {unit.lessonIds.map((id) => {
-                                  const lesson = pkg.lessons.find((l) => l.id === id);
-                                  if (!lesson) return null;
-                                  return (
-                                      <button
-                                          key={id}
-                                          type="button"
-                                          className="m-option"
-                                          onClick={() => setOpen(lesson)}
-                                          aria-label={t(lesson.title.ar, lesson.title.en)}
-                                      >
-                                          <span className="m-option-key" aria-hidden="true">{lesson.order}</span>
-                                          <span className="m-grow" style={{ textAlign: 'start' }}>
-                                              <span style={{ display: 'block', fontWeight: 700 }}>{t(lesson.title.ar, lesson.title.en)}</span>
-                                              <span className="m-small">{lesson.minutes} {t('دقيقة', 'min')} · {lesson.exercises.length} {t('تمرين', 'exercises')}</span>
-                                          </span>
-                                      </button>
-                                  );
-                              })}
-                          </div>
-                      </Card>
-                  ))
-                : null}
+            {CONTENT.levels.map((pkg) => (
+                <React.Fragment key={pkg.level}>
+                    <div className="m-spread" style={{ marginTop: 4 }}>
+                        <div>
+                            <h3 className="m-title">{pkg.level}</h3>
+                            <p className="m-small">{t(pkg.title.ar, pkg.title.en)}</p>
+                        </div>
+                        <Chip brand>{pkg.lessons.length} {t('درس', 'lessons')}</Chip>
+                    </div>
+                    {pkg.units.map((unit) => (
+                        <Card key={unit.id}>
+                            <div className="m-spread" style={{ marginBottom: 10 }}>
+                                <div className="m-grow">
+                                    <h3 className="m-head">{t(unit.title.ar, unit.title.en)}</h3>
+                                    <p className="m-small" style={{ marginTop: 4 }}>{t(unit.summary.ar, unit.summary.en)}</p>
+                                </div>
+                                <Chip>{unit.lessonIds.length}</Chip>
+                            </div>
+                            <div className="m-stack">
+                                {unit.lessonIds.map((id) => {
+                                    const lesson = pkg.lessons.find((l) => l.id === id);
+                                    if (!lesson) return null;
+                                    return (
+                                        <button key={id} type="button" className="m-option" onClick={() => setOpen(lesson)} aria-label={t(lesson.title.ar, lesson.title.en)}>
+                                            <span className="m-option-key" aria-hidden="true">{lesson.order}</span>
+                                            <span className="m-grow" style={{ textAlign: 'start' }}>
+                                                <span style={{ display: 'block', fontWeight: 700 }}>{t(lesson.title.ar, lesson.title.en)}</span>
+                                                <span className="m-small">{lesson.minutes} {t('دقيقة', 'min')} · {lesson.exercises.length} {t('تمرين', 'exercises')}</span>
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </Card>
+                    ))}
+                </React.Fragment>
+            ))}
 
             <Note>{t('المحتوى ده متخزن جوه التطبيق ومقروء من غير نت. التمارين التفاعلية بتيجي في المرحلة الجاية.', 'This content is stored inside the app and reads offline. The interactive exercises arrive in the next phase.')}</Note>
 
@@ -106,11 +108,26 @@ export function Learn() {
                         {open.exercises.some((e) => e.kind === 'listen') ? (
                             <div className="m-stack" style={{ marginTop: 8 }}>
                                 <p className="m-tiny">{t('تسجيلات الدرس', 'The lesson’s clips')}</p>
-                                {open.exercises
-                                    .filter((e) => e.kind === 'listen')
-                                    .map((e) => (
-                                        <Player key={e.id} src={`audio/${(e as { audioId: string }).audioId}.wav`} label={e.prompt} />
-                                    ))}
+                                {Array.from(
+                                    open.exercises
+                                        .filter((e) => e.kind === 'listen')
+                                        .reduce((byClip, e) => {
+                                            const clip = (e as { audioId: string }).audioId;
+                                            const list = byClip.get(clip) || [];
+                                            list.push(e.prompt);
+                                            byClip.set(clip, list);
+                                            return byClip;
+                                        }, new Map<string, string[]>())
+                                ).map(([clip, prompts]) => (
+                                    <div key={clip}>
+                                        <Player src={`audio/${clip}.wav`} label={t('تسجيل واحد', 'One clip')} />
+                                        <div className="m-stack" style={{ marginTop: 6 }}>
+                                            {prompts.map((prompt, i) => (
+                                                <p key={i} className="m-small" dir="auto" style={{ textAlign: 'start' }}>· {prompt}</p>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         ) : null}
                         <div style={{ marginTop: 8 }}>

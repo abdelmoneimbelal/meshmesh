@@ -1,11 +1,12 @@
 /** The shipped content package. Levels are added here as they are written. */
 import { A1 } from './a1';
+import { A2 } from './a2';
 import type { ContentPackage } from './types';
 
 export const CONTENT: ContentPackage = {
     formatVersion: 1,
     generatedAt: '2026-12-31',
-    levels: [A1],
+    levels: [A1, A2],
 };
 
 export { EXERCISE_KINDS } from './types';
