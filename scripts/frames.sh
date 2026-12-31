@@ -14,7 +14,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 # Same extraction and fixture as the browser tests, so a frame is the app the
 # tests passed, not a second build.
 bash test/render.sh "$APK" > /tmp/frames-render.log 2>&1
-cp -r /tmp/meshmesh-render/www "$DIR"
+rm -rf "$DIR" && mkdir -p "$DIR" && cp -r /tmp/meshmesh-render/www/. "$DIR/"
 rm -f "$DIR/probe2.js" "$DIR/probe3.js" "$DIR/probe.js" 2>/dev/null || true
 
 shoot() {
