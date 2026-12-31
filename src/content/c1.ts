@@ -4,9 +4,10 @@ import { C1_U1_LESSONS } from './c1-u1';
 import { C1_U2_LESSONS } from './c1-u2';
 import { C1_U3_LESSONS } from './c1-u3';
 import { C1_U4_LESSONS } from './c1-u4';
+import { C1_LISTENING_LESSONS } from './c1-listening';
 
 export const C1: LevelPackage = {
-    version: 1,
+    version: 2,
     level: 'C1',
     title: { ar: 'المستوى المتقدم', en: 'Advanced' },
     units: [
@@ -16,7 +17,7 @@ export const C1: LevelPackage = {
             order: 1,
             title: { ar: 'الحجة والكتابة الأكاديمية', en: 'Argument and academic writing' },
             summary: { ar: 'تحوّل الفعل لاسم وتتحفظ في الحكم، وتقرا ملخص بحثي، وتكتب فقرة حجة.', en: 'Nominalise and hedge, read a research abstract, and write an argument paragraph.' },
-            lessonIds: C1_U1_LESSONS.map((l) => l.id),
+            lessonIds: [...C1_U1_LESSONS, ...C1_LISTENING_LESSONS.filter((l) => l.unitId === 'c1-u1')].map((l) => l.id),
         },
         {
             id: 'c1-u2',
@@ -24,7 +25,7 @@ export const C1: LevelPackage = {
             order: 2,
             title: { ar: 'التفاوض والشغل', en: 'Negotiation and work' },
             summary: { ar: 'تتكلم عن ماضٍ مستحيل تغييره، وتقرا حالة تفاوض، وتتفاوض بالإنجليزي.', en: 'Talk about an unchangeable past, read a negotiation case, and negotiate in English.' },
-            lessonIds: C1_U2_LESSONS.map((l) => l.id),
+            lessonIds: [...C1_U2_LESSONS, ...C1_LISTENING_LESSONS.filter((l) => l.unitId === 'c1-u2')].map((l) => l.id),
         },
         {
             id: 'c1-u3',
@@ -32,7 +33,7 @@ export const C1: LevelPackage = {
             order: 3,
             title: { ar: 'اللغة والثقافة', en: 'Language and culture' },
             summary: { ar: 'تركز على المعلومة المهمة، وتقرا مقال عن تغير اللغة، وتكتب مقال بموقف.', en: 'Focus information with cleft sentences, read an essay on language change, and write an essay with a stance.' },
-            lessonIds: C1_U3_LESSONS.map((l) => l.id),
+            lessonIds: [...C1_U3_LESSONS, ...C1_LISTENING_LESSONS.filter((l) => l.unitId === 'c1-u3')].map((l) => l.id),
         },
         {
             id: 'c1-u4',
@@ -40,10 +41,10 @@ export const C1: LevelPackage = {
             order: 4,
             title: { ar: 'السياسة العامة والبيئة', en: 'Policy and environment' },
             summary: { ar: 'تنقل الآراء بحياد، وتقرا ورقة سياسات، وتعرض توصية على مجلس.', en: 'Report views neutrally, read a policy brief, and pitch a recommendation to a council.' },
-            lessonIds: C1_U4_LESSONS.map((l) => l.id),
+            lessonIds: [...C1_U4_LESSONS, ...C1_LISTENING_LESSONS.filter((l) => l.unitId === 'c1-u4')].map((l) => l.id),
         },
     ],
-    lessons: [...C1_U1_LESSONS, ...C1_U2_LESSONS, ...C1_U3_LESSONS, ...C1_U4_LESSONS],
+    lessons: [...C1_U1_LESSONS, ...C1_U2_LESSONS, ...C1_U3_LESSONS, ...C1_U4_LESSONS, ...C1_LISTENING_LESSONS],
     vocabulary: [
         { id: 'c1-w-nominalisation', level: 'C1', word: 'nominalisation', meaning: { ar: 'تحويل الفعل لاسم' }, ipa: '/ˌnɒmɪnəlaɪˈzeɪʃn/', example: 'Nominalisation makes a sentence more formal.', category: 'writing' },
         { id: 'c1-w-hedge', level: 'C1', word: 'hedge', meaning: { ar: 'يتحفظ في الحكم' }, ipa: '/hedʒ/', example: 'You can hedge a claim with may.', category: 'writing' },

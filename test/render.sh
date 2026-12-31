@@ -170,7 +170,7 @@ d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
-check "learn states the counts" "$d" '87 درس'
+check "learn states the counts" "$d" '95 درس'
 checknot "no level is marked as coming any more" "$d" 'قريب'
 d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
@@ -199,6 +199,8 @@ echo "== phase 03: the placement test"
 d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7CB1%7C%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9%3A%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D8%A7%D8%AA%D8%BA%D9%8A%D8%B1")
 check "b1 listening lesson plays a clip" "$d" 'm-player'
 check "b1 listening lesson names its clip" "$d" 'تسجيل'
+d=$(dom "theme=light&lang=en&profile=1&click=Learn%7CC2%7CListening%3A%20a%20translator%20explains%20a%20choice")
+check "c2 listening lesson plays a clip" "$d" 'm-player'
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")
 check "the intro renders" "$d" 'حوالي ٧ دقايق'
 check "the intro states the skills" "$d" 'كلمات · قواعد · قراءة'

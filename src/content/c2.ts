@@ -4,9 +4,10 @@ import { C2_U1_LESSONS } from './c2-u1';
 import { C2_U2_LESSONS } from './c2-u2';
 import { C2_U3_LESSONS } from './c2-u3';
 import { C2_U4_LESSONS } from './c2-u4';
+import { C2_LISTENING_LESSONS } from './c2-listening';
 
 export const C2: LevelPackage = {
-    version: 1,
+    version: 2,
     level: 'C2',
     title: { ar: 'المستوى الاحترافي', en: 'Mastery' },
     units: [
@@ -16,7 +17,7 @@ export const C2: LevelPackage = {
             order: 1,
             title: { ar: 'الأسلوب والنبرة', en: 'Style and tone' },
             summary: { ar: 'تحذف المكرر وتقلب الترتيب، وتقرا مراجعة أدبية، وتكتب مراجعة بموقف.', en: 'Cut repetition and invert for effect, read a literary review, and write a review with a stance.' },
-            lessonIds: C2_U1_LESSONS.map((l) => l.id),
+            lessonIds: [...C2_U1_LESSONS, ...C2_LISTENING_LESSONS.filter((l) => l.unitId === 'c2-u1')].map((l) => l.id),
         },
         {
             id: 'c2-u2',
@@ -24,7 +25,7 @@ export const C2: LevelPackage = {
             order: 2,
             title: { ar: 'الإقناع والخطابة', en: 'Persuasion and speech' },
             summary: { ar: 'تستخدم التثليث والمقابلة، وتقرا خطاب، وتلقي خطاب دقيقتين.', en: 'Use tricolon and antithesis, read a speech, and deliver a two-minute speech.' },
-            lessonIds: C2_U2_LESSONS.map((l) => l.id),
+            lessonIds: [...C2_U2_LESSONS, ...C2_LISTENING_LESSONS.filter((l) => l.unitId === 'c2-u2')].map((l) => l.id),
         },
         {
             id: 'c2-u3',
@@ -32,7 +33,7 @@ export const C2: LevelPackage = {
             order: 3,
             title: { ar: 'الدقة والفروق', en: 'Precision and nuance' },
             summary: { ar: 'تستنتج عن الماضي، وتقرا بند في عقد، وتصحح سوء فهم بإيميل.', en: 'Draw conclusions about the past, read a contract clause, and correct a misunderstanding by email.' },
-            lessonIds: C2_U3_LESSONS.map((l) => l.id),
+            lessonIds: [...C2_U3_LESSONS, ...C2_LISTENING_LESSONS.filter((l) => l.unitId === 'c2-u3')].map((l) => l.id),
         },
         {
             id: 'c2-u4',
@@ -40,10 +41,10 @@ export const C2: LevelPackage = {
             order: 4,
             title: { ar: 'الترجمة والمعنى', en: 'Translation and meaning' },
             summary: { ar: 'تترجم المعنى مش الكلمة، وتلاقي خطأ في ترجمة، وتشرح تعبير مصري بالإنجليزي.', en: 'Translate meaning rather than words, find a translation error, and explain an Egyptian idiom in English.' },
-            lessonIds: C2_U4_LESSONS.map((l) => l.id),
+            lessonIds: [...C2_U4_LESSONS, ...C2_LISTENING_LESSONS.filter((l) => l.unitId === 'c2-u4')].map((l) => l.id),
         },
     ],
-    lessons: [...C2_U1_LESSONS, ...C2_U2_LESSONS, ...C2_U3_LESSONS, ...C2_U4_LESSONS],
+    lessons: [...C2_U1_LESSONS, ...C2_U2_LESSONS, ...C2_U3_LESSONS, ...C2_U4_LESSONS, ...C2_LISTENING_LESSONS],
     vocabulary: [
         { id: 'c2-w-ellipsis', level: 'C2', word: 'ellipsis', meaning: { ar: 'حذف المكرر' }, ipa: '/ɪˈlɪpsɪs/', example: 'Ellipsis drops what the sentence already said.', category: 'style' },
         { id: 'c2-w-inversion', level: 'C2', word: 'inversion', meaning: { ar: 'قلب ترتيب الجملة' }, ipa: '/ɪnˈvɜːʃn/', example: 'Inversion follows a negative opener.', category: 'style' },
