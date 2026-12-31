@@ -1,0 +1,50 @@
+#!/bin/bash
+# Shoot the review frames from one apk, and record which apk and which commit
+# they came from. Nothing may be published without a manifest that matches.
+set -e
+APK=${1:?usage: frames.sh <apk>}
+cd "$(dirname "$0")/.."
+COMMIT=$(git rev-parse HEAD)
+SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+DIR=/tmp/meshmesh-frames
+OUT=frames
+rm -rf "$OUT" && mkdir -p "$OUT"
+
+# Same extraction and fixture as the browser tests, so a frame is the app the
+# tests passed, not a second build.
+bash test/render.sh "$APK" > /tmp/frames-render.log 2>&1
+cp -r /tmp/meshmesh-render/www "$DIR"
+rm -f "$DIR/probe2.js" "$DIR/probe3.js" "$DIR/probe.js" 2>/dev/null || true
+
+shoot() {
+    google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+        --window-size=390,844 --user-data-dir="$(mktemp -d)" --virtual-time-budget=13000 \
+        --screenshot="$OUT/$1" "file://$DIR/index.html?$2" >/dev/null 2>&1
+    identify "$OUT/$1" | grep -q ' 390x844 ' || { echo "wrong size: $1"; exit 1; }
+}
+
+shoot home_ar_light.png   "theme=light&lang=ar&profile=1"
+shoot home_ar_dark.png    "theme=dark&lang=ar&profile=1"
+shoot home_en_name.png    "theme=light&lang=en&profile=1&name=%D9%85%D8%B9%D9%86%D9%85"
+shoot intro_dark.png      "theme=dark&lang=ar&profile=1&click=%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1"
+shoot question_light.png  "theme=light&lang=ar&profile=1&click=%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1*2"
+shoot listening_dark.png  "theme=dark&lang=ar&profile=1&resume=1&click=%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%7C%D9%83%D9%85%D9%91%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%88%D9%84%D8%A9"
+shoot result_dark.png     "theme=dark&lang=ar&profile=1&resume=1&click=%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%7C%D9%83%D9%85%D9%91%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%88%D9%84%D8%A9&pick=0"
+shoot edit_dark.png       "theme=dark&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%AA%D8%B9%D8%AF%D9%8A%D9%84"
+shoot profile_light.png   "theme=light&lang=ar&profile=1&attempt=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A"
+shoot settings_dark.png   "theme=dark&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA"
+shoot step1_dark.png      "theme=dark&lang=ar&step=0"
+shoot step4_light.png     "theme=light&lang=ar&step=3"
+
+cat > "$OUT/manifest.json" <<JSON
+{
+    "apk": "$(basename "$APK")",
+    "apkSha256": "$SHA",
+    "commit": "$COMMIT",
+    "versionName": "$(aapt2 dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")",
+    "versionCode": "$(aapt2 dump badging "$APK" 2>/dev/null | head -1 | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")",
+    "shotAt": "$(date -Iseconds)",
+    "frames": $(ls "$OUT"/*.png | xargs -n1 basename | jq -R . | jq -s .)
+}
+JSON
+cat "$OUT/manifest.json"

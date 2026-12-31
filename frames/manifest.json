@@ -1,0 +1,22 @@
+{
+    "apk": "release-3.0.apk",
+    "apkSha256": "a34a2e2414bef3af633312870b196e5017ed69930a2a7541ec456804a811fa5b",
+    "commit": "8b3df7535b30576e8404a03fa26f3b4956319704",
+    "versionName": "",
+    "versionCode": "",
+    "shotAt": "2026-12-31T18:56:15+02:00",
+    "frames": [
+  "edit_dark.png",
+  "home_ar_dark.png",
+  "home_ar_light.png",
+  "home_en_name.png",
+  "intro_dark.png",
+  "listening_dark.png",
+  "profile_light.png",
+  "question_light.png",
+  "result_dark.png",
+  "settings_dark.png",
+  "step1_dark.png",
+  "step4_light.png"
+]
+}
