@@ -89,3 +89,13 @@ Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v4.9/me
 - Questions follow the spoken forms in the audio (half past eleven, eight fifteen, forty minutes, thirty per cent, four hundred). No transcript is displayed.
 - Package: 4 levels, 63 lessons, 337 exercises, 111 words, 21 grammar topics. Apk 12.8 MB.
 - `scripts/frames.sh` now also shoots `b1_listening_dark.png`; `test/render.sh` checks the B1 listening lesson is listed and that its player and clip label render.
+
+## Instalment three — v5.0 (versionCode 15, commit 3ef23e80)
+
+Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v5.0/meshmesh-5.0.apk
+
+- C1 complete (12 lessons): argument and academic writing, negotiation and work, language and culture, policy and environment.
+- C2 complete (12 lessons): style and tone, persuasion and speech, precision and nuance, translation and meaning.
+- Curriculum reaches C2: 6 levels, 87 lessons, 441 exercises, 143 words, 29 grammar topics.
+- Learn no longer marks any level as coming; `test/render.sh` now asserts all six levels appear and that nothing says قريب.
+- Open: C1 and C2 listening lessons await the eight clips (scripts sent to main). Outside content: no spaced repetition, no per-word audio, progress is device-local with no backup, no reminders, placement test is text-only, no search or dictionary, nothing social.
