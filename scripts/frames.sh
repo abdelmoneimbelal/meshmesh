@@ -34,6 +34,8 @@ shoot result_dark.png     "theme=dark&lang=ar&profile=1&resume=1&click=%D8%A7%D8
 shoot edit_dark.png       "theme=dark&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%AA%D8%B9%D8%AF%D9%8A%D9%84"
 shoot profile_light.png   "theme=light&lang=ar&profile=1&attempt=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A"
 shoot settings_dark.png   "theme=dark&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA"
+shoot learn_light.png     "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85"
+shoot lesson_dark.png     "theme=dark&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86"
 shoot step1_dark.png      "theme=dark&lang=ar&step=0"
 shoot step4_light.png     "theme=light&lang=ar&step=3"
 
