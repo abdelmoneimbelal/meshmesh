@@ -165,6 +165,19 @@ check "settings has a back control" "$d" 'm-icon-btn m-back'
 check "the selected theme carries a check mark" "$d" 'm-seg-check'
 check "the theme control has three options" "$d" 'aria-pressed="true"'
 
+echo "== phase 04: the curriculum"
+d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
+check "learn lists the first unit" "$d" 'أول كلام'
+check "learn lists the second unit" "$d" 'في البيت'
+check "learn lists a real lesson" "$d" 'الأرقام والسن'
+check "learn states the counts" "$d" '9 درس'
+check "learn marks the other levels as coming" "$d" 'قريب'
+d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
+check "learn renders in english" "$d" 'At home'
+d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|الأرقام والسن")
+check "a lesson opens with its objectives" "$d" 'الأهداف'
+check "a lesson shows its explanation" "$d" 'الشرح'
+
 echo "== phase 03: the placement test"
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")
 check "the intro renders" "$d" 'حوالي ٧ دقايق'

@@ -1,7 +1,9 @@
-/** Learn, Practice and Progress in Phase 01: real screens with honest empty states. */
-import React from 'react';
+/** Learn (the real curriculum), Practice and Progress. */
+import React, { useState } from 'react';
 import { Mascot } from '../brand/mascot';
-import { Card, Chip, Empty, Note, Ring, Screen } from '../ds/ui';
+import { Button, Card, Chip, Dialog, Empty, Note, Ring, Screen } from '../ds/ui';
+import { CONTENT } from '../content';
+import type { Lesson } from '../content/types';
 import type { Attempt } from '../store/attempts';
 import { localeOf, t } from '../i18n';
 
@@ -15,34 +17,95 @@ function Header(props: { kicker: string; title: string }) {
 }
 
 export function Learn() {
+    const [open, setOpen] = useState<Lesson | null>(null);
+    const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const pkg = CONTENT.levels[0];
+    const lessons = pkg ? pkg.lessons.length : 0;
+    const exercises = pkg ? pkg.lessons.reduce((n, l) => n + l.exercises.length, 0) : 0;
+
     return (
         <Screen>
             <Header kicker={t('المنهج', 'Curriculum')} title={t('التعلّم', 'Learn')} />
-            <Card>
-                <Empty
-                    title={t('المنهج لسه بيتجهز', 'The curriculum is not here yet')}
-                    line={t('وحدات A1–C2 والدروس هتتبني في المرحلة الجاية. مفيش دروس وهمية هنا.', 'The A1–C2 units and lessons are built in the next phase. No placeholder lessons here.')}
-                >
-                    <Mascot mood="idle" size={104} />
-                </Empty>
-            </Card>
 
             <Card>
-                <div className="m-spread" style={{ marginBottom: 12 }}>
-                    <h3 className="m-head">{t('خريطة المنهج', 'The course map')}</h3>
-                    <Chip>{t('لسه مش مبني', 'Not built yet')}</Chip>
+                <div className="m-spread">
+                    <div className="m-grow">
+                        <h3 className="m-head">{t('المنهج من A1 لـ C2', 'The course from A1 to C2')}</h3>
+                        <p className="m-small" style={{ marginTop: 4 }}>
+                            {t(
+                                `${lessons} درس و${exercises} تمرين في المستوى الأول، وكلهم متخزنين جوه التطبيق.`,
+                                `${lessons} lessons and ${exercises} exercises in the first level, all stored inside the app.`
+                            )}
+                        </p>
+                    </div>
+                    <Chip brand>A1</Chip>
                 </div>
-                <div className="m-stack">
-                    {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((lvl) => (
-                        <div key={lvl} className="m-spread" style={{ padding: '10px 0', borderBottom: '1px solid var(--m-line)' }}>
-                            <span className="m-body" style={{ color: 'var(--m-ink)', fontWeight: 700 }}>{lvl}</span>
-                            <Chip>{t('قريب', 'Soon')}</Chip>
-                        </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+                    {levels.map((l) => (
+                        <span key={l} className={`m-chip${l === 'A1' ? ' m-chip-brand' : ''}`}>
+                            {l}
+                            {l !== 'A1' ? ` · ${t('قريب', 'soon')}` : ''}
+                        </span>
                     ))}
                 </div>
-                <p className="m-small" style={{ marginTop: 12 }}>{t('كل مستوى فيه وحدات ودرس يومي واختبار. المحتوى نفسه هو أول حاجة في المرحلة الجاية.', 'Each level holds units, a daily lesson and a test. The content itself is the first thing in the next phase.')}</p>
             </Card>
-            <Note>{t('الشاشة دي هتبقى خريطة المنهج: مستويات، وحدات، ودرس كل يوم.', 'This screen becomes the course map: levels, units, and one lesson a day.')}</Note>
+
+            {pkg
+                ? pkg.units.map((unit) => (
+                      <Card key={unit.id}>
+                          <div className="m-spread" style={{ marginBottom: 10 }}>
+                              <div className="m-grow">
+                                  <h3 className="m-head">{t(unit.title.ar, unit.title.en)}</h3>
+                                  <p className="m-small" style={{ marginTop: 4 }}>{t(unit.summary.ar, unit.summary.en)}</p>
+                              </div>
+                              <Chip>{unit.lessonIds.length}</Chip>
+                          </div>
+                          <div className="m-stack">
+                              {unit.lessonIds.map((id) => {
+                                  const lesson = pkg.lessons.find((l) => l.id === id);
+                                  if (!lesson) return null;
+                                  return (
+                                      <button
+                                          key={id}
+                                          type="button"
+                                          className="m-option"
+                                          onClick={() => setOpen(lesson)}
+                                          aria-label={t(lesson.title.ar, lesson.title.en)}
+                                      >
+                                          <span className="m-option-key" aria-hidden="true">{lesson.order}</span>
+                                          <span className="m-grow" style={{ textAlign: 'start' }}>
+                                              <span style={{ display: 'block', fontWeight: 700 }}>{t(lesson.title.ar, lesson.title.en)}</span>
+                                              <span className="m-small">{lesson.minutes} {t('دقيقة', 'min')} · {lesson.exercises.length} {t('تمرين', 'exercises')}</span>
+                                          </span>
+                                      </button>
+                                  );
+                              })}
+                          </div>
+                      </Card>
+                  ))
+                : null}
+
+            <Note>{t('المحتوى ده متخزن جوه التطبيق ومقروء من غير نت. التمارين التفاعلية بتيجي في المرحلة الجاية.', 'This content is stored inside the app and reads offline. The interactive exercises arrive in the next phase.')}</Note>
+
+            <Dialog open={Boolean(open)} title={open ? t(open.title.ar, open.title.en) : ''} onClose={() => setOpen(null)}>
+                {open ? (
+                    <div className="m-stack">
+                        <p className="m-tiny">{t('الأهداف', 'Objectives')}</p>
+                        {open.objectives.map((o, i) => (
+                            <p key={i} className="m-body">· {t(o.ar, o.en)}</p>
+                        ))}
+                        <p className="m-tiny" style={{ marginTop: 6 }}>{t('الشرح', 'Explanation')}</p>
+                        {open.explanation.ar.map((para, i) => (
+                            <p key={i} className="m-body">{t(para, open.explanation.en[i] || para)}</p>
+                        ))}
+                        <p className="m-tiny" style={{ marginTop: 6 }}>{t('أمثلة', 'Examples')}</p>
+                        {open.examples.map((ex, i) => (
+                            <p key={i} className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{ex.text}</p>
+                        ))}
+                        <Button block variant="quiet" onClick={() => setOpen(null)}>{t('اقفل', 'Close')}</Button>
+                    </div>
+                ) : null}
+            </Dialog>
         </Screen>
     );
 }

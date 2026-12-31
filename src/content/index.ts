@@ -8,4 +8,6 @@ export const CONTENT: ContentPackage = {
     levels: [A1],
 };
 
+export { EXERCISE_KINDS } from './types';
+
 export const LEVELS_IN_PACKAGE = CONTENT.levels.map((l) => l.level);

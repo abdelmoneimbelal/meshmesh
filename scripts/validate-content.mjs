@@ -20,6 +20,9 @@ const audioDir = path.join(root, 'android/assets/www/audio');
 const persian = /[\u0686\u067E\u06AF\u06D2]/;
 const arabic = /[\u0600-\u06FF]/;
 const seen = new Set();
+const prompts = new Map();
+const KINDS = new Set(['choice', 'selectWord', 'fill', 'match', 'order', 'correction', 'trueFalse', 'missingWords', 'translate', 'reading', 'listen']);
+const SKILLS = new Set(['vocabulary', 'grammar', 'listening', 'speaking', 'reading', 'writing']);
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -61,11 +64,20 @@ for (const pkg of CONTENT.levels) {
         if (lesson.exercises.length < 6) err(`${at}: only ${lesson.exercises.length} exercises`);
         if (!lesson.feedback.ar.trim() || !lesson.feedback.en.trim()) err(`${at}: no feedback`);
         if (!arabic.test(lesson.explanation.ar.join(' '))) err(`${at}: Arabic explanation is not Arabic`);
+        if (!SKILLS.has(lesson.skill)) err(`${at}: unknown skill ${lesson.skill}`);
         if (persian.test(JSON.stringify(lesson))) err(`${at}: Persian letter in Arabic text`);
 
         for (const e of lesson.exercises) {
             if (seen.has(e.id)) err(`${at}/${e.id}: duplicate exercise id`);
             seen.add(e.id);
+            if (!KINDS.has(e.kind)) err(`${e.id}: activity kind ${e.kind} is not supported by the engine`);
+            // The same instruction is fine; the same exercise is not.
+            const key = [e.prompt, JSON.stringify(e.options || e.words || e.text || e.pairs || e.answer || '')]
+                .join('|')
+                .trim()
+                .toLowerCase();
+            if (prompts.has(key)) err(`${e.id}: the same prompt already appears in ${prompts.get(key)}`);
+            else prompts.set(key, e.id);
             if (!e.prompt.trim()) err(`${e.id}: no prompt`);
             if (!e.explanation.ar.trim() || !e.explanation.en.trim()) err(`${e.id}: no explanation`);
             if (e.kind === 'choice' || e.kind === 'listen') {

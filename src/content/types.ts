@@ -48,7 +48,80 @@ export type Exercise =
           options: string[];
           answer: number;
           explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'selectWord';
+          prompt: string;
+          options: string[];
+          answer: number;
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'correction';
+          prompt: string;
+          options: string[];
+          answer: number;
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'trueFalse';
+          prompt: string;
+          answer: boolean;
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'match';
+          prompt: string;
+          pairs: { left: string; right: string }[];
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'missingWords';
+          prompt: string;
+          /** The text with two blanks written as {{1}} and {{2}}. */
+          text: string;
+          bank: string[];
+          answer: [string, string];
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'translate';
+          prompt: string;
+          /** The Arabic sentence the learner turns into English. */
+          source: string;
+          accepted: string[];
+          explanation: { ar: string; en: string };
+      }
+    | {
+          id: string;
+          kind: 'reading';
+          prompt: string;
+          passage: string;
+          options: string[];
+          answer: number;
+          explanation: { ar: string; en: string };
       };
+
+/** Every activity kind the engine can render and check. */
+export const EXERCISE_KINDS = [
+    'choice',
+    'selectWord',
+    'fill',
+    'match',
+    'order',
+    'correction',
+    'trueFalse',
+    'missingWords',
+    'translate',
+    'reading',
+    'listen',
+] as const;
 
 export type Lesson = {
     id: string;
