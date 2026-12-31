@@ -75,7 +75,7 @@ export function Player(props: { src: string; label: string }) {
             <audio
                 ref={ref}
                 src={props.src}
-                preload="metadata"
+                preload="auto"
                 onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                 onDurationChange={(e) => setDuration(e.currentTarget.duration)}
                 onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
