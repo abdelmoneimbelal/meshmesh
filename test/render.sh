@@ -170,13 +170,15 @@ d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
-check "learn states the counts" "$d" '63 درس'
-check "learn marks the other levels as coming" "$d" 'قريب'
+check "learn states the counts" "$d" '87 درس'
+checknot "no level is marked as coming any more" "$d" 'قريب'
 d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn shows the second level" "$d" 'المستوى الأساسي'
 check "learn shows the upper level" "$d" 'المستوى فوق المتوسط'
+check "learn shows the advanced level" "$d" 'المستوى المتقدم'
+check "learn shows the mastery level" "$d" 'المستوى الاحترافي'
 check "b1 listening lesson is listed" "$d" 'استماع: ميعاد المقابلة اتغير'
 check "a2 lessons are listed" "$d" 'الماضي البسيط'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|مهمة كلام: تتكلم دقيقة")
