@@ -18,7 +18,7 @@ function normalise(s: string): string {
 }
 
 export function isSupported(e: Exercise): boolean {
-    return e.kind === 'choice' || e.kind === 'correction' || e.kind === 'reading' || e.kind === 'fill' || e.kind === 'order';
+    return e.kind === 'choice' || e.kind === 'correction' || e.kind === 'reading' || e.kind === 'fill' || e.kind === 'order' || e.kind === 'listen';
 }
 
 export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (correct: number, total: number) => void }) {
@@ -114,7 +114,7 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
             ) : null}
             <p className="m-body" dir="auto" style={{ textAlign: 'start', fontWeight: 700 }}>{exercise.prompt}</p>
 
-            {exercise.kind === 'choice' || exercise.kind === 'correction' || exercise.kind === 'reading' ? (
+            {exercise.kind === 'choice' || exercise.kind === 'correction' || exercise.kind === 'reading' || exercise.kind === 'listen' ? (
                 <div className="m-stack" style={{ marginTop: 12 }}>
                     {exercise.options.map((opt, i) => {
                         const right = checked && i === exercise.answer;

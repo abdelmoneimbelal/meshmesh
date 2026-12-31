@@ -14,6 +14,8 @@ import { Placement } from './screens/Placement';
 import { Review } from './screens/Review';
 import { Vocabulary } from './screens/Vocabulary';
 import { Grammar } from './screens/Grammar';
+import { Listening } from './screens/Listening';
+import { Speaking } from './screens/Speaking';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
 import { loadAttempts, loadInProgress } from './store/attempts';
@@ -93,6 +95,8 @@ export function App() {
                         onReview={() => go('review')}
                         onVocabulary={() => go('vocabulary')}
                         onGrammar={() => go('grammar')}
+                        onListening={() => go('listening')}
+                        onSpeaking={() => go('speaking')}
                     />
                 );
             case 'review':
@@ -101,6 +105,10 @@ export function App() {
                 return <Vocabulary onBack={() => go('practice')} />;
             case 'grammar':
                 return <Grammar onBack={() => go('practice')} />;
+            case 'listening':
+                return <Listening onBack={() => go('practice')} />;
+            case 'speaking':
+                return <Speaking level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -126,7 +134,7 @@ export function App() {
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' ? 'practice' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' ? 'practice' : route;
 
     return (
         <div className="m-app">

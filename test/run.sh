@@ -13,6 +13,9 @@ $ES src/store/attempts.ts --bundle --platform=node --format=esm --outfile=/tmp/m
 $ES src/store/review.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-review.mjs >/dev/null
 $ES src/store/srs.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-srs.mjs >/dev/null
 $ES src/store/vocab.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-vocab.mjs >/dev/null
-node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/review.test.mjs test/srs.test.mjs test/vocab.test.mjs test/audio.test.mjs test/content.test.mjs test/bidi.test.mjs
+$ES src/sys/capabilities.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-caps.mjs >/dev/null
+$ES src/content/audio-assets.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-audio-assets.mjs >/dev/null
+$ES src/content/transcripts.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-transcripts.mjs >/dev/null
+node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/review.test.mjs test/srs.test.mjs test/vocab.test.mjs test/capabilities.test.mjs test/audio-assets.test.mjs test/audio.test.mjs test/content.test.mjs test/bidi.test.mjs
 node scripts/validate-content.mjs
 bash test/render.sh "${1:-/downloads/Meshmesh_2.0.apk}"

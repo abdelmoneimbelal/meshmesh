@@ -187,6 +187,19 @@ d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9
 check "the grammar library opens" "$d" 'مكتبة القواعد'
 check "the grammar library lists a topic" "$d" 'التعبير عن الرأي'
 check "the grammar library shows practice progress" "$d" 'موضوع'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
+check "practice links to the listening library" "$d" 'مكتبة الاستماع'
+check "practice links to speaking practice" "$d" 'تدريب الكلام'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9")
+check "the listening library opens" "$d" 'مكتبة الاستماع'
+check "the listening library lists clips" "$d" 'a1-lx-01'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9%7Ca1-lx-01")
+check "a clip opens with its controls" "$d" 'من الأول'
+check "a clip offers its transcript" "$d" 'النص'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85")
+check "speaking reports the device capabilities" "$d" 'إمكانيات الجهاز'
+check "speaking is honest about scoring" "$d" 'مش بيقيس نطقك'
+check "speaking offers listen and repeat" "$d" 'اسمع وكرر'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
