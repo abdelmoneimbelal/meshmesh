@@ -12,6 +12,8 @@ import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
 import { Placement } from './screens/Placement';
 import { Review } from './screens/Review';
+import { Vocabulary } from './screens/Vocabulary';
+import { Grammar } from './screens/Grammar';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
 import { loadAttempts, loadInProgress } from './store/attempts';
@@ -86,9 +88,19 @@ export function App() {
             case 'learn':
                 return <Learn />;
             case 'practice':
-                return <Practice onReview={() => go('review')} />;
+                return (
+                    <Practice
+                        onReview={() => go('review')}
+                        onVocabulary={() => go('vocabulary')}
+                        onGrammar={() => go('grammar')}
+                    />
+                );
             case 'review':
                 return <Review level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
+            case 'vocabulary':
+                return <Vocabulary onBack={() => go('practice')} />;
+            case 'grammar':
+                return <Grammar onBack={() => go('practice')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -114,7 +126,7 @@ export function App() {
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' ? 'practice' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' ? 'practice' : route;
 
     return (
         <div className="m-app">

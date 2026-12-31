@@ -162,7 +162,7 @@ export function Learn() {
     );
 }
 
-export function Practice(props: { onReview: () => void }) {
+export function Practice(props: { onReview: () => void; onVocabulary: () => void; onGrammar: () => void }) {
     const [due, setDue] = useState(0);
     const [ready, setReady] = useState(false);
     React.useEffect(() => {
@@ -188,6 +188,17 @@ export function Practice(props: { onReview: () => void }) {
                     <Button variant="brand" block onClick={props.onReview}>
                         {t('ابدأ المراجعة', 'Start the review')}
                     </Button>
+                </div>
+            </Card>
+
+            <Card>
+                <div className="m-spread" style={{ marginBottom: 8 }}>
+                    <h3 className="m-head">{t('المكتبات', 'Libraries')}</h3>
+                    <Chip>{t('١٤٣ كلمة · ٢٩ موضوع', '143 words · 29 topics')}</Chip>
+                </div>
+                <div className="m-stack">
+                    <Button block variant="quiet" onClick={props.onVocabulary}>{t('مكتبة الكلمات', 'Word library')}</Button>
+                    <Button block variant="quiet" onClick={props.onGrammar}>{t('مكتبة القواعد', 'Grammar library')}</Button>
                 </div>
             </Card>
 

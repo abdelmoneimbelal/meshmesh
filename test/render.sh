@@ -170,10 +170,23 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
 check "practice offers the review queue" "$d" 'مراجعة الكلمات'
 check "practice shows how many words are due" "$d" 'مستحقة'
 d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9")
-check "the review screen asks for a meaning" "$d" 'إيه معنى الكلمة دي؟'
-check "the review screen offers four meanings" "$d" 'm-option'
-d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9")
+check "the daily review shows what is due" "$d" 'المستحق النهاردة'
+check "the daily review shows what is upcoming" "$d" 'الجاي'
+check "the daily review shows what was done" "$d" 'خلصتها النهاردة'
+check "the daily review shows difficult words" "$d" 'كلمات صعبة'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%7C%D8%A7%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D9%82")
+check "the session asks for a meaning" "$d" 'إيه معنى الكلمة دي؟'
+check "the session offers meanings" "$d" 'm-option'
 check "a word with a clip offers its pronunciation" "$d" 'اسمع الكلمة'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA")
+check "the word library opens" "$d" 'مكتبة الكلمات'
+check "the word library has a search field" "$d" 'ابحث بالكلمة أو بالمعنى'
+check "the word library filters by level" "$d" 'كل المستويات'
+check "the word library lists a word" "$d" 'name'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF")
+check "the grammar library opens" "$d" 'مكتبة القواعد'
+check "the grammar library lists a topic" "$d" 'التعبير عن الرأي'
+check "the grammar library shows practice progress" "$d" 'موضوع'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
