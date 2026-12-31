@@ -80,3 +80,12 @@ Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v4.8/me
 - Package: 4 levels, 55 lessons, 289 exercises, 111 words, 21 grammar topics.
 - Speaking and writing lessons carry a `selfAssessment` block (task, model answer, checklist) and no exercises; the screen states plainly that the app does not mark them. `scripts/validate-content.mjs` and `test/content.test.mjs` both accept that shape, and the level word/grammar floors distinguish a finished level from one still being written.
 - Open: B1 and B2 have no listening lessons until clips exist (scripts sent to main). C1 and C2 are instalment three.
+
+## Instalment two, listening — v4.9 (versionCode 14, commit edb04cbf)
+
+Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v4.9/meshmesh-4.9.apk
+
+- Eight clips bundled (b1-lx-01..04, b2-lx-01..04), one listening lesson per unit in B1 and B2, three stated-fact questions plus three language exercises each.
+- Questions follow the spoken forms in the audio (half past eleven, eight fifteen, forty minutes, thirty per cent, four hundred). No transcript is displayed.
+- Package: 4 levels, 63 lessons, 337 exercises, 111 words, 21 grammar topics. Apk 12.8 MB.
+- `scripts/frames.sh` now also shoots `b1_listening_dark.png`; `test/render.sh` checks the B1 listening lesson is listed and that its player and clip label render.
