@@ -4,9 +4,10 @@ import { B1_U1_LESSONS } from './b1-u1';
 import { B1_U2_LESSONS } from './b1-u2';
 import { B1_U3_LESSONS } from './b1-u3';
 import { B1_U4_LESSONS } from './b1-u4';
+import { B1_LISTENING_LESSONS } from './b1-listening';
 
 export const B1: LevelPackage = {
-    version: 2,
+    version: 3,
     level: 'B1',
     title: { ar: 'المستوى المتوسط', en: 'Intermediate' },
     units: [
@@ -16,7 +17,7 @@ export const B1: LevelPackage = {
             order: 1,
             title: { ar: 'الرأي والكلام', en: 'Opinion and speaking' },
             summary: { ar: 'تقول رأيك وتبرره، وتتكلم دقيقة عن نفسك، وتقرا رسالة رسمية.', en: 'Give and support an opinion, speak for a minute, and read a formal letter.' },
-            lessonIds: B1_U1_LESSONS.map((l) => l.id),
+            lessonIds: [...B1_U1_LESSONS, ...B1_LISTENING_LESSONS.filter((l) => l.unitId === 'b1-u1')].map((l) => l.id),
         },
         {
             id: 'b1-u2',
@@ -24,7 +25,7 @@ export const B1: LevelPackage = {
             order: 2,
             title: { ar: 'الشغل والمقابلة', en: 'Work and interviews' },
             summary: { ar: 'تحكي عن خبرتك، وتقرا إعلان وظيفة، وتكتب إيميل تقديم.', en: 'Talk about your experience, read a job advert, and write an application email.' },
-            lessonIds: B1_U2_LESSONS.map((l) => l.id),
+            lessonIds: [...B1_U2_LESSONS, ...B1_LISTENING_LESSONS.filter((l) => l.unitId === 'b1-u2')].map((l) => l.id),
         },
         {
             id: 'b1-u3',
@@ -32,7 +33,7 @@ export const B1: LevelPackage = {
             order: 3,
             title: { ar: 'الصحة والعادات', en: 'Health and habits' },
             summary: { ar: 'تنصح وتشرح شرط، وتقرا مقال عن النوم، وتحكي عن عادة غيرتها.', en: 'Give advice and state conditions, read an article on sleep, and talk about a habit you changed.' },
-            lessonIds: B1_U3_LESSONS.map((l) => l.id),
+            lessonIds: [...B1_U3_LESSONS, ...B1_LISTENING_LESSONS.filter((l) => l.unitId === 'b1-u3')].map((l) => l.id),
         },
         {
             id: 'b1-u4',
@@ -40,10 +41,10 @@ export const B1: LevelPackage = {
             order: 4,
             title: { ar: 'السفر ومشاكله', en: 'Travel problems' },
             summary: { ar: 'تحكي مشكلة بالترتيب، وتقرا تقييم فندق، وتكتب تقييم قصير.', en: 'Tell a problem in order, read a hotel review, and write a short review.' },
-            lessonIds: B1_U4_LESSONS.map((l) => l.id),
+            lessonIds: [...B1_U4_LESSONS, ...B1_LISTENING_LESSONS.filter((l) => l.unitId === 'b1-u4')].map((l) => l.id),
         },
     ],
-    lessons: [...B1_U1_LESSONS, ...B1_U2_LESSONS, ...B1_U3_LESSONS, ...B1_U4_LESSONS],
+    lessons: [...B1_U1_LESSONS, ...B1_U2_LESSONS, ...B1_U3_LESSONS, ...B1_U4_LESSONS, ...B1_LISTENING_LESSONS],
     vocabulary: [
         { id: 'b1-w-opinion', level: 'B1', word: 'opinion', meaning: { ar: 'رأي' }, ipa: '/əˈpɪnjən/', example: 'In my opinion, the price is high.', category: 'discussion' },
         { id: 'b1-w-agree', level: 'B1', word: 'agree', meaning: { ar: 'يوافق' }, ipa: '/əˈɡriː/', example: 'I agree with you.', category: 'discussion' },

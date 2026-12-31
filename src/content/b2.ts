@@ -4,9 +4,10 @@ import { B2_U1_LESSONS } from './b2-u1';
 import { B2_U2_LESSONS } from './b2-u2';
 import { B2_U3_LESSONS } from './b2-u3';
 import { B2_U4_LESSONS } from './b2-u4';
+import { B2_LISTENING_LESSONS } from './b2-listening';
 
 export const B2: LevelPackage = {
-    version: 1,
+    version: 2,
     level: 'B2',
     title: { ar: 'المستوى فوق المتوسط', en: 'Upper intermediate' },
     units: [
@@ -16,7 +17,7 @@ export const B2: LevelPackage = {
             order: 1,
             title: { ar: 'الشغل والتواصل', en: 'Work and communication' },
             summary: { ar: 'تستخدم المجهول، وتقرا مقال عن الشغل من البيت، وتكتب إيميل رسمي.', en: 'Use the passive, read an article about working from home, and write a formal email.' },
-            lessonIds: B2_U1_LESSONS.map((l) => l.id),
+            lessonIds: [...B2_U1_LESSONS, ...B2_LISTENING_LESSONS.filter((l) => l.unitId === 'b2-u1')].map((l) => l.id),
         },
         {
             id: 'b2-u2',
@@ -24,7 +25,7 @@ export const B2: LevelPackage = {
             order: 2,
             title: { ar: 'المدينة والبيئة', en: 'City and environment' },
             summary: { ar: 'تتكلم عن موقف خيالي، وتقرا عن مدينة منعت العربيات، وتناقش قرار.', en: 'Talk about imagined situations, read about a city that closed streets to cars, and discuss a decision.' },
-            lessonIds: B2_U2_LESSONS.map((l) => l.id),
+            lessonIds: [...B2_U2_LESSONS, ...B2_LISTENING_LESSONS.filter((l) => l.unitId === 'b2-u2')].map((l) => l.id),
         },
         {
             id: 'b2-u3',
@@ -32,7 +33,7 @@ export const B2: LevelPackage = {
             order: 3,
             title: { ar: 'الأخبار والإعلام', en: 'News and media' },
             summary: { ar: 'تنقل كلام حد، وتقرا خبر وتعرف مصدره، وتلخص مقال.', en: 'Report what someone said, read a news report and its sources, and summarise an article.' },
-            lessonIds: B2_U3_LESSONS.map((l) => l.id),
+            lessonIds: [...B2_U3_LESSONS, ...B2_LISTENING_LESSONS.filter((l) => l.unitId === 'b2-u3')].map((l) => l.id),
         },
         {
             id: 'b2-u4',
@@ -40,10 +41,10 @@ export const B2: LevelPackage = {
             order: 4,
             title: { ar: 'المجتمع والعلاقات', en: 'Society and relationships' },
             summary: { ar: 'توصف وتستنتج، وتقرا مقال رأي، وتدافع عن موقف.', en: 'Describe and draw conclusions, read an opinion piece, and defend a position.' },
-            lessonIds: B2_U4_LESSONS.map((l) => l.id),
+            lessonIds: [...B2_U4_LESSONS, ...B2_LISTENING_LESSONS.filter((l) => l.unitId === 'b2-u4')].map((l) => l.id),
         },
     ],
-    lessons: [...B2_U1_LESSONS, ...B2_U2_LESSONS, ...B2_U3_LESSONS, ...B2_U4_LESSONS],
+    lessons: [...B2_U1_LESSONS, ...B2_U2_LESSONS, ...B2_U3_LESSONS, ...B2_U4_LESSONS, ...B2_LISTENING_LESSONS],
     vocabulary: [
         { id: 'b2-w-output', level: 'B2', word: 'output', meaning: { ar: 'الإنتاج / المخرجات' }, ipa: '/ˈaʊtpʊt/', example: 'Output rose after the change.', category: 'work' },
         { id: 'b2-w-commute', level: 'B2', word: 'commute', meaning: { ar: 'مشوار الشغل' }, ipa: '/kəˈmjuːt/', example: 'My commute takes forty minutes.', category: 'work' },
