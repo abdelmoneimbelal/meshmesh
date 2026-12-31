@@ -191,7 +191,8 @@ check "no official certificate is promised" "$d" 'مش شهادة CEFR رسمي�
 check "the result can be adopted as the profile level" "$d" 'خلّي ده مستواك في حسابك'
 d=$(dom "theme=dark&lang=ar&profile=1&resume=1&click=ابدأ الاختبار|كمّل المحاولة")
 check "a listening item plays its own audio file" "$d" 'audio/lx-'
-check "the listening question is marked as listening" "$d" 'اسمع السؤال'
+check "the listening question carries its own player" "$d" 'm-player-btn'
+check "the player shows the clip length" "$d" 'm-player-time'
 d=$(dom "theme=light&lang=ar&profile=1&attempt=1")
 check "a saved result is visible on home" "$d" 'B1'
 d=$(dom "theme=dark&lang=ar&profile=1&attempt=1&click=تقدّمي")
