@@ -139,6 +139,16 @@ export type Lesson = {
     explanation: { ar: string[]; en: string[] };
     examples: Example[];
     exercises: Exercise[];
+    /**
+     * Speaking and writing lessons only. Offline there is no honest way to grade
+     * free production, so the learner does the task and judges it against a model
+     * answer and a checklist. The app never pretends to mark it.
+     */
+    selfAssessment?: {
+        task: { ar: string; en: string };
+        modelAnswer: string;
+        checklist: { ar: string; en: string }[];
+    };
     /** Shown after the exercises, whatever the score. */
     feedback: { ar: string; en: string };
 };

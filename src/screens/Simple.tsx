@@ -105,6 +105,21 @@ export function Learn() {
                         {open.examples.map((ex, i) => (
                             <p key={i} className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{ex.text}</p>
                         ))}
+                        {open.selfAssessment ? (
+                            <div className="m-stack" style={{ marginTop: 8 }}>
+                                <p className="m-tiny">{t('المهمة', 'The task')}</p>
+                                <BidiText className="m-body" text={t(open.selfAssessment.task.ar, open.selfAssessment.task.en)} />
+                                <p className="m-tiny">{t('إجابة نموذجية', 'A model answer')}</p>
+                                <p className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{open.selfAssessment.modelAnswer}</p>
+                                <p className="m-tiny">{t('قايمتك', 'Your checklist')}</p>
+                                {open.selfAssessment.checklist.map((c, i) => (
+                                    <BidiText key={i} className="m-small" text={`· ${t(c.ar, c.en)}`} />
+                                ))}
+                                <Note>
+                                    {t('التطبيق مش بيصحح الكلام ولا الكتابة. إنت اللي تحكم على محاولتك بالقايمة دي، وده مقصود: التصحيح الآلي للنطق أو الكتابة الحرة مش أمانة من غير مراجعة بشر.', 'The app does not mark your speaking or writing. You judge your own attempt against this checklist, on purpose: automatic marking of pronunciation or free writing would not be honest.')}
+                                </Note>
+                            </div>
+                        ) : null}
                         {open.exercises.some((e) => e.kind === 'listen') ? (
                             <div className="m-stack" style={{ marginTop: 8 }}>
                                 <p className="m-tiny">{t('تسجيلات الدرس', 'The lesson’s clips')}</p>

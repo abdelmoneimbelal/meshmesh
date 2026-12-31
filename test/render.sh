@@ -170,13 +170,18 @@ d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
-check "learn states the counts" "$d" '31 درس'
+check "learn states the counts" "$d" '55 درس'
 check "learn marks the other levels as coming" "$d" 'قريب'
 d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn shows the second level" "$d" 'المستوى الأساسي'
+check "learn shows the upper level" "$d" 'المستوى فوق المتوسط'
 check "a2 lessons are listed" "$d" 'الماضي البسيط'
+d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|مهمة كلام: تتكلم دقيقة")
+check "a speaking lesson says the app does not mark it" "$d" 'التطبيق مش بيصحح الكلام'
+check "it offers a model answer" "$d" 'إجابة نموذجية'
+check "it offers a checklist" "$d" 'قايمتك'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|الأرقام والسن")
 check "a lesson opens with its objectives" "$d" 'الأهداف'
 check "a lesson shows its explanation" "$d" 'الشرح'

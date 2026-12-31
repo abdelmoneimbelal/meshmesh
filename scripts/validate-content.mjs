@@ -61,7 +61,19 @@ for (const pkg of CONTENT.levels) {
         if (!lesson.objectives.length) err(`${at}: no objectives`);
         if (!lesson.explanation.ar.length || !lesson.explanation.en.length) err(`${at}: no explanation`);
         if (!lesson.examples.length) err(`${at}: no examples`);
-        if (lesson.exercises.length < 6) err(`${at}: only ${lesson.exercises.length} exercises`);
+        const selfAssessed = lesson.skill === 'speaking' || lesson.skill === 'writing';
+        if (selfAssessed) {
+            const sa = lesson.selfAssessment;
+            if (!sa) err(`${at}: a ${lesson.skill} lesson needs a self-assessment block`);
+            else {
+                if (!sa.task.ar.trim() || !sa.task.en.trim()) err(`${at}: self-assessment has no task`);
+                if (!sa.modelAnswer.trim()) err(`${at}: self-assessment has no model answer`);
+                if (sa.checklist.length < 3) err(`${at}: self-assessment checklist has ${sa.checklist.length} items`);
+                for (const c of sa.checklist) if (!c.ar.trim() || !c.en.trim()) err(`${at}: an empty checklist item`);
+            }
+        } else if (lesson.exercises.length < 6) {
+            err(`${at}: only ${lesson.exercises.length} exercises`);
+        }
         if (!lesson.feedback.ar.trim() || !lesson.feedback.en.trim()) err(`${at}: no feedback`);
         if (!arabic.test(lesson.explanation.ar.join(' '))) err(`${at}: Arabic explanation is not Arabic`);
         if (!SKILLS.has(lesson.skill)) err(`${at}: unknown skill ${lesson.skill}`);
