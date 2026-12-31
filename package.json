@@ -1,0 +1,14 @@
+{
+  "name": "meshmesh",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Meshmesh — learn English with Meshmesh",
+  "scripts": {
+    "build": "bash build.sh 1 1.0",
+    "test": "bash test/run.sh"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
