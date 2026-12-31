@@ -1,6 +1,8 @@
 /** A2, unit 1 — the past: where you went, what you did, and a trip to read. */
 import type { Lesson } from './types';
 
+import { A2_LISTENING_LESSONS } from './a2-listening';
+
 export const A2_U1_LESSONS: Lesson[] = [
     {
         id: 'a2-u1-l1',
@@ -166,4 +168,5 @@ export const A2_U1_LESSONS: Lesson[] = [
             en: 'Look for four things: who, when, where, how much. Find them and you have understood the email.',
         },
     },
+    ...A2_LISTENING_LESSONS.filter((l) => l.unitId === 'a2-u1'),
 ];

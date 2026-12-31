@@ -1,6 +1,8 @@
 /** A2, unit 2 — comparing, shopping, and a review of the level so far. */
 import type { Lesson } from './types';
 
+import { A2_LISTENING_LESSONS } from './a2-listening';
+
 export const A2_U2_LESSONS: Lesson[] = [
     {
         id: 'a2-u2-l1',
@@ -125,4 +127,5 @@ export const A2_U2_LESSONS: Lesson[] = [
             en: 'If you passed the review, you are ready for the next unit. If not, the lesson you missed is your next step.',
         },
     },
+    ...A2_LISTENING_LESSONS.filter((l) => l.unitId === 'a2-u2'),
 ];

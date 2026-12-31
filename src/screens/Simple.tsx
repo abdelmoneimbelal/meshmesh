@@ -118,9 +118,9 @@ export function Learn() {
                                             byClip.set(clip, list);
                                             return byClip;
                                         }, new Map<string, string[]>())
-                                ).map(([clip, prompts]) => (
+                                ).map(([clip, prompts], clipIndex) => (
                                     <div key={clip}>
-                                        <Player src={`audio/${clip}.wav`} label={t('تسجيل واحد', 'One clip')} />
+                                        <Player src={`audio/${clip}.wav`} label={t(`تسجيل ${clipIndex + 1}`, `Clip ${clipIndex + 1}`)} />
                                         <div className="m-stack" style={{ marginTop: 6 }}>
                                             {prompts.map((prompt, i) => (
                                                 <p key={i} className="m-small" dir="auto" style={{ textAlign: 'start' }}>· {prompt}</p>

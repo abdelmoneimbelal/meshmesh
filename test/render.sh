@@ -170,7 +170,7 @@ d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
-check "learn states the counts" "$d" '23 درس'
+check "learn states the counts" "$d" '31 درس'
 check "learn marks the other levels as coming" "$d" 'قريب'
 d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
