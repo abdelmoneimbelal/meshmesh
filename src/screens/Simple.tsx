@@ -6,6 +6,7 @@ import { CONTENT } from '../content';
 import { Player } from '../ds/player';
 import type { Lesson } from '../content/types';
 import type { Attempt } from '../store/attempts';
+import { dueCount, loadReview } from '../store/review';
 import { localeOf, t } from '../i18n';
 
 function Header(props: { kicker: string; title: string }) {
@@ -161,17 +162,33 @@ export function Learn() {
     );
 }
 
-export function Practice() {
+export function Practice(props: { onReview: () => void }) {
+    const [due, setDue] = useState(0);
+    const [ready, setReady] = useState(false);
+    React.useEffect(() => {
+        const state = loadReview();
+        setDue(dueCount(state.cards, new Date()));
+        setReady(true);
+    }, []);
     return (
         <Screen>
             <Header kicker={t('تدريب', 'Practice')} title={t('تدريب سريع', 'Practice')} />
-            <Card>
-                <Empty
-                    title={t('مفيش تدريبات لسه', 'No exercises yet')}
-                    line={t('هنا هتلاقي تدريبات قصيرة على اللي اتعلمته: كلمات، ومواقف، واستماع. لسه مش مبني.', 'Short exercises on what you have learned will live here: words, situations, listening. Not built yet.')}
-                >
-                    <Mascot mood="idle" size={104} />
-                </Empty>
+            <Card hero>
+                <div className="m-spread" style={{ marginBottom: 8 }}>
+                    <h3 className="m-head">{t('مراجعة الكلمات', 'Word review')}</h3>
+                    <Chip brand>{ready ? t(`${due} مستحقة`, `${due} due`) : ''}</Chip>
+                </div>
+                <p className="m-body">
+                    {t(
+                        'الكلمات اللي اتعلمتها بترجعلك على مواعيد: اللي بتعرفها بتبعد، واللي بتغلط فيها بترجع بكرة.',
+                        'Words you have learned come back on a schedule: the ones you know move further away, the ones you miss return tomorrow.',
+                    )}
+                </p>
+                <div className="m-stack" style={{ marginTop: 12 }}>
+                    <Button variant="brand" block onClick={props.onReview}>
+                        {t('ابدأ المراجعة', 'Start the review')}
+                    </Button>
+                </div>
             </Card>
 
             <Card>
