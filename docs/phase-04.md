@@ -70,3 +70,13 @@ The Learn screen reads the package directly: level chips with A1 live and the re
 `test/content.test.mjs` — package loads, hierarchy closes both ways, ids unique, no title-only lessons, every answer key checkable, every kind declared by the engine, vocabulary complete and self-consistent, grammar practice ids real, and the known skill gap asserted so the report cannot drift.
 
 `test/render.sh` — the Learn screen in both languages, the unit and lesson lists, the counts, and a lesson opening with its objectives and explanation.
+
+## Instalment two — v4.8 (versionCode 13, commit 15daa1c)
+
+Released: https://github.com/abdelmoneimbelal/meshmesh/releases/download/v4.8/meshmesh-4.8.apk
+
+- B1 complete: b1-u1 opinions, b1-u2 work and interviews, b1-u3 health and habits, b1-u4 travel problems (12 lessons).
+- B2 complete: b2-u1 work and communication, b2-u2 city and environment, b2-u3 news and media, b2-u4 society and relationships (12 lessons).
+- Package: 4 levels, 55 lessons, 289 exercises, 111 words, 21 grammar topics.
+- Speaking and writing lessons carry a `selfAssessment` block (task, model answer, checklist) and no exercises; the screen states plainly that the app does not mark them. `scripts/validate-content.mjs` and `test/content.test.mjs` both accept that shape, and the level word/grammar floors distinguish a finished level from one still being written.
+- Open: B1 and B2 have no listening lessons until clips exist (scripts sent to main). C1 and C2 are instalment three.
