@@ -1,5 +1,6 @@
 /** The component library. Every screen is built from these and nothing else. */
 import React from 'react';
+import { splitBidi } from './bidi';
 
 export function Screen(props: { children: React.ReactNode }) {
     return <div className="m-screen">{props.children}</div>;
@@ -155,6 +156,25 @@ export function ErrorNote(props: { children: React.ReactNode }) {
 
 export function Note(props: { children: React.ReactNode }) {
     return <div className="m-note">{props.children}</div>;
+}
+
+/** Renders Arabic prose that quotes English: each Latin run is isolated, so
+ *  its punctuation stays with it. */
+export function BidiText(props: { text: string; className?: string; style?: React.CSSProperties }) {
+    const runs = splitBidi(props.text);
+    return (
+        <p className={props.className} style={props.style}>
+            {runs.map((r, i) =>
+                r.latin ? (
+                    <bdi key={i} dir="ltr">
+                        {r.text}
+                    </bdi>
+                ) : (
+                    <React.Fragment key={i}>{r.text}</React.Fragment>
+                )
+            )}
+        </p>
+    );
 }
 
 /** The one back control. Same place, same shape, both directions. */

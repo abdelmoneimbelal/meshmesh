@@ -177,6 +177,9 @@ check "learn renders in english" "$d" 'At home'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|الأرقام والسن")
 check "a lesson opens with its objectives" "$d" 'الأهداف'
 check "a lesson shows its explanation" "$d" 'الشرح'
+check "the lesson says the exercises come later" "$d" 'التمارين التفاعلية في المرحلة الجاية'
+check "English inside Arabic is isolated for bidi" "$d" '<bdi dir="ltr">'
+check "the English run keeps its full stop" "$d" 'ten.</bdi>'
 
 echo "== phase 03: the placement test"
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")

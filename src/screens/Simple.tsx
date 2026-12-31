@@ -1,7 +1,7 @@
 /** Learn (the real curriculum), Practice and Progress. */
 import React, { useState } from 'react';
 import { Mascot } from '../brand/mascot';
-import { Button, Card, Chip, Dialog, Empty, Note, Ring, Screen } from '../ds/ui';
+import { BidiText, Button, Card, Chip, Dialog, Empty, Note, Ring, Screen } from '../ds/ui';
 import { CONTENT } from '../content';
 import type { Lesson } from '../content/types';
 import type { Attempt } from '../store/attempts';
@@ -96,12 +96,20 @@ export function Learn() {
                         ))}
                         <p className="m-tiny" style={{ marginTop: 6 }}>{t('الشرح', 'Explanation')}</p>
                         {open.explanation.ar.map((para, i) => (
-                            <p key={i} className="m-body">{t(para, open.explanation.en[i] || para)}</p>
+                            <BidiText key={i} className="m-body" text={t(para, open.explanation.en[i] || para)} />
                         ))}
                         <p className="m-tiny" style={{ marginTop: 6 }}>{t('أمثلة', 'Examples')}</p>
                         {open.examples.map((ex, i) => (
                             <p key={i} className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{ex.text}</p>
                         ))}
+                        <div style={{ marginTop: 8 }}>
+                            <Button block variant="quiet" disabled onClick={() => undefined}>
+                                {t('التمارين التفاعلية في المرحلة الجاية', 'Interactive exercises arrive next phase')}
+                            </Button>
+                            <p className="m-small" style={{ marginTop: 6 }}>
+                                {t('الدرس ده للقراءة بس دلوقتي: أهدافه وشرحه وأمثلته. التمارين هتتفتح هنا في المرحلة الجاية.', 'This lesson is reading only for now: objectives, explanation and examples. The exercises will open here in the next phase.')}
+                            </p>
+                        </div>
                         <Button block variant="quiet" onClick={() => setOpen(null)}>{t('اقفل', 'Close')}</Button>
                     </div>
                 ) : null}

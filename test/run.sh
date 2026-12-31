@@ -4,10 +4,11 @@ cd "$(dirname "$0")/.."
 ES=/usr/lib/node_modules/tsx/node_modules/esbuild/bin/esbuild
 $ES src/store/profile.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-store.mjs >/dev/null
 $ES src/test/questions.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-questions.mjs >/dev/null
+$ES src/ds/bidi.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-bidi.mjs >/dev/null
 $ES src/content/index.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-content.mjs >/dev/null
 $ES src/test/listening.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-listening.mjs >/dev/null
 $ES src/test/engine.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-engine.mjs >/dev/null
 $ES src/store/attempts.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-attempts.mjs >/dev/null
-node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/audio.test.mjs test/content.test.mjs
+node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/audio.test.mjs test/content.test.mjs test/bidi.test.mjs
 node scripts/validate-content.mjs
 bash test/render.sh "${1:-/downloads/Meshmesh_2.0.apk}"
