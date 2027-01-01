@@ -61,6 +61,48 @@ cat > "$DIR/www/seed.js" <<SEEDJS
     return { text: bits[0], left: bits.length > 1 ? Number(bits[1]) : 1 };
   });
   var pick = q2.get('pick');
+  var finish = q2.get('finish') === '1';
+  if (finish) {
+    var rounds = 0;
+    var drive = setInterval(function () {
+      rounds++;
+      if (rounds > 600) { clearInterval(drive); return; }
+      var dialogs = document.querySelectorAll('.m-dialog');
+      var scope = dialogs.length ? dialogs[dialogs.length - 1] : null;
+      if (!scope) return;
+      var btns = Array.prototype.slice.call(scope.querySelectorAll('button')).filter(function (b) { return !b.disabled; });
+      function byText(text) { for (var i = 0; i < btns.length; i++) { if ((btns[i].textContent || '').indexOf(text) >= 0) return btns[i]; } return null; }
+      var input = scope.querySelector('.m-input');
+      if (input && !input.value) {
+        var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+        setter.call(input, 'was');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      var nextBtn = byText('التالي');
+      if (nextBtn) { nextBtn.click(); return; }
+      var checkBtn = byText('تحقق');
+      if (checkBtn) { checkBtn.click(); return; }
+      var rows = Array.prototype.slice.call(scope.querySelectorAll('[data-match-row]'));
+      var openRow = null;
+      for (var r = 0; r < rows.length; r++) {
+        var rowBtns = Array.prototype.slice.call(rows[r].querySelectorAll('button'));
+        var answered = rowBtns.some(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+        if (!answered && rowBtns.length) { openRow = rowBtns[0]; break; }
+      }
+      if (openRow) { openRow.click(); return; }
+      var opt = null;
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].classList.contains('m-option') && btns[i].getAttribute('aria-pressed') !== 'true') { opt = btns[i]; break; }
+      }
+      if (opt) { opt.click(); return; }
+      var chip = null;
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].classList.contains('m-chip') && btns[j].getAttribute('aria-pressed') !== 'true' && (btns[j].textContent || '').trim().length) { chip = btns[j]; break; }
+      }
+      if (chip) { chip.click(); return; }
+    }, 80);
+  }
   var typed = q2.get('type');
   var submit = q2.get('submit') === '1';
   if (!labels.length && pick === null && !typed) return;
@@ -257,7 +299,6 @@ check "it offers a checklist" "$d" 'قايمتك'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|الأرقام والسن")
 check "a lesson opens with its objectives" "$d" 'الأهداف'
 check "a lesson shows its explanation" "$d" 'الشرح'
-check "the lesson says the exercises come later" "$d" 'التمارين التفاعلية في المرحلة الجاية'
 check "English inside Arabic is isolated for bidi" "$d" '<bdi dir="ltr">'
 check "the English run keeps its full stop" "$d" 'ten.</bdi>'
 d=$(dom "theme=dark&lang=ar&profile=1&click=التعلّم|استماع: في الكافيه")
@@ -331,8 +372,11 @@ check "progress shows the stored xp" "$d" '145'
 check "progress counts finished lessons" "$d" '1 / 95'
 check "progress shows the longest streak" "$d" 'أطول سلسلة'
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86")
-check "a lesson can be finished from its page" "$d" 'خلصت الدرس ده'
-d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86%7C%D8%AE%D9%84%D8%B5%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%20%D8%AF%D9%87")
+check "a lesson runs its own exercises" "$d" 'تمارين الدرس'
+check "the runner counts the lesson's exercises" "$d" '1 من'
+check "the lesson says completion comes from the last answer" "$d" 'لما تجاوب آخر تمرين'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86&finish=1")
+check "answering every exercise finishes the lesson" "$d" 'خلصت التمارين'
 check "finishing it celebrates the first achievement" "$d" 'إنجاز جديد'
 check "the celebration names the achievement" "$d" 'أول درس'
 

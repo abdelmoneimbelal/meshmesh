@@ -9,6 +9,7 @@ import type { Attempt } from '../store/attempts';
 import { dueCount, loadReview } from '../store/review';
 import { isDone, loadLessons } from '../store/lessons';
 import { lessonFinishedNow } from '../rewards/celebrate';
+import { ExerciseRunner } from '../ds/exercise';
 import { rewardsView } from '../rewards/earn';
 import { formatDate, t } from '../i18n';
 
@@ -152,22 +153,21 @@ export function Learn() {
                             </div>
                         ) : null}
                         <div style={{ marginTop: 8 }}>
-                            <Button
-                                block
-                                variant="brand"
-                                disabled={isDone(lessons, open.id)}
-                                onClick={() => {
+                            <div className="m-spread" style={{ marginBottom: 6 }}>
+                                <p className="m-tiny">{t('تمارين الدرس', 'The lesson’s exercises')}</p>
+                                {isDone(lessons, open.id) ? <Chip brand>{t('الدرس ده خلصته', 'You finished this lesson')}</Chip> : null}
+                            </div>
+                            <ExerciseRunner
+                                exercises={open.exercises}
+                                onFinish={() => {
                                     lessonFinishedNow(open.id);
                                     setLessons(loadLessons());
-                                    setOpen(null);
                                 }}
-                            >
-                                {isDone(lessons, open.id) ? t('الدرس ده خلصته', 'You finished this lesson') : t('خلصت الدرس ده', 'I finished this lesson')}
-                            </Button>
+                            />
                             <p className="m-small" style={{ marginTop: 6 }}>
                                 {t(
-                                    'الدرس هنا للقراءة: أهدافه وشرحه وأمثلته. التمارين التفاعلية في المرحلة الجاية، واللي بيفتح النقط دلوقتي هو الدرس اللي تخلصه.',
-                                    'The lesson is read here: objectives, explanation and examples. The interactive exercises arrive in the next phase; what earns XP today is a lesson you finish.',
+                                    'الدرس بيتحسب خلص لما تجاوب آخر تمرين فيه، صح أو غلط. التصحيح بيفضل ظاهر، والتطبيق مش بيقول إنه قيّمك.',
+                                    'The lesson counts as finished when you answer its last exercise, right or wrong. The correction stays visible, and the app does not claim to have graded you.',
                                 )}
                             </p>
                         </div>

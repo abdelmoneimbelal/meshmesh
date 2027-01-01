@@ -1,40 +1,52 @@
 /**
  * One exercise at a time, checked offline.
  *
- * This is the small runner the grammar library uses. It covers the kinds the
- * grammar practice actually uses: choice, correction, reading, fill and order.
- * Any other kind is reported as not supported here rather than shown as if it
- * worked.
+ * It covers every kind the curriculum writes, so a lesson can be run to its last
+ * question without skipping one. An exercise is finished when it is answered,
+ * right or wrong; the correction stays on screen, and the last answer is what
+ * ends the set.
  */
 import React, { useState } from 'react';
 import type { Exercise } from '../content/types';
 import { Button, Card, Chip } from './ui';
 import { t } from '../i18n';
+import { answerOf, canCheck, emptyGiven, isCorrect } from './exercise-check';
+import type { Given } from './exercise-check';
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-
-function normalise(s: string): string {
-    return s.toLowerCase().replace(/[.,!?;:'"’]/g, '').replace(/\s+/g, ' ').trim();
-}
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export function isSupported(e: Exercise): boolean {
-    return e.kind === 'choice' || e.kind === 'correction' || e.kind === 'reading' || e.kind === 'fill' || e.kind === 'order' || e.kind === 'listen';
+    return (
+        e.kind === 'choice' ||
+        e.kind === 'selectWord' ||
+        e.kind === 'correction' ||
+        e.kind === 'reading' ||
+        e.kind === 'fill' ||
+        e.kind === 'translate' ||
+        e.kind === 'order' ||
+        e.kind === 'listen' ||
+        e.kind === 'trueFalse' ||
+        e.kind === 'match' ||
+        e.kind === 'missingWords'
+    );
 }
 
-export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (correct: number, total: number) => void }) {
+export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (correct: number, total: number) => void; onAnswer?: (index: number) => void }) {
     const list = props.exercises.filter(isSupported);
     const [index, setIndex] = useState(0);
-    const [picked, setPicked] = useState<number | null>(null);
-    const [typed, setTyped] = useState('');
-    const [built, setBuilt] = useState<string[]>([]);
+    const [given, setGiven] = useState<Given>(emptyGiven());
     const [checked, setChecked] = useState(false);
     const [correct, setCorrect] = useState(0);
     const [finished, setFinished] = useState(false);
 
-    const exercise = list[index];
     if (!list.length) {
-        return <Card><p className="m-small">{t('مفيش تمارين على الموضوع ده.', 'This topic has no exercises here.')}</p></Card>;
+        return (
+            <Card>
+                <p className="m-small">{t('الدرس ده مفيهوش تمارين.', 'This lesson has no exercises.')}</p>
+            </Card>
+        );
     }
+
     if (finished) {
         const total = list.length;
         return (
@@ -46,10 +58,10 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                 <p className="m-body">
                     {t(
                         correct === total
-                            ? 'كله صح. جرّب موضوع تاني أو ارجع للمكتبة.'
+                            ? 'كله صح. جرّب درس تاني أو ارجع للمنهج.'
                             : 'الغلط جزء من التعلم. اقرا الشرح تاني وجرّب من جديد.',
                         correct === total
-                            ? 'All correct. Try another topic or go back to the library.'
+                            ? 'All correct. Try another lesson or go back to the curriculum.'
                             : 'The misses are part of it. Read the explanation again and retry.',
                     )}
                 </p>
@@ -59,11 +71,9 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                         block
                         onClick={() => {
                             setIndex(0);
-                            setCorrect(0);
-                            setPicked(null);
-                            setTyped('');
-                            setBuilt([]);
+                            setGiven(emptyGiven());
                             setChecked(false);
+                            setCorrect(0);
                             setFinished(false);
                         }}
                     >
@@ -74,34 +84,30 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
         );
     }
 
-    const isRight = (): boolean => {
-        if (exercise.kind === 'fill') return exercise.accepted.some((a) => normalise(a) === normalise(typed));
-        if (exercise.kind === 'order') return normalise(built.join(' ')) === normalise(exercise.answer);
-        return picked === exercise.answer;
-    };
+    const exercise = list[index];
+    const right = isCorrect(exercise, given);
+    const set = (patch: Partial<Given>) => setGiven({ ...given, ...patch });
 
     const check = () => {
         if (checked) return;
-        const ok = isRight();
         setChecked(true);
+        const ok = isCorrect(exercise, given);
         if (ok) setCorrect((n) => n + 1);
+        props.onAnswer?.(index);
+        if (index === list.length - 1) {
+            setFinished(true);
+            props.onFinish?.(ok ? correct + 1 : correct, list.length);
+        }
     };
 
     const next = () => {
-        const total = list.length;
-        if (index + 1 >= total) {
-            setFinished(true);
-            props.onFinish?.(correct, total);
-            return;
-        }
         setIndex(index + 1);
-        setPicked(null);
-        setTyped('');
-        setBuilt([]);
+        setGiven(emptyGiven());
         setChecked(false);
     };
 
-    const canCheck = exercise.kind === 'fill' ? typed.trim().length > 0 : exercise.kind === 'order' ? built.length > 0 : picked !== null;
+    const optionsKind =
+        exercise.kind === 'choice' || exercise.kind === 'selectWord' || exercise.kind === 'correction' || exercise.kind === 'reading' || exercise.kind === 'listen';
 
     return (
         <Card>
@@ -110,42 +116,67 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                 <Chip>{exercise.kind}</Chip>
             </div>
             {exercise.kind === 'reading' ? (
-                <p className="m-body" dir="ltr" style={{ textAlign: 'start', marginBottom: 10 }}>{exercise.passage}</p>
+                <p className="m-body" dir="ltr" style={{ textAlign: 'start', marginBottom: 10 }}>
+                    {exercise.passage}
+                </p>
             ) : null}
-            <p className="m-body" dir="auto" style={{ textAlign: 'start', fontWeight: 700 }}>{exercise.prompt}</p>
+            <p className="m-body" dir="auto" style={{ textAlign: 'start', fontWeight: 700 }}>
+                {exercise.prompt}
+            </p>
+            {exercise.kind === 'listen' ? (
+                <p className="m-small" style={{ marginTop: 6 }}>
+                    {t(`تسجيل ${exercise.audioId}`, `Clip ${exercise.audioId}`)}
+                </p>
+            ) : null}
 
-            {exercise.kind === 'choice' || exercise.kind === 'correction' || exercise.kind === 'reading' || exercise.kind === 'listen' ? (
+            {optionsKind ? (
                 <div className="m-stack" style={{ marginTop: 12 }}>
                     {exercise.options.map((opt, i) => {
-                        const right = checked && i === exercise.answer;
-                        const wrong = checked && picked === i && i !== exercise.answer;
+                        const isRight = checked && i === exercise.answer;
+                        const isWrong = checked && given.picked === i && i !== exercise.answer;
                         return (
                             <button
                                 key={i}
                                 type="button"
                                 className="m-option"
-                                aria-pressed={picked === i}
+                                aria-pressed={given.picked === i}
                                 disabled={checked}
-                                onClick={() => setPicked(i)}
+                                onClick={() => set({ picked: i })}
                             >
-                                <span className="m-option-key" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span>
-                                <span dir="ltr" style={{ textAlign: 'start' }}>{opt}</span>
+                                <span className="m-option-key" aria-hidden="true">
+                                    {isRight ? '✓' : isWrong ? '✕' : LETTERS[i]}
+                                </span>
+                                <span dir="ltr" style={{ textAlign: 'start' }}>
+                                    {opt}
+                                </span>
                             </button>
                         );
                     })}
                 </div>
             ) : null}
 
-            {exercise.kind === 'fill' ? (
+            {exercise.kind === 'fill' || exercise.kind === 'translate' ? (
                 <div style={{ marginTop: 12 }}>
-                    <input className="m-input" dir="ltr" value={typed} disabled={checked} onChange={(e) => setTyped(e.target.value)} aria-label={t('إجابتك', 'Your answer')} />
+                    {exercise.kind === 'translate' ? (
+                        <p className="m-small" dir="rtl" style={{ marginBottom: 6 }}>
+                            {exercise.source}
+                        </p>
+                    ) : null}
+                    <input
+                        className="m-input"
+                        dir="ltr"
+                        value={given.typed}
+                        disabled={checked}
+                        onChange={(e) => set({ typed: e.target.value })}
+                        aria-label={t('إجابتك', 'Your answer')}
+                    />
                 </div>
             ) : null}
 
             {exercise.kind === 'order' ? (
                 <div style={{ marginTop: 12 }}>
                     <div className="m-body" dir="ltr" style={{ textAlign: 'start', minHeight: 28 }}>
-                        {built.join(' ')}
+                        {given.built.join(' ')}
                     </div>
                     <div className="m-stack" style={{ marginTop: 8 }}>
                         {exercise.words.map((w, i) => (
@@ -153,35 +184,135 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                                 key={`${w}-${i}`}
                                 type="button"
                                 className="m-option"
-                                disabled={checked || built.includes(w)}
-                                onClick={() => setBuilt([...built, w])}
+                                disabled={checked || given.built.includes(w)}
+                                onClick={() => set({ built: [...given.built, w] })}
                             >
-                                <span className="m-option-key" aria-hidden="true">{i + 1}</span>
-                                <span dir="ltr" style={{ textAlign: 'start' }}>{w}</span>
+                                <span className="m-option-key" aria-hidden="true">
+                                    {i + 1}
+                                </span>
+                                <span dir="ltr" style={{ textAlign: 'start' }}>
+                                    {w}
+                                </span>
                             </button>
                         ))}
                     </div>
                 </div>
             ) : null}
 
+            {exercise.kind === 'trueFalse' ? (
+                <div className="m-stack" style={{ marginTop: 12 }}>
+                    {[true, false].map((value) => {
+                        const isRight = checked && value === exercise.answer;
+                        const isWrong = checked && given.tf === value && value !== exercise.answer;
+                        return (
+                            <button
+                                key={String(value)}
+                                type="button"
+                                className="m-option"
+                                aria-pressed={given.tf === value}
+                                disabled={checked}
+                                onClick={() => set({ tf: value })}
+                            >
+                                <span className="m-option-key" aria-hidden="true">
+                                    {isRight ? '✓' : isWrong ? '✕' : value ? 'T' : 'F'}
+                                </span>
+                                <span style={{ textAlign: 'start' }}>{t(value ? 'صح' : 'غلط', value ? 'True' : 'False')}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            ) : null}
+
+            {exercise.kind === 'match' ? (
+                <div className="m-stack" style={{ marginTop: 12 }}>
+                    {exercise.pairs.map((pair, row) => (
+                        <div key={row} data-match-row={row}>
+                            <p className="m-body" dir="auto" style={{ textAlign: 'start', fontWeight: 700 }}>
+                                {pair.left}
+                            </p>
+                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                                {exercise.pairs.map((candidate, ci) => {
+                                    const chosen = given.match[row] === ci;
+                                    const showRight = checked && chosen && candidate.right === pair.right;
+                                    const showWrong = checked && chosen && candidate.right !== pair.right;
+                                    return (
+                                        <button
+                                            key={ci}
+                                            type="button"
+                                            className="m-chip"
+                                            aria-pressed={chosen}
+                                            disabled={checked}
+                                            onClick={() => {
+                                                const match = [...given.match];
+                                                match[row] = ci;
+                                                set({ match });
+                                            }}
+                                            style={chosen ? { background: showWrong ? 'var(--m-danger-soft)' : 'var(--m-brand-soft)' } : undefined}
+                                        >
+                                            {showRight ? '✓ ' : showWrong ? '✕ ' : ''}
+                                            {candidate.right}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
+
+            {exercise.kind === 'missingWords' ? (
+                <div style={{ marginTop: 12 }}>
+                    <p className="m-body" dir="ltr" style={{ textAlign: 'start' }}>
+                        {exercise.text.replace(/\{\{(\d)\}\}/g, (_, n) => `[${given.blanks[Number(n) - 1] || '___'}]`)}
+                    </p>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+                        {exercise.bank.map((word) => (
+                            <button
+                                key={word}
+                                type="button"
+                                className="m-chip"
+                                disabled={checked || given.blanks.includes(word)}
+                                onClick={() => {
+                                    const blanks = [...given.blanks];
+                                    const empty = exercise.answer.findIndex((_, i) => !blanks[i]);
+                                    blanks[empty === -1 ? 0 : empty] = word;
+                                    set({ blanks });
+                                }}
+                            >
+                                {word}
+                            </button>
+                        ))}
+                    </div>
+                    <Button
+                        variant="quiet"
+                        block
+                        disabled={checked || !given.blanks.some(Boolean)}
+                        onClick={() => set({ blanks: [] })}
+                        >
+                        {t('امسح الفراغات', 'Clear the blanks')}
+                    </Button>
+                </div>
+            ) : null}
+
             {checked ? (
                 <div style={{ marginTop: 12 }}>
-                    <p className="m-head">{isRight() ? t('صح', 'Right') : t('مش دقيق', 'Not quite')}</p>
-                    {exercise.kind === 'order' ? (
-                        <p className="m-small" dir="ltr" style={{ textAlign: 'start' }}>{exercise.answer}</p>
-                    ) : null}
-                    {exercise.kind === 'fill' ? (
-                        <p className="m-small" dir="ltr" style={{ textAlign: 'start' }}>{exercise.accepted[0]}</p>
-                    ) : null}
+                    <p className="m-head">{right ? t('صح', 'Right') : t('مش دقيق', 'Not quite')}</p>
+                    <p className="m-small" dir="ltr" style={{ textAlign: 'start' }}>
+                        {answerOf(exercise)}
+                    </p>
                     <p className="m-small">{t(exercise.explanation.ar, exercise.explanation.en)}</p>
                 </div>
             ) : null}
 
             <div className="m-stack" style={{ marginTop: 12 }}>
                 {checked ? (
-                    <Button variant="brand" block onClick={next}>{t('التالي', 'Next')}</Button>
+                    <Button variant="brand" block onClick={next}>
+                        {t('التالي', 'Next')}
+                    </Button>
                 ) : (
-                    <Button variant="brand" block disabled={!canCheck} onClick={check}>{t('تحقق', 'Check')}</Button>
+                    <Button variant="brand" block disabled={!canCheck(exercise, given)} onClick={check}>
+                        {t('تحقق', 'Check')}
+                    </Button>
                 )}
             </div>
         </Card>
