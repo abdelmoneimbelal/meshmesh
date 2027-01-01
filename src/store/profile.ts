@@ -59,12 +59,12 @@ export function validName(name: string): boolean {
     return v.length >= 1 && v.length <= NAME_MAX;
 }
 
-const isProfile = (v: unknown): v is Profile => {
+export const isProfile = (v: unknown): v is Profile => {
     const p = v as Profile;
     return Boolean(p) && typeof p === 'object' && p.schema === SCHEMA && typeof p.id === 'string' && typeof p.displayName === 'string' && p.displayName.trim().length > 0 && Array.isArray(p.purposes) && Array.isArray(p.skills) && typeof p.dailyGoalMinutes === 'number' && typeof p.onboardingCompleted === 'boolean';
 };
 
-const isDraft = (v: unknown): v is Draft => {
+export const isDraft = (v: unknown): v is Draft => {
     const d = v as Draft;
     return Boolean(d) && typeof d === 'object' && d.schema === SCHEMA && typeof d.step === 'number' && typeof d.displayName === 'string';
 };

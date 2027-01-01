@@ -33,6 +33,8 @@ shoot reading_passage_light.png "theme=light&lang=ar&profile=1&click=%D8%AA%D8%A
 shoot writing_dark.png "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9"
 shoot rewards_light.png "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%D9%8A"
 shoot rewards_dark.png "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%D9%8A"
+shoot backup_light.png "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A%7C%D8%A7%D8%B9%D9%85%D9%84%20%D9%86%D8%B3%D8%AE%D8%A9"
+shoot backup_dark.png "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A"
 shoot dashboard_light.png "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A"
 shoot dashboard_dark.png "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A"
 shoot analytics_light.png "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A%7C%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B3%D8%AC%D9%84"

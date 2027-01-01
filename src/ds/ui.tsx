@@ -86,35 +86,6 @@ export function Bar(props: { value: number; max: number }) {
     );
 }
 
-export function Ring(props: { value: number; max: number; size?: number; label?: string }) {
-    const size = props.size || 76;
-    const r = size / 2 - 5;
-    const c = 2 * Math.PI * r;
-    const pct = props.max > 0 ? Math.max(0, Math.min(1, props.value / props.max)) : 0;
-    return (
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-            <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--m-surface-2)" strokeWidth="7" />
-            {pct > 0 ? (
-                <circle
-                    cx={size / 2}
-                    cy={size / 2}
-                    r={r}
-                    fill="none"
-                    stroke="var(--m-brand)"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                    strokeDasharray={`${c * pct} ${c}`}
-                    transform={`rotate(-90 ${size / 2} ${size / 2})`}
-                />
-            ) : null}
-            {props.label ? (
-                <text x="50%" y="53%" textAnchor="middle" dominantBaseline="middle" className="m-ring-text" fill="var(--m-ink)">
-                    {props.label}
-                </text>
-            ) : null}
-        </svg>
-    );
-}
 
 export function Dialog(props: { open: boolean; title: string; children: React.ReactNode; onClose: () => void; actions?: React.ReactNode }) {
     if (!props.open) return null;
@@ -129,16 +100,6 @@ export function Dialog(props: { open: boolean; title: string; children: React.Re
     );
 }
 
-export function Skeleton(props: { lines?: number }) {
-    const n = props.lines || 3;
-    return (
-        <div className="m-stack">
-            {Array.from({ length: n }).map((_, i) => (
-                <div key={i} className="m-skel" style={{ width: `${100 - i * 14}%` }} />
-            ))}
-        </div>
-    );
-}
 
 export function Empty(props: { title: string; line: string; children?: React.ReactNode }) {
     return (
@@ -150,9 +111,6 @@ export function Empty(props: { title: string; line: string; children?: React.Rea
     );
 }
 
-export function ErrorNote(props: { children: React.ReactNode }) {
-    return <div className="m-error">{props.children}</div>;
-}
 
 export function Note(props: { children: React.ReactNode }) {
     return <div className="m-note">{props.children}</div>;

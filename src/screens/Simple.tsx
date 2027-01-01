@@ -244,27 +244,12 @@ export function Practice(props: { onReview: () => void; onVocabulary: () => void
                 </div>
             </Card>
 
-            <Card>
-                <div className="m-spread" style={{ marginBottom: 12 }}>
-                    <h3 className="m-head">{t('أنواع التدريب', 'Kinds of practice')}</h3>
-                    <Chip>{t('لسه مش مبني', 'Not built yet')}</Chip>
-                </div>
-                <div className="m-stack">
-                    {[
-                        { ar: 'كلمات', en: 'Words', dar: 'معنى الكلمة في جملة', den: 'A word inside a sentence' },
-                        { ar: 'مواقف', en: 'Situations', dar: 'مطار، مطعم، شغل', den: 'Airport, restaurant, work' },
-                        { ar: 'استماع', en: 'Listening', dar: 'تسمع وتجاوب', den: 'Listen, then answer' },
-                    ].map((row) => (
-                        <div key={row.en} style={{ padding: '10px 0', borderBottom: '1px solid var(--m-line)' }}>
-                            <div className="m-spread">
-                                <span className="m-body" style={{ color: 'var(--m-ink)', fontWeight: 700 }}>{t(row.ar, row.en)}</span>
-                                <Chip>{t('قريب', 'Soon')}</Chip>
-                            </div>
-                            <p className="m-small" style={{ marginTop: 4 }}>{t(row.dar, row.den)}</p>
-                        </div>
-                    ))}
-                </div>
-            </Card>
+            <Note>
+                {t(
+                    'كل اللي فوق ده شغال ومتخزن على الجهاز: كلمات وقواعد واستماع وكلام ومحادثة وقراءة وكتابة. مفيش حاجة مكتوب عليها «قريب» في التطبيق.',
+                    'Everything above works and is stored on the device: words, grammar, listening, speaking, conversation, reading and writing. Nothing in the app is marked as coming soon.',
+                )}
+            </Note>
         </Screen>
     );
 }

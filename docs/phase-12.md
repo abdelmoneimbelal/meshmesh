@@ -1,0 +1,51 @@
+# Phase 12: audit, integrity and production readiness
+
+## The audit
+
+Reviewed every phase against the code that ships. What was found and what was
+done about it:
+
+| Finding | Where | Action |
+| --- | --- | --- |
+| The Practice screen still carried a "Kinds of practice — not built yet" card listing words, situations and listening, all of which have shipped | `src/screens/Simple.tsx` | Replaced with an accurate line: everything listed on that screen works and is stored on the device |
+| The manifest declared `android.permission.INTERNET` while the bundle makes no network call | `android/AndroidManifest.xml` | Removed. The app can no longer reach the network at OS level |
+| Three design-system components were dead code after the dashboard rewrite | `src/ds/ui.tsx` | Removed `Ring`, `Skeleton`, `ErrorNote` |
+| Four modules define a `normalise` helper with four different rules | exercise checking, tutor engine, placement questions, vocabulary | Kept deliberately: each normalises for its own comparison (Arabic letter folding, punctuation stripping, apostrophe handling). Documented here rather than merged into one rule that would change checking behaviour |
+| A lesson could be "finished" by a tap while its exercises were never run | Learn screen | Fixed in 11.0: the runner covers all eleven exercise kinds and completion fires on the last answer |
+| A fraction read "24 / 0" in Arabic because RTL reordered it | dashboard | Fixed: fraction values are one left-to-right run |
+
+## Offline
+
+No network code in the bundle (verified by grep of the shipped `app.js`), no
+internet permission, audio bundled, and the whole suite plus every frame produced
+from a local file URL. Details in `04-offline-and-failures.md`.
+
+## Data integrity
+
+Every store validates on load and quarantines a corrupt value instead of
+crashing. Migrations exist for the legacy review cards. Backup and restore are
+proven by tests and by the browser suite, including the four refusal cases.
+
+## Performance
+
+Measured before touching anything: see `06-performance.md`. Startup is 112–131 ms
+to DOMContentLoaded and 782–799 ms to an interactive app behind a deliberate
+700 ms splash. Nothing in the startup path was changed because nothing there
+measured slow. The one real cost is 49 MB of WAV audio, recorded as the first
+deferred improvement rather than rewritten at the end of a phase.
+
+## Testing
+
+196 node tests, 190 browser checks, 34 gate-checked frames. All ran on this
+build. Details in `08-testing.md`.
+
+## Production configuration
+
+`09-build-and-release.md` lists the three environment items a release machine
+must provide (keystore path, keystore credentials, SDK root). Nothing secret is
+in the repository.
+
+## Status
+
+All ten documents are in `docs/`. Nothing in the audit is left open that blocks
+release; the deferred list in `10-limitations-and-roadmap.md` is deliberate.

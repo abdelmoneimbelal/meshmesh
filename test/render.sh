@@ -70,6 +70,22 @@ cat > "$DIR/www/seed.js" <<SEEDJS
     return { text: bits[0], left: bits.length > 1 ? Number(bits[1]) : 1 };
   });
   var pick = q2.get('pick');
+  if (q2.get('perf') === '1') {
+    setTimeout(function () {
+      var nav = performance.getEntriesByType('navigation')[0] || {};
+      var paints = performance.getEntriesByType('paint') || [];
+      var fcp = null;
+      for (var i = 0; i < paints.length; i++) { if (paints[i].name === 'first-contentful-paint') fcp = Math.round(paints[i].startTime); }
+      var splash = document.querySelector('.m-splash');
+      var out = {
+        domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0),
+        firstPaint: fcp,
+        appReadyAt: splash ? null : Math.round(performance.now()),
+        scriptBytes: (nav.transferSize || 0)
+      };
+      document.title = 'PERF ' + JSON.stringify(out);
+    }, 2500);
+  }
   var finish = q2.get('finish') === '1';
   if (finish) {
     var rounds = 0;
@@ -414,5 +430,17 @@ check "it states the promotion rule" "$d" 'الترقية بتحتاج مستو�
 check "it says nothing leaves the device" "$d" 'مفيش تحليلات بتتبعت'
 d=$(dom "theme=dark&lang=en&profile=1&click=Progress")
 check "the dashboard renders in english" "$d" 'Your current level'
+
+echo "== backup"
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A")
+check "settings links to backup and restore" "$d" 'النسخة الاحتياطية'
+check "the backup screen offers an export" "$d" 'اعمل نسخة'
+check "it says what the backup holds" "$d" 'النسخة بتشمل'
+check "it offers a restore" "$d" 'رجّع نسخة'
+check "it says nothing is uploaded" "$d" 'مفيش رفع'
+d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A%7C%D8%A7%D8%B9%D9%85%D9%84%20%D9%86%D8%B3%D8%AE%D8%A9")
+check "an export carries its format name" "$d" 'meshmesh-backup'
+check "an export reports its parts and size" "$d" 'جزء ·'
+check "an export can be copied" "$d" 'انسخ النص'
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }

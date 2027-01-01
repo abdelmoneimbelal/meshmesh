@@ -113,6 +113,22 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
                 <p className="m-small" style={{ marginTop: 8 }} dir="ltr">Learn English with Meshmesh!</p>
             </Card>
 
+            <Card>
+                <div className="m-spread" style={{ marginBottom: 8 }}>
+                    <h3 className="m-head">{t('النسخة الاحتياطية', 'Backup and restore')}</h3>
+                    <Chip>{t('على جهازك', 'on your device')}</Chip>
+                </div>
+                <p className="m-small">
+                    {t(
+                        'صدّر كل بياناتك في نص واحد تحفظه، وارجعها في أي وقت على نفس الجهاز أو جهاز تاني.',
+                        'Export everything you have as one text you can keep, and restore it any time on this device or another.',
+                    )}
+                </p>
+                <div style={{ marginTop: 10 }}>
+                    <Button block variant="quiet" onClick={() => props.onGo('backup')}>{t('افتح النسخ الاحتياطي', 'Open backup and restore')}</Button>
+                </div>
+            </Card>
+
             <Note>{t('مفيش تسجيل دخول ولا سيرفر: كل الإعدادات دي على الموبايل وبتفضل بعد ما تقفل التطبيق.', 'No sign-in and no server: these settings live on the phone and survive a restart.')}</Note>
 
             <Button variant="ghost" block onClick={() => props.onGo('profile')}>{t('رجوع للحساب', 'Back to profile')}</Button>
