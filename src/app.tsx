@@ -6,7 +6,10 @@ import { initTheme } from './i18n/theme';
 import { TabBar } from './nav/tabbar';
 import type { Route } from './nav/tabbar';
 import { Home } from './screens/Home';
-import { Learn, Practice, Progress } from './screens/Simple';
+import { Learn, Practice } from './screens/Simple';
+import { Progress } from './screens/Progress';
+import { Analytics } from './screens/Analytics';
+import { useLearningClock } from './analytics/clock';
 import { Profile } from './screens/Profile';
 import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
@@ -126,6 +129,8 @@ export function App() {
                 return <Writing onBack={() => go('practice')} />;
             case 'rewards':
                 return <Rewards onBack={() => go('practice')} />;
+            case 'analytics':
+                return <Analytics level={profile.cefrLevel || null} onBack={() => go('progress')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -145,13 +150,16 @@ export function App() {
                     />
                 );
             case 'progress':
-                return <Progress lastAttempt={attempts[0] || null} onRewards={() => go('rewards')} />;
+                return <Progress lastAttempt={attempts[0] || null} onRewards={() => go('rewards')} onAnalytics={() => go('analytics')} onRoute={(next) => go(next as Route)} />;
             default:
                 return <Home profile={profile} onGo={go} bestLevel={attempts.length ? attempts[0].result.level : null} />;
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' || route === 'rewards' ? 'practice' : route;
+    // The learning clock counts only while a learning screen is in front of him.
+    useLearningClock(route === 'learn' || route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing');
+
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' || route === 'rewards' || route === 'analytics' ? 'practice' : route;
 
     return (
         <div className="m-app">

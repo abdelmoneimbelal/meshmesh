@@ -12,6 +12,7 @@ import { CONTENT } from '../content';
 import type { VocabularyEntry } from '../content/types';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
 import { Player } from '../ds/player';
+import { loadSpeaking, recordAttempt, saveSpeaking } from '../store/speaking';
 import { PronButton, hasPronunciation } from '../ds/pron';
 import { t } from '../i18n';
 import { probe, readEnv, stateOf } from '../sys/capabilities';
@@ -41,6 +42,7 @@ export function Speaking(props: { level: string; onBack: () => void }) {
     const [recording, setRecording] = useState(false);
     const [clipUrl, setClipUrl] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [practised, setPractised] = useState(0);
     const recorder = useRef<MediaRecorder | null>(null);
     const chunks = useRef<Blob[]>([]);
     const stream = useRef<MediaStream | null>(null);
@@ -152,8 +154,25 @@ export function Speaking(props: { level: string; onBack: () => void }) {
                             <p className="m-small">· {t('الكلمة واضحة من أول مرة؟', 'Was the word clear the first time?')}</p>
                             <p className="m-small">· {t('الجملة مفهومة من غير ما تعيدها؟', 'Was the sentence understandable without repeating it?')}</p>
                             <p className="m-small">· {t('النغمة قريبة من المرجع؟', 'Was the rhythm close to the reference?')}</p>
-                            <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
-                                <Button variant="quiet" onClick={() => setWordIndex((n) => n + 1)}>{t('كلمة تانية', 'Another word')}</Button>
+                            <div className="m-stack" style={{ marginTop: 10 }}>
+                                <Button
+                                    variant="brand"
+                                    block
+                                    onClick={() => {
+                                        const next = recordAttempt(loadSpeaking(), word.id, new Date());
+                                        saveSpeaking(next);
+                                        setPractised(next.attempts.filter((a) => a.ref === word.id).length);
+                                        setWordIndex((n) => n + 1);
+                                    }}
+                                >
+                                    {t('خلصت المحاولة', 'I practised this')}
+                                </Button>
+                                <Button variant="quiet" block onClick={() => setWordIndex((n) => n + 1)}>{t('كلمة تانية', 'Another word')}</Button>
+                                <p className="m-tiny">
+                                    {practised
+                                        ? t(`سجلت ${practised} محاولة على الكلمة دي.`, `${practised} attempts recorded on this word.`)
+                                        : t('التطبيق بيسجل إنك جربت، ومش بيسجل نتيجة.', 'The app records that you practised. It records no score.')}
+                                </p>
                             </div>
                         </>
                     ) : null}

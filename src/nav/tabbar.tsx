@@ -1,7 +1,7 @@
 import React from 'react';
 import { t } from '../i18n';
 
-export type Route = 'home' | 'learn' | 'practice' | 'progress' | 'profile' | 'settings' | 'placement' | 'review' | 'vocabulary' | 'grammar' | 'listening' | 'speaking' | 'tutor' | 'reading' | 'writing' | 'rewards';
+export type Route = 'home' | 'learn' | 'practice' | 'progress' | 'profile' | 'settings' | 'placement' | 'review' | 'vocabulary' | 'grammar' | 'listening' | 'speaking' | 'tutor' | 'reading' | 'writing' | 'rewards' | 'analytics';
 
 const ICON: Record<string, string> = {
     home: 'M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
