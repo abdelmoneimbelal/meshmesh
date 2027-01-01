@@ -19,7 +19,7 @@ as data.
 | Vocabulary assessment | review store | right answers over checked answers across those words |
 | Grammar activity | grammar store | topics practised, over the 29 in the library |
 | Grammar assessment | grammar store | right answers over answered exercises |
-| Listening activity | rewards store | distinct clips that have paid, over the 16 bundled clips |
+| Listening activity | rewards store | distinct clips that have paid, over the 26 bundled clips |
 | Speaking activity | speaking store | distinct words or lines the learner marked as practised |
 | Reading activity / assessment | practice store | passages finished over 8; right answers over checked answers |
 | Writing activity / assessment | practice store | exercises finished over 8; passed checks over declared checks |

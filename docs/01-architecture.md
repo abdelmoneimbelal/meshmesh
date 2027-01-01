@@ -7,7 +7,7 @@ call anywhere in the shipped code.
 ## Layers
 
 - `src/content/` — the curriculum as plain data: six levels, 95 lessons, 489
-  exercises, 143 words, 29 grammar topics, 16 listening clips, 8 reading
+  exercises, 143 words, 29 grammar topics, 26 listening clips, 8 reading
   passages, 8 writing exercises, 8 conversation scenarios, plus the placement
   questions. Validated by `scripts/validate-content.mjs` before every build.
 - `src/store/` — every piece of learner state, one module per kind, each with a
