@@ -212,7 +212,7 @@ d=$(dom "theme=dark&lang=ar&step=1")
 check "step 2 keeps its action in the footer" "$d" 'm-footer-solo'
 check "step 2 has a back control" "$d" 'm-icon-btn m-back'
 d=$(dom "theme=light&lang=ar&step=6")
-check "preferences say 'not in this build', not 'not on the web'" "$d" 'مش متاح في النسخة دي'
+check "preferences point at the settings screen for the reminder" "$d" 'بتتظبط من الإعدادات'
 checknot "no mention of a web build" "$d" 'على الويب'
 d=$(dom "theme=light&lang=ar&step=2")
 check "purpose chips read 'job interviews'" "$d" 'مقابلات عمل'
@@ -420,6 +420,13 @@ check "it states the promotion rule" "$d" 'الترقية بتحتاج مستو�
 check "it says nothing leaves the device" "$d" 'مفيش تحليلات بتتبعت'
 d=$(dom "theme=dark&lang=en&profile=1&click=Progress")
 check "the dashboard renders in english" "$d" 'Your current level'
+
+echo "== daily reminder"
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA")
+check "settings shows the daily reminder row" "$d" 'تذكير يومي'
+check "it tells the truth in a browser: notifications are phone only" "$d" 'الإشعارات بتشتغل على الموبايل بس'
+checknot "a browser offers no time control it cannot honour" "$d" 'type="time"'
+checknot "the dead row wording is gone" "$d" 'مش متاح في النسخة دي'
 
 echo "== backup"
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A")

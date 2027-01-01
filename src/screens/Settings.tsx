@@ -5,6 +5,11 @@ import type { Lang } from '../i18n';
 import { setTheme, useTheme } from '../i18n/theme';
 import type { Theme } from '../i18n/theme';
 import { GOALS } from '../store/profile';
+import { clockOf, loadReminder, parseClock, reminderText, saveReminder } from '../store/reminder';
+import { disableReminder, enableReminder, nativeStatus, openSystemSettings } from '../store/reminder-native';
+import type { ReminderStatus } from '../store/reminder-native';
+import { loadRewards } from '../store/rewards';
+import { dueItems, loadSrs, dateKey } from '../store/srs';
 import type { Profile } from '../store/profile';
 import type { Route } from '../nav/tabbar';
 
@@ -38,6 +43,58 @@ function Toggle(props: { on: boolean; onChange: (v: boolean) => void; disabled?:
 }
 
 export function Settings(props: { profile: Profile; onSave: (next: Profile) => void; onBack: () => void; onGo: (r: Route) => void }) {
+    const [reminder, setReminder] = React.useState(() => loadReminder());
+    const [native, setNative] = React.useState<ReminderStatus>(() => nativeStatus(loadReminder()));
+
+    // The shell answers after the system permission dialog, and the row must
+    // show what the system actually said.
+    React.useEffect(() => {
+        const w = window as unknown as { __reminderAnswer?: (s: ReminderStatus) => void };
+        w.__reminderAnswer = (next: ReminderStatus) => {
+            setNative(next);
+            setReminder((prev) => {
+                const updated = { ...prev, enabled: next.enabled, hour: next.hour, minute: next.minute };
+                saveReminder(updated);
+                return updated;
+            });
+        };
+        return () => {
+            delete w.__reminderAnswer;
+        };
+    }, []);
+
+    const facts = React.useMemo(() => {
+        const today = dateKey(new Date());
+        return { streak: loadRewards().streak.current, dueWords: dueItems(loadSrs(), today).length };
+    }, []);
+
+    const scheduleReminder = (hour: number, minute: number) => {
+        const text = reminderText(facts);
+        const next = enableReminder(hour, minute, text.title.ar, text.body.ar, { hour, minute });
+        const state = { ...loadReminder(), enabled: next.enabled, hour, minute };
+        saveReminder(state);
+        setReminder(state);
+        setNative(next);
+    };
+
+    const toggleReminder = (on: boolean) => {
+        if (on) {
+            scheduleReminder(reminder.hour, reminder.minute);
+            return;
+        }
+        const next = disableReminder({ hour: reminder.hour, minute: reminder.minute });
+        const state = { ...loadReminder(), enabled: false };
+        saveReminder(state);
+        setReminder(state);
+        setNative(next);
+    };
+
+    const reminderLine = (() => {
+        if (!native.available) return t('الإشعارات بتشتغل على الموبايل بس، مش في المتصفح.', 'Notifications work on the phone, not in the browser.');
+        if (native.permission === 'denied') return t('الإشعارات مقفولة من إعدادات الموبايل.', 'Notifications are blocked in the phone settings.');
+        if (native.enabled) return t(`هيوصلك تذكير كل يوم الساعة ${clockOf(reminder.hour, reminder.minute)}.`, `You get a reminder every day at ${clockOf(reminder.hour, reminder.minute)}.`);
+        return t('مقفول. افتحه وهنبعتلك تذكير كل يوم.', 'Off. Turn it on and you get a reminder every day.');
+    })();
     const lang = useLang();
     const theme = useTheme();
     const p = props.profile;
@@ -81,12 +138,46 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
                         <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('أصوات', 'Sound effects')}</span>
                         <Toggle on={p.soundEffects} onChange={(v) => patch({ soundEffects: v })} label={t('أصوات', 'Sound effects')} />
                     </div>
-                    <div className="m-spread">
-                        <div>
-                            <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('تذكير يومي', 'Daily reminder')}</span>
-                            <p className="m-small" style={{ marginTop: 2 }}>{t('مش متاح في النسخة دي', 'not available in this build')}</p>
+                    <div>
+                        <div className="m-spread">
+                            <div className="m-grow">
+                                <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('تذكير يومي', 'Daily reminder')}</span>
+                                <p className="m-small" style={{ marginTop: 2 }}>{reminderLine}</p>
+                            </div>
+                            <Toggle
+                                on={native.enabled}
+                                onChange={toggleReminder}
+                                disabled={!native.available || native.permission === 'denied'}
+                                label={t('تذكير يومي', 'Daily reminder')}
+                            />
                         </div>
-                        <Toggle on={false} onChange={() => undefined} disabled label={t('تذكير يومي', 'Daily reminder')} />
+                        {native.available && native.permission !== 'denied' ? (
+                            <div className="m-spread" style={{ marginTop: 10 }}>
+                                <span className="m-small">{t('وقت التذكير', 'Reminder time')}</span>
+                                <input
+                                    className="m-input"
+                                    type="time"
+                                    aria-label={t('وقت التذكير', 'Reminder time')}
+                                    value={clockOf(reminder.hour, reminder.minute)}
+                                    style={{ maxWidth: 140 }}
+                                    onChange={(e) => {
+                                        const parsed = parseClock(e.target.value);
+                                        if (!parsed) return;
+                                        if (native.enabled) scheduleReminder(parsed.hour, parsed.minute);
+                                        else {
+                                            const state = { ...reminder, hour: parsed.hour, minute: parsed.minute };
+                                            saveReminder(state);
+                                            setReminder(state);
+                                        }
+                                    }}
+                                />
+                            </div>
+                        ) : null}
+                        {native.permission === 'denied' ? (
+                            <div style={{ marginTop: 10 }}>
+                                <Button block variant="quiet" onClick={openSystemSettings}>{t('افتح إعدادات الإشعارات', 'Open notification settings')}</Button>
+                            </div>
+                        ) : null}
                     </div>
                 </div>
             </Card>

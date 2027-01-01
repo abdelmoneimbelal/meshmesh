@@ -298,7 +298,7 @@ export function Onboarding(props: {
 
     const toggles: { key: 'soundEffects' | 'reminders' | 'reduceMotion' | 'largeText'; ar: string; en: string; noteAr?: string; noteEn?: string }[] = [
         { key: 'soundEffects', ar: 'أصوات', en: 'Sound effects' },
-        { key: 'reminders', ar: 'تذكير يومي', en: 'Daily reminder', noteAr: 'مش متاح في النسخة دي', noteEn: 'not available on this build' },
+        { key: 'reminders', ar: 'تذكير يومي', en: 'Daily reminder', noteAr: 'بتتظبط من الإعدادات بعد ما تخلص', noteEn: 'set it up in Settings after this' },
         { key: 'reduceMotion', ar: 'تقليل الحركة', en: 'Reduce motion' },
         { key: 'largeText', ar: 'خط أكبر', en: 'Larger text' },
     ];

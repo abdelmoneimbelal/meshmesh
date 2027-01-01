@@ -34,7 +34,12 @@ $BT/aapt2 compile --dir res -o "$WORK/res.zip"
 $BT/aapt2 link -o "$WORK/base.apk" -I "$AJ" --manifest AndroidManifest.xml -R "$WORK/res.zip" -A assets \
   --auto-add-overlay --min-sdk-version 23 --target-sdk-version 34 --version-code "$VC" --version-name "$VN"
 echo "== java"
-javac -encoding UTF-8 -source 8 -target 8 -classpath "$AJ" -d "$WORK/classes" java/com/instinct/meshmesh/MainActivity.java 2>&1 | grep -v "bootstrap\|warning" || true
+if ! javac -encoding UTF-8 -source 8 -target 8 -classpath "$AJ" -d "$WORK/classes" java/com/instinct/meshmesh/*.java 2> "$WORK/javac.log"; then
+    cat "$WORK/javac.log"
+    echo "== java failed"
+    exit 1
+fi
+grep -v "bootstrap\|warning" "$WORK/javac.log" || true
 $BT/d8 --lib "$AJ" --min-api 23 --output "$WORK/dex" "$WORK/classes/com/instinct/meshmesh/"*.class
 echo "== package"
 (cd "$WORK/dex" && zip -q ../base.apk classes.dex)

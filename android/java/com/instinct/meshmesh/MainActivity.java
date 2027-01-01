@@ -1,7 +1,10 @@
 package com.instinct.meshmesh;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -17,6 +20,8 @@ import android.webkit.WebViewClient;
 
 import java.io.OutputStream;
 
+import org.json.JSONObject;
+
 /**
  * One activity, one WebView, no tricks: Meshmesh's UI ships inside the apk.
  *
@@ -27,6 +32,12 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
     private static final int PICK_BACKUP = 1001;
     private static final int SAVE_BACKUP = 1002;
+    private static final int ASK_NOTIFICATIONS = 1003;
+
+    private String pendingTitle = "";
+    private String pendingBody = "";
+    private int pendingHour = 19;
+    private int pendingMinute = 30;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -50,6 +61,7 @@ public class MainActivity extends Activity {
         // Saving a backup: the page hands the bytes here, and the system picker
         // decides where they land. No storage permission is involved.
         web.addJavascriptInterface(new BackupBridge(), "MeshmeshFiles");
+        web.addJavascriptInterface(new ReminderBridge(), "MeshmeshReminder");
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -86,7 +98,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.loadUrl("file:///android_asset/www/index.html");
+        web.loadUrl(startUrl(getIntent()));
         setContentView(web, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web.setFitsSystemWindows(true);
     }
@@ -151,6 +163,114 @@ public class MainActivity extends Activity {
             return;
         }
         super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    /** A notification opens the app on the screen where the learner practises. */
+    private String startUrl(Intent intent) {
+        String route = intent != null ? intent.getStringExtra("route") : null;
+        String base = "file:///android_asset/www/index.html";
+        if (route == null || route.isEmpty()) return base;
+        return base + "#" + route;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String route = intent != null ? intent.getStringExtra("route") : null;
+        if (route != null && !route.isEmpty() && web != null) {
+            web.loadUrl("file:///android_asset/www/index.html#" + route);
+        }
+    }
+
+    private boolean notificationsAllowed() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true;
+        return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** The page's view of the reminder: real state, including the system's answer. */
+    private String reminderStatus() {
+        boolean allowed = notificationsAllowed();
+        boolean enabled = Reminder.isEnabled(getApplicationContext()) && allowed;
+        JSONObject o = new JSONObject();
+        try {
+            o.put("enabled", enabled);
+            o.put("hour", Reminder.hour(getApplicationContext()));
+            o.put("minute", Reminder.minute(getApplicationContext()));
+            o.put("permission", allowed ? "granted" : "denied");
+        } catch (Exception ignored) {
+            // An empty object is still a valid answer; the page falls back to off.
+        }
+        return o.toString();
+    }
+
+    /** enable(hour, minute, title, body): asks the system first, then schedules. */
+    private class ReminderBridge {
+        @JavascriptInterface
+        public String enable(int hour, int minute, String title, String body) {
+            pendingHour = hour;
+            pendingMinute = minute;
+            pendingTitle = title;
+            pendingBody = body;
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (!notificationsAllowed() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, ASK_NOTIFICATIONS);
+                        return;
+                    }
+                    Reminder.set(getApplicationContext(), true, pendingHour, pendingMinute, pendingTitle, pendingBody);
+                }
+            });
+            return reminderStatus();
+        }
+
+        @JavascriptInterface
+        public String disable() {
+            Reminder.set(getApplicationContext(), false, Reminder.hour(getApplicationContext()), Reminder.minute(getApplicationContext()), pendingTitle, pendingBody);
+            return reminderStatus();
+        }
+
+        @JavascriptInterface
+        public String status() {
+            return reminderStatus();
+        }
+
+        @JavascriptInterface
+        public void openSettings() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Intent intent = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                    intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    try {
+                        startActivity(intent);
+                    } catch (Exception ignored) {
+                        // Older systems: fall back to the app's own settings page.
+                        try {
+                            startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+                        } catch (Exception alsoIgnored) {
+                            // Nothing else the app can open.
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (requestCode == ASK_NOTIFICATIONS) {
+            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (granted) {
+                Reminder.set(getApplicationContext(), true, pendingHour, pendingMinute, pendingTitle, pendingBody);
+            }
+            if (web != null) {
+                web.evaluateJavascript("window.__reminderAnswer && window.__reminderAnswer(" + reminderStatus() + ")", null);
+            }
+            return;
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
     @Override

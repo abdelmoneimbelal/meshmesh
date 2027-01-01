@@ -37,7 +37,12 @@ export function App() {
     const [draft, setDraft] = useState<Draft | null>(null);
     const [recovered, setRecovered] = useState(false);
     const [ready, setReady] = useState(false);
-    const [route, setRoute] = useState<Route>('home');
+    const [route, setRoute] = useState<Route>(() => {
+        // A notification opens the app on the screen where he practises.
+        const hash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+        const known = ['home', 'learn', 'practice', 'progress', 'profile', 'settings', 'review', 'vocabulary', 'grammar', 'listening', 'speaking', 'tutor', 'reading', 'writing', 'rewards', 'analytics', 'backup'];
+        return (known.includes(hash) ? hash : 'home') as Route;
+    });
     const [attempts, setAttempts] = useState<Attempt[]>([]);
     const [inProgress, setInProgress] = useState<InProgress | null>(null);
 
