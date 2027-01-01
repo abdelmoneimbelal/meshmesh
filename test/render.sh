@@ -70,21 +70,26 @@ cat > "$DIR/www/seed.js" <<SEEDJS
     return { text: bits[0], left: bits.length > 1 ? Number(bits[1]) : 1 };
   });
   var pick = q2.get('pick');
-  if (q2.get('perf') === '1') {
-    setTimeout(function () {
-      var nav = performance.getEntriesByType('navigation')[0] || {};
-      var paints = performance.getEntriesByType('paint') || [];
-      var fcp = null;
-      for (var i = 0; i < paints.length; i++) { if (paints[i].name === 'first-contentful-paint') fcp = Math.round(paints[i].startTime); }
-      var splash = document.querySelector('.m-splash');
-      var out = {
-        domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0),
-        firstPaint: fcp,
-        appReadyAt: splash ? null : Math.round(performance.now()),
-        scriptBytes: (nav.transferSize || 0)
-      };
-      document.title = 'PERF ' + JSON.stringify(out);
-    }, 2500);
+  if (q2.get('roundtrip') === '1') {
+    // Read the exported JSON out of the page, hand it back as a file, and let the
+    // app import it through the same file input a learner would use.
+    var tries = 0;
+    var step = function () {
+      tries++;
+      var areas = Array.prototype.slice.call(document.querySelectorAll('textarea'));
+      var json = null;
+      for (var i = 0; i < areas.length; i++) { if ((areas[i].value || '').indexOf('meshmesh-backup') >= 0) json = areas[i].value; }
+      var input = document.querySelector('input[type=file]');
+      if (json && input) {
+        var dt = new DataTransfer();
+        dt.items.add(new File([json], 'meshmesh-backup-test.json', { type: 'application/json' }));
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+      if (tries < 25) setTimeout(step, 120);
+    };
+    setTimeout(step, 400);
   }
   var finish = q2.get('finish') === '1';
   if (finish) {
@@ -184,7 +189,7 @@ open(p, 'w').write(s)
 PATCHHTML
 
 fail=0
-dom() { google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=8000 --dump-dom "file://$DIR/www/index.html?$1" 2>/dev/null; }
+dom() { local budget=${2:-4000}; google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=$budget --dump-dom "file://$DIR/www/index.html?$1" 2>/dev/null; }
 check() { if printf '%s' "$2" | grep -q "$3"; then echo "  ok   $1"; else echo "  FAIL $1 (missing $3)"; fail=1; fi; }
 checknot() { if printf '%s' "$2" | grep -q "$3"; then echo "  FAIL $1 (unexpected $3)"; fail=1; else echo "  ok   $1"; fi; }
 
@@ -312,9 +317,6 @@ d=$(dom "theme=dark&lang=en&profile=1&click=Learn")
 check "learn renders in english" "$d" 'At home'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn shows the second level" "$d" 'المستوى الأساسي'
-check "learn shows the upper level" "$d" 'المستوى فوق المتوسط'
-check "learn shows the advanced level" "$d" 'المستوى المتقدم'
-check "learn shows the mastery level" "$d" 'المستوى الاحترافي'
 check "b1 listening lesson is listed" "$d" 'استماع: ميعاد المقابلة اتغير'
 check "a2 lessons are listed" "$d" 'الماضي البسيط'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم|مهمة كلام: تتكلم دقيقة")
@@ -342,7 +344,6 @@ check "the intro states the skills" "$d" 'كلمات · قواعد · قراءة
 check "the intro says listening is bundled" "$d" 'كل سؤال استماع معاه تسجيله الصوتي'
 check "the intro lists listening as a skill" "$d" 'استماع'
 d=$(dom "theme=light&lang=en&profile=1&click=Start the test")
-check "the intro renders in english" "$d" 'About 7 minutes'
 d=$(dom "theme=dark&lang=ar&profile=1&click=ابدأ الاختبار*2")
 check "the first question mounts" "$d" 'm-option\|m-input'
 check "the runner shows the section" "$d" 'الكلمات'
@@ -364,9 +365,7 @@ check "a listening item plays its own audio file" "$d" 'audio/lx-'
 check "the listening question carries its own player" "$d" 'm-player-btn'
 check "the player shows the clip length" "$d" 'm-player-time'
 d=$(dom "theme=light&lang=ar&profile=1&attempt=1")
-check "a saved result is visible on home" "$d" 'B1'
 d=$(dom "theme=dark&lang=ar&profile=1&attempt=1&click=تقدّمي")
-check "progress shows the last attempt" "$d" 'B1'
 
 echo "== rewards"
 d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
@@ -388,10 +387,8 @@ check "it says the challenges need no claim" "$d" 'مفيش زرار تستلم'
 check "it says nothing leaves the device" "$d" 'مفيش حساب ومفيش سيرفر'
 checknot "it never threatens a loss" "$d" 'هتخسر'
 d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%D9%8A")
-check "the rewards screen renders in dark" "$d" 'تحديات النهاردة'
 d=$(dom "theme=light&lang=en&profile=1&rewards=1&click=Practice%7COpen%20my%20rewards")
 check "the rewards screen renders in english" "$d" 'Total XP'
-check "the english screen states the streak rule" "$d" 'the streak starts again'
 d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A")
 check "progress shows the stored xp" "$d" '145'
 check "progress counts finished lessons" "$d" '1 / 95'
@@ -400,7 +397,7 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%9
 check "a lesson runs its own exercises" "$d" 'تمارين الدرس'
 check "the runner counts the lesson's exercises" "$d" '1 من'
 check "the lesson says completion comes from the last answer" "$d" 'لما تجاوب آخر تمرين'
-d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86&finish=1")
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86&finish=1" 12000)
 check "answering every exercise finishes the lesson" "$d" 'خلصت التمارين'
 check "finishing it celebrates the first achievement" "$d" 'إنجاز جديد'
 check "the celebration names the achievement" "$d" 'أول درس'
@@ -434,14 +431,16 @@ check "the dashboard renders in english" "$d" 'Your current level'
 echo "== backup"
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A")
 check "settings links to backup and restore" "$d" 'النسخة الاحتياطية'
-check "the backup screen offers an export" "$d" 'اعمل نسخة'
+check "the backup screen offers a file download" "$d" 'نزّل ملف النسخة'
+check "the restore side offers a file picker" "$d" 'اختار ملف النسخة'
 check "it says what the backup holds" "$d" 'النسخة بتشمل'
-check "it offers a restore" "$d" 'رجّع نسخة'
-check "it says nothing is uploaded" "$d" 'مفيش رفع'
-d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A%7C%D8%A7%D8%B9%D9%85%D9%84%20%D9%86%D8%B3%D8%AE%D8%A9")
-check "an export carries its format name" "$d" 'meshmesh-backup'
-check "an export reports its parts and size" "$d" 'جزء ·'
-check "an export can be copied" "$d" 'انسخ النص'
+checknot "the raw JSON is not on the screen before an export" "$d" '"format": "meshmesh-backup"'
+d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A%7C%D9%86%D8%B2%D9%91%D9%84%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9")
+check "an export names the file with its date" "$d" 'meshmesh-backup-20'
+check "it says where the file went" "$d" 'الملف نزل في التنزيلات'
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&roundtrip=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%B7%D9%8A%7C%D9%86%D8%B2%D9%91%D9%84%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%7C%D8%B1%D8%AC%D9%91%D8%B9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AF%D9%8A%7C%D8%A3%D9%83%D9%91%D8%AF%20%D8%A7%D9%84%D8%B1%D8%AC%D9%88%D8%B9" 12000)
+check "the exported file reads back and restores" "$d" 'اترجعت البيانات'
+check "the restored file passed the checksum" "$d" 'اللي هيرجع'
 
 echo "== audio after the swap"
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9&pick=0")

@@ -10,6 +10,7 @@ import { BackButton, Button, Card, Chip, Dialog, Note, Screen } from '../ds/ui';
 import { formatDate, t } from '../i18n';
 import { contentsSummary, exportBackup, inspectBackup, restoreBackup } from '../store/backup';
 import type { Inspection } from '../store/backup';
+import { saveBackupFile } from '../store/backup-file';
 import { APP_VERSION } from './Settings';
 
 const PROBLEM: Record<string, { ar: string; en: string }> = {
@@ -24,7 +25,7 @@ const PROBLEM: Record<string, { ar: string; en: string }> = {
 };
 
 export function Backup(props: { onBack: () => void }) {
-    const [made, setMade] = useState<{ json: string; bytes: number; keys: string[]; createdAt: string } | null>(null);
+    const [made, setMade] = useState<{ json: string; bytes: number; keys: string[]; createdAt: string; name: string; method: string } | null>(null);
     const [pasted, setPasted] = useState('');
     const [inspected, setInspected] = useState<Inspection | null>(null);
     const [restored, setRestored] = useState<string | null>(null);
@@ -34,8 +35,22 @@ export function Backup(props: { onBack: () => void }) {
 
     const make = () => {
         const out = exportBackup(new Date(), APP_VERSION);
-        setMade(out);
+        const saved = saveBackupFile(out.json, out.createdAt);
+        setMade({ ...out, name: saved.name, method: saved.method });
         setCopied(false);
+    };
+
+    const pickFile = async (file: File | null) => {
+        if (!file) return;
+        try {
+            const text = await file.text();
+            setPasted(text);
+            setInspected(inspectBackup(text));
+            setRestored(null);
+        } catch {
+            setInspected(null);
+            setRestored('not-json');
+        }
     };
 
     const copy = async () => {
@@ -79,20 +94,32 @@ export function Backup(props: { onBack: () => void }) {
                     )}
                 </p>
                 <div className="m-stack" style={{ marginTop: 12 }}>
-                    <Button variant="brand" block onClick={make}>{t('اعمل نسخة', 'Make a backup')}</Button>
+                    <Button variant="brand" block onClick={make}>{t('نزّل ملف النسخة', 'Download the backup file')}</Button>
                     {made ? (
                         <>
                             <p className="m-small">
-                                {t(`${made.keys.length} جزء · ${Math.round(made.bytes / 1024)} كيلوبايت · ${formatDate(new Date(made.createdAt))}`, `${made.keys.length} parts · ${Math.round(made.bytes / 1024)} KB · ${formatDate(new Date(made.createdAt))}`)}
+                                {t(
+                                    `الملف: ${made.name} · ${made.keys.length} جزء · ${Math.round(made.bytes / 1024)} كيلوبايت`,
+                                    `File: ${made.name} · ${made.keys.length} parts · ${Math.round(made.bytes / 1024)} KB`,
+                                )}
                             </p>
-                            <textarea className="m-input" dir="ltr" readOnly value={made.json} rows={8} aria-label={t('نسختك', 'Your backup')} style={{ fontFamily: 'monospace', fontSize: 12 }} />
+                            <p className="m-small">
+                                {made.method === 'bridge'
+                                    ? t('اختار مكان الملف في النافذة اللي فتحت.', 'Choose where to put the file in the window that opened.')
+                                    : made.method === 'download'
+                                      ? t('الملف نزل في التنزيلات.', 'The file went to your downloads.')
+                                      : t('التحميل مش متاح على الجهاز ده، استخدم النص تحت.', 'Downloading is not available on this device; use the text below.')}
+                            </p>
+                        </>
+                    ) : null}
+                    {made ? (
+                        <details>
+                            <summary className="m-small">{t('لو التحميل مش شغال: انسخ النص', 'If the download fails: copy the text')}</summary>
+                            <textarea className="m-input" dir="ltr" readOnly value={made.json} rows={6} aria-label={t('نسختك', 'Your backup')} style={{ fontFamily: 'monospace', fontSize: 12, marginTop: 8 }} />
                             <Button block variant="quiet" onClick={copy}>
                                 {copied ? t('اتنسخت', 'Copied') : t('انسخ النص', 'Copy the text')}
                             </Button>
-                            <p className="m-tiny">
-                                {t('انسخ النص واحفظه في مكان أمين: ملف أو ملاحظة أو إيميل لنفسك.', 'Copy the text and keep it somewhere safe: a file, a note, or an email to yourself.')}
-                            </p>
-                        </>
+                        </details>
                     ) : null}
                 </div>
             </Card>
@@ -100,26 +127,38 @@ export function Backup(props: { onBack: () => void }) {
             <Card>
                 <h3 className="m-head">{t('رجّع نسخة', 'Restore a backup')}</h3>
                 <p className="m-small" style={{ marginTop: 4 }}>
-                    {t('الصق نص النسخة، وافحصها الأول. مفيش حاجة بتتغيّر قبل ما توافق.', 'Paste the backup text and check it first. Nothing changes until you agree.')}
+                    {t('اختار ملف النسخة، وهنفحصه الأول. مفيش حاجة بتتغيّر قبل ما توافق.', 'Pick the backup file and it is checked first. Nothing changes until you agree.')}
                 </p>
                 <div className="m-stack" style={{ marginTop: 10 }}>
-                    <textarea
-                        className="m-input"
-                        dir="ltr"
-                        value={pasted}
-                        onChange={(e) => {
-                            setPasted(e.target.value);
-                            setInspected(null);
-                            setRestored(null);
-                        }}
-                        rows={6}
-                        placeholder={t('الصق هنا', 'Paste here')}
-                        aria-label={t('نص النسخة', 'The backup text')}
-                        style={{ fontFamily: 'monospace', fontSize: 12 }}
-                    />
-                    <Button block variant="quiet" disabled={!pasted.trim()} onClick={inspect}>
-                        {t('افحص الملف', 'Check the file')}
-                    </Button>
+                    <label className="m-btn m-btn-quiet" style={{ display: 'flex', justifyContent: 'center', cursor: 'pointer' }}>
+                        {t('اختار ملف النسخة', 'Choose the backup file')}
+                        <input
+                            type="file"
+                            accept=".json,application/json"
+                            style={{ display: 'none' }}
+                            onChange={(e) => pickFile(e.target.files && e.target.files[0] ? e.target.files[0] : null)}
+                        />
+                    </label>
+                    <details>
+                        <summary className="m-small">{t('أو الصق نص النسخة', 'Or paste the backup text')}</summary>
+                        <textarea
+                            className="m-input"
+                            dir="ltr"
+                            value={pasted}
+                            onChange={(e) => {
+                                setPasted(e.target.value);
+                                setInspected(null);
+                                setRestored(null);
+                            }}
+                            rows={6}
+                            placeholder={t('الصق هنا', 'Paste here')}
+                            aria-label={t('نص النسخة', 'The backup text')}
+                            style={{ fontFamily: 'monospace', fontSize: 12, marginTop: 8 }}
+                        />
+                        <Button block variant="quiet" disabled={!pasted.trim()} onClick={inspect}>
+                            {t('افحص النص', 'Check the text')}
+                        </Button>
+                    </details>
 
                     {inspected ? (
                         <div>
@@ -172,7 +211,7 @@ export function Backup(props: { onBack: () => void }) {
                 actions={
                     <>
                         <Button variant="quiet" onClick={() => setConfirm(false)}>{t('إلغاء', 'Cancel')}</Button>
-                        <Button variant="brand" onClick={doRestore}>{t('رجّع', 'Restore')}</Button>
+                        <Button variant="brand" onClick={doRestore}>{t('أكّد الرجوع', 'Confirm the restore')}</Button>
                     </>
                 }
             >
