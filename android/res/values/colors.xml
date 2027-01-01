@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="ic_launcher_background">#1F120C</color>
     <color name="canvas">#FAF9F6</color>
     <color name="ember">#FF6A2B</color>
     <color name="ember_deep">#E2540F</color>

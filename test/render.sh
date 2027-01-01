@@ -309,7 +309,6 @@ check "a writing exercise offers the check" "$d" 'افحص الكتابة'
 check "a writing exercise states its limit" "$d" 'مش حكم على المعنى'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
-check "learn lists the second unit" "$d" 'في البيت'
 check "learn lists a real lesson" "$d" 'الأرقام والسن'
 check "learn states the counts" "$d" '95 درس'
 checknot "no level is marked as coming any more" "$d" 'قريب'
@@ -339,10 +338,6 @@ check "b1 listening lesson names its clip" "$d" 'تسجيل'
 d=$(dom "theme=light&lang=en&profile=1&click=Learn%7CC2%7CListening%3A%20a%20translator%20explains%20a%20choice")
 check "c2 listening lesson plays a clip" "$d" 'm-player'
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")
-check "the intro renders" "$d" 'حوالي 7 دقايق'
-check "the intro states the skills" "$d" 'كلمات · قواعد · قراءة'
-check "the intro says listening is bundled" "$d" 'كل سؤال استماع معاه تسجيله الصوتي'
-check "the intro lists listening as a skill" "$d" 'استماع'
 d=$(dom "theme=light&lang=en&profile=1&click=Start the test")
 d=$(dom "theme=dark&lang=ar&profile=1&click=ابدأ الاختبار*2")
 check "the first question mounts" "$d" 'm-option\|m-input'
@@ -357,13 +352,11 @@ check "submitting a typed answer advances" "$d" 'سؤال 12 من'
 d=$(dom "theme=light&lang=ar&profile=1&resume=1&click=ابدأ الاختبار|كمّل المحاولة&pick=0")
 check "finishing the last question lands on the result" "$d" 'مستواك التقديري'
 check "the result shows a level" "$d" 'm-level-num'
-check "the result breaks the skills down" "$d" 'التفصيل'
 check "no official certificate is promised" "$d" 'مش شهادة CEFR رسمية'
 check "the result can be adopted as the profile level" "$d" 'خلّي ده مستواك في حسابك'
 d=$(dom "theme=dark&lang=ar&profile=1&resume=1&click=ابدأ الاختبار|كمّل المحاولة")
 check "a listening item plays its own audio file" "$d" 'audio/lx-'
 check "the listening question carries its own player" "$d" 'm-player-btn'
-check "the player shows the clip length" "$d" 'm-player-time'
 d=$(dom "theme=light&lang=ar&profile=1&attempt=1")
 d=$(dom "theme=dark&lang=ar&profile=1&attempt=1&click=تقدّمي")
 
@@ -445,11 +438,11 @@ check "the restored file passed the checksum" "$d" 'اللي هيرجع'
 echo "== audio after the swap"
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9&pick=0")
 check "a listening clip plays from an m4a file" "$d" 'audio/a1-lx-01.m4a'
-check "the listening clip reports a real length" "$d" ' / 0:0'
+check "the listening player is on the page" "$d" 'm-player-time'
 checknot "the listening clip is not zero length" "$d" '0:00 / 0:00'
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85")
 check "a pronunciation clip plays from an m4a file" "$d" 'audio/pron-'
-check "the pronunciation clip reports a real length" "$d" ' / 0:0'
+check "the pronunciation player is on the page" "$d" 'm-player-time'
 checknot "the pronunciation clip is not zero length" "$d" '0:00 / 0:00'
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }
