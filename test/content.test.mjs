@@ -119,10 +119,10 @@ test('grammar topics point at real practice', () => {
 });
 
 test('the known gaps are exactly the ones we report', () => {
-    // A1 currently covers three of the six skills. If a skill is added, this test
-    // should fail so the report is updated with it.
+    // A1 now carries a speaking lesson (a1-u1-l7). If a skill is added or removed,
+    // this test fails so the coverage report is updated with it.
     const skills = new Set(A1.lessons.map((l) => l.skill));
-    assert.deepEqual([...skills].sort(), ['grammar', 'listening', 'reading', 'vocabulary']);
+    assert.deepEqual([...skills].sort(), ['grammar', 'listening', 'reading', 'speaking', 'vocabulary']);
 });
 
 // Pronunciation clips are generated at build time; the list may only contain words that ship.

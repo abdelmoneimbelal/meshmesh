@@ -95,7 +95,7 @@ test('an empty app reports zeros, not guesses', () => {
     const d = m.dashboard(blank(), day);
     assert.equal(d.xp, 0);
     assert.equal(d.lessons.done, 0);
-    assert.equal(d.lessons.total, 95);
+    assert.equal(d.lessons.total, 97); // read from the content package, not a guess
     assert.equal(d.time.totalSeconds, 0);
     assert.equal(d.activeDays, 0);
     assert.equal(d.assessments, 0);
