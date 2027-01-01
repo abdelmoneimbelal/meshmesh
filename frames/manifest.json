@@ -1,10 +1,10 @@
 {
-    "apk": "release-12.1.apk",
-    "apkSha256": "b409739b66d63a77393aaff04f237c3a81c745b8115ebe63b9e7fdde635f6f16",
-    "commit": "151d38bb154b0359fbb30bfee979b83f641b7a9e",
-    "versionName": "12.1",
-    "versionCode": "27",
-    "shotAt": "2027-01-01T12:53:57+02:00",
+    "apk": "release-12.2.apk",
+    "apkSha256": "9d91a700790c5614d31b8bd4ff9cdc096ed24b88467d0b38076291ce2d82a534",
+    "commit": "7819b7e46528220bcae956547461f7f7ca75c4af",
+    "versionName": "12.2",
+    "versionCode": "28",
+    "shotAt": "2027-01-01T13:18:09+02:00",
     "frames": [
   "analytics_light.png",
   "b1_listening_dark.png",
