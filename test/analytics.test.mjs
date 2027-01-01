@@ -91,11 +91,13 @@ test('activity ids are read from the keys that actually paid', () => {
     assert.deepEqual(m.awardedIds(rewards, 'reading'), []);
 });
 
-test('an empty app reports zeros, not guesses', () => {
+test('an empty app reports zeros, not guesses', async () => {
     const d = m.dashboard(blank(), day);
     assert.equal(d.xp, 0);
     assert.equal(d.lessons.done, 0);
-    assert.equal(d.lessons.total, 97); // read from the content package, not a guess
+    const { CONTENT } = await import('/tmp/meshmesh-content.mjs');
+    const totalLessons = CONTENT.levels.reduce((n, p) => n + p.lessons.length, 0);
+    assert.equal(d.lessons.total, totalLessons); // derived from the content package, never hard-coded
     assert.equal(d.time.totalSeconds, 0);
     assert.equal(d.activeDays, 0);
     assert.equal(d.assessments, 0);
