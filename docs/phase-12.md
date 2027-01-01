@@ -49,3 +49,24 @@ in the repository.
 
 All ten documents are in `docs/`. Nothing in the audit is left open that blocks
 release; the deferred list in `10-limitations-and-roadmap.md` is deliberate.
+
+## 12.4 — the daily reminder
+
+The reminder is a real local notification, not a settings placeholder.
+
+- `src/store/reminder.ts` holds the state (default 19:30) and the next
+  occurrence, computed from calendar components so it lands on the same
+  wall-clock time across a DST change and a timezone move.
+- `src/store/reminder-native.ts` is the thin bridge to the Android side:
+  enable, disable, status, open system notification settings.
+- `android/.../Reminder.java` arms an inexact alarm (`setWindow`, 15-minute
+  window) so no exact-alarm permission is needed; `ReminderReceiver.java`
+  posts the notification and re-arms; `BootReceiver.java` re-arms after a
+  reboot, an app update, a clock change and a timezone change.
+- `MainActivity` asks for `POST_NOTIFICATIONS` when the toggle is switched on
+  and hands the answer back to the screen, and the notification's tap opens
+  the app on the practice route.
+- The notification text is built from real state only: due words, then the
+  streak, then a line with no numbers at all. Nothing is invented.
+- The browser cannot post notifications, so the row says so instead of
+  pretending: the toggle is inert there and the subtitle explains why.
