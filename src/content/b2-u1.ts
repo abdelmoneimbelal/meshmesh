@@ -127,7 +127,7 @@ export const B2_U1_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب إيميل رسمي (١٢٠–١٥٠ كلمة) لشركة إنترنت: الخدمة انقطعت أسبوع، اتصلت مرتين ومفيش حل، واطلب تعويض.',
+                ar: 'اكتب إيميل رسمي (120–150 كلمة) لشركة إنترنت: الخدمة انقطعت أسبوع، اتصلت مرتين ومفيش حل، واطلب تعويض.',
                 en: 'Write a formal email (120 to 150 words) to an internet company: service has been down for a week, you called twice with no result, and you want compensation.',
             },
             modelAnswer:

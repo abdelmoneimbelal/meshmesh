@@ -10,7 +10,7 @@ import { dueCount, loadReview } from '../store/review';
 import { isDone, loadLessons } from '../store/lessons';
 import { lessonFinishedNow } from '../rewards/celebrate';
 import { rewardsView } from '../rewards/earn';
-import { localeOf, t } from '../i18n';
+import { formatDate, t } from '../i18n';
 
 function Header(props: { kicker: string; title: string }) {
     return (
@@ -213,7 +213,7 @@ export function Practice(props: { onReview: () => void; onVocabulary: () => void
             <Card>
                 <div className="m-spread" style={{ marginBottom: 8 }}>
                     <h3 className="m-head">{t('المكتبات', 'Libraries')}</h3>
-                    <Chip>{t('١٤٣ كلمة · ٢٩ موضوع', '143 words · 29 topics')}</Chip>
+                    <Chip>{t('143 كلمة · 29 موضوع', '143 words · 29 topics')}</Chip>
                 </div>
                 <div className="m-stack">
                     <Button block variant="quiet" onClick={props.onVocabulary}>{t('مكتبة الكلمات', 'Word library')}</Button>
@@ -309,7 +309,7 @@ export function Progress(props: { lastAttempt?: Attempt | null; onRewards: () =>
                         <div className="m-grow">
                             <h3 className="m-head">{t('اختبار تحديد المستوى', 'Placement test')}</h3>
                             <p className="m-small" style={{ marginTop: 4 }}>
-                                {new Date(last.completedAt).toLocaleDateString(localeOf())} · {last.result.correct}/{last.result.total}
+                                {formatDate(new Date(last.completedAt))} · {last.result.correct}/{last.result.total}
                             </p>
                         </div>
                         <Chip brand>{last.result.level}</Chip>

@@ -103,13 +103,13 @@ export const B2_U3_LESSONS: Lesson[] = [
         minutes: 20,
         difficulty: 4,
         objectives: [
-            { ar: 'تلخص مقال في ٨٠ كلمة.', en: 'Summarise an article in 80 words.' },
+            { ar: 'تلخص مقال في 80 كلمة.', en: 'Summarise an article in 80 words.' },
             { ar: 'تحافظ على الفكرة الأساسية بس.', en: 'Keep the main idea and nothing else.' },
             { ar: 'تحكم على تلخيصك بقايمة.', en: 'Judge your summary against a checklist.' },
         ],
         explanation: {
             ar: [
-                'المهمة: لخص مقال «شوارع أقل عربيات» اللي قريته في الوحدة اللي فاتت في ٨٠ كلمة.',
+                'المهمة: لخص مقال «شوارع أقل عربيات» اللي قريته في الوحدة اللي فاتت في 80 كلمة.',
                 'التلخيص مش نسخ: خد الفكرة والنتيجة والاعتراض، واكتبهم بكلامك من غير أرقام كتير.',
                 'التطبيق مش بيصحح الكتابة. إنت اللي هتقارن بالقايمة والتلخيص النموذجي.',
             ],
@@ -127,7 +127,7 @@ export const B2_U3_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'لخص المقال في ٨٠ كلمة (٧٠–٩٠ مقبول): إيه اللي المدينة عملته، إيه اللي حصل، وإيه الاعتراض.',
+                ar: 'لخص المقال في 80 كلمة (70–90 مقبول): إيه اللي المدينة عملته، إيه اللي حصل، وإيه الاعتراض.',
                 en: 'Summarise the article in 80 words (70 to 90 is fine): what the city did, what happened, and the objection.',
             },
             modelAnswer:
@@ -137,7 +137,7 @@ export const B2_U3_LESSONS: Lesson[] = [
                 { ar: 'قلت النتيجة الأساسية؟', en: 'Did you give the main result?' },
                 { ar: 'ذكرت الاعتراض؟', en: 'Did you include the objection?' },
                 { ar: 'التلخيص بكلامك، مش منقول حرفيًا من المقال؟', en: 'Is it in your own words, not copied from the article?' },
-                { ar: 'التلخيص بين ٧٠ و٩٠ كلمة؟', en: 'Is it between 70 and 90 words?' },
+                { ar: 'التلخيص بين 70 و90 كلمة؟', en: 'Is it between 70 and 90 words?' },
                 { ar: 'مفيش تفصيلة مش موجودة في المقال؟', en: 'Is there no detail that is not in the article?' },
             ],
         },

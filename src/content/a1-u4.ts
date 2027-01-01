@@ -66,7 +66,7 @@ export const A1_U4_LESSONS: Lesson[] = [
             ar: [
                 'السؤال: What time is it? أو What’s the time?',
                 'أسهل طريقة: تقرا الرقم زي ما هو — seven fifteen، seven thirty.',
-                'الطريقة الكلاسيكية: half past seven (٧:٣٠)، quarter past seven (٧:١٥)، quarter to eight (٧:٤٥). ومع الوقت بنستخدم at: at seven.',
+                'الطريقة الكلاسيكية: half past seven (7:30)، quarter past seven (7:15)، quarter to eight (7:45). ومع الوقت بنستخدم at: at seven.',
             ],
             en: [
                 'The question: "What time is it?" or "What\'s the time?"',
@@ -77,14 +77,14 @@ export const A1_U4_LESSONS: Lesson[] = [
         examples: [
             { text: 'It is seven thirty.', note: { ar: 'أسهل وأوضح شكل.', en: 'The simplest, clearest form.' } },
             { text: 'The class starts at nine.', note: { ar: 'at مع الوقت.', en: 'At with a clock time.' } },
-            { text: 'It is quarter to eight.', note: { ar: '٧:٤٥، أي ربع قبل التمانية.', en: '7:45, a quarter before eight.' } },
+            { text: 'It is quarter to eight.', note: { ar: '7:45، أي ربع قبل التمانية.', en: '7:45, a quarter before eight.' } },
         ],
         exercises: [
-            { id: 'a1-u4-l2-e1', kind: 'choice', prompt: 'What time is it? The clock shows 7:30.', options: ['Half past seven', 'Quarter past seven', 'Quarter to seven', 'Half past eight'], answer: 0, explanation: { ar: '٧:٣٠ هي half past seven.', en: '7:30 is half past seven.' } },
+            { id: 'a1-u4-l2-e1', kind: 'choice', prompt: 'What time is it? The clock shows 7:30.', options: ['Half past seven', 'Quarter past seven', 'Quarter to seven', 'Half past eight'], answer: 0, explanation: { ar: '7:30 هي half past seven.', en: '7:30 is half past seven.' } },
             { id: 'a1-u4-l2-e2', kind: 'fill', prompt: 'Complete: The class starts ___ nine. (one word)', accepted: ['at'], explanation: { ar: 'at مع الساعة.', en: 'Clock times take at.' } },
-            { id: 'a1-u4-l2-e3', kind: 'choice', prompt: 'Which is 7:45?', options: ['Quarter to eight', 'Quarter past seven', 'Half past seven', 'Quarter to seven'], answer: 0, explanation: { ar: '٧:٤٥ ربع قبل التمانية.', en: '7:45 is a quarter to eight.' } },
+            { id: 'a1-u4-l2-e3', kind: 'choice', prompt: 'Which is 7:45?', options: ['Quarter to eight', 'Quarter past seven', 'Half past seven', 'Quarter to seven'], answer: 0, explanation: { ar: '7:45 ربع قبل التمانية.', en: '7:45 is a quarter to eight.' } },
             { id: 'a1-u4-l2-e4', kind: 'order', prompt: 'Put the words in order.', words: ['What', 'time', 'is', 'it'], answer: 'What time is it', explanation: { ar: 'السؤال عن الوقت.', en: 'The time question.' } },
-            { id: 'a1-u4-l2-e5', kind: 'fill', prompt: 'Write the time in numbers: half past nine = 9:___', accepted: ['30'], explanation: { ar: 'half past = ٣٠ دقيقة.', en: 'Half past means thirty minutes.' } },
+            { id: 'a1-u4-l2-e5', kind: 'fill', prompt: 'Write the time in numbers: half past nine = 9:___', accepted: ['30'], explanation: { ar: 'half past = 30 دقيقة.', en: 'Half past means thirty minutes.' } },
             { id: 'a1-u4-l2-e6', kind: 'choice', prompt: 'Choose the correct sentence.', options: ['The train leaves at seven.', 'The train leaves in seven.', 'The train leaves on seven.', 'The train leaves to seven.'], answer: 0, explanation: { ar: 'at مع الوقت المحدد.', en: 'At with a specific time.' } },
         ],
         feedback: {

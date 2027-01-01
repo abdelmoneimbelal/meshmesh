@@ -101,13 +101,13 @@ export const C1_U3_LESSONS: Lesson[] = [
         minutes: 25,
         difficulty: 4,
         objectives: [
-            { ar: 'تكتب مقال ٢٠٠ كلمة فيه موقف واضح.', en: 'Write a 200 word essay with a clear stance.' },
+            { ar: 'تكتب مقال 200 كلمة فيه موقف واضح.', en: 'Write a 200 word essay with a clear stance.' },
             { ar: 'تعترف بنقطة ضدك وترد عليها.', en: 'Concede a point against you and answer it.' },
             { ar: 'تحكم على مقالك بقايمة.', en: 'Judge your essay against a checklist.' },
         ],
         explanation: {
             ar: [
-                'المهمة: مقال ٢٠٠–٢٤٠ كلمة: هل تغيّر التكنولوجيا لغتنا للأحسن؟',
+                'المهمة: مقال 200–240 كلمة: هل تغيّر التكنولوجيا لغتنا للأحسن؟',
                 'الهيكل: مقدمة بموقف، فقرتين بحجة ودليل، فقرة اعتراف ورد، خلاصة متحفظة.',
                 'التطبيق مش بيصحح الكتابة. إنت اللي هتقارن بالقايمة والمقال النموذجي.',
             ],
@@ -125,7 +125,7 @@ export const C1_U3_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب مقال (٢٠٠–٢٤٠ كلمة): هل التكنولوجيا بتغير لغتنا للأحسن؟ موقف، حجتين، اعتراف ورد، وخلاصة متحفظة.',
+                ar: 'اكتب مقال (200–240 كلمة): هل التكنولوجيا بتغير لغتنا للأحسن؟ موقف، حجتين، اعتراف ورد، وخلاصة متحفظة.',
                 en: 'Write an essay (200 to 240 words): is technology changing our language for the better? A stance, two arguments, a concession and reply, a hedged conclusion.',
             },
             modelAnswer:
@@ -136,7 +136,7 @@ export const C1_U3_LESSONS: Lesson[] = [
                 { ar: 'في اعتراف حقيقي بنقطة ضدك؟', en: 'Is there a real concession against you?' },
                 { ar: 'رديت على الاعتراف مش سيبته؟', en: 'Did you answer the concession?' },
                 { ar: 'استخدمت رابطين على الأقل (admittedly, that said, on balance)؟', en: 'Did you use at least two linkers (admittedly, that said, on balance)?' },
-                { ar: 'المقال بين ٢٠٠ و٢٤٠ كلمة؟', en: 'Is it between 200 and 240 words?' },
+                { ar: 'المقال بين 200 و240 كلمة؟', en: 'Is it between 200 and 240 words?' },
             ],
         },
         feedback: {

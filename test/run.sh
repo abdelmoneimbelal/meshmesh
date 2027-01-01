@@ -23,6 +23,7 @@ $ES src/writing/evaluator.ts --bundle --platform=node --format=esm --outfile=/tm
 $ES src/writing/evaluators.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-writing-evaluators.mjs >/dev/null
 $ES src/store/practice.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-practice-store.mjs >/dev/null
 $ES src/store/rewards.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-rewards.mjs >/dev/null
+$ES src/i18n/index.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-i18n.mjs >/dev/null
 $ES src/store/lessons.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-lessons.mjs >/dev/null
 $ES src/rewards/earn.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-earn.mjs >/dev/null
 $ES src/rewards/achievements.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-achievements.mjs >/dev/null

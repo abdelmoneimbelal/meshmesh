@@ -109,7 +109,7 @@ export const C2_U3_LESSONS: Lesson[] = [
         ],
         explanation: {
             ar: [
-                'المهمة: إيميل ١٢٠–١٥٠ كلمة لعميل فهم إن التسليم في مايو، وهو في يونيو.',
+                'المهمة: إيميل 120–150 كلمة لعميل فهم إن التسليم في مايو، وهو في يونيو.',
                 'التصحيح المهذب بيبدأ بفهم مش باتهام: I think we may have crossed messages. وبعدها الحقيقة بالتاريخ، وبعدها الحل.',
                 'متكتبش «مش فاهم إزاي حصل كده». اكتب اللي حصل، والتاريخ الصح، وإيه اللي هتعمله.',
             ],
@@ -127,7 +127,7 @@ export const C2_U3_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب إيميل (١٢٠–١٥٠ كلمة) لعميل فاهم إن التسليم مايو وهو يونيو: صحح بلطف، حدد التاريخ، واقترح حل.',
+                ar: 'اكتب إيميل (120–150 كلمة) لعميل فاهم إن التسليم مايو وهو يونيو: صحح بلطف، حدد التاريخ، واقترح حل.',
                 en: 'Write an email (120 to 150 words) to a client who understood delivery as May when it is June: correct it kindly, give the exact date, and offer a fix.',
             },
             modelAnswer:
@@ -138,7 +138,7 @@ export const C2_U3_LESSONS: Lesson[] = [
                 { ar: 'قلت اللي كان ناقص في رسالتك القديمة من غير تبرير طويل؟', en: 'Did you name what your earlier message left unclear, without a long excuse?' },
                 { ar: 'اقترحت حل عملي بموعد؟', en: 'Did you offer a practical fix with a date?' },
                 { ar: 'استخدمت should have أو may have مرة واحدة على الأقل؟', en: 'Did you use should have or may have at least once?' },
-                { ar: 'الإيميل بين ١٢٠ و١٥٠ كلمة؟', en: 'Is it between 120 and 150 words?' },
+                { ar: 'الإيميل بين 120 و150 كلمة؟', en: 'Is it between 120 and 150 words?' },
             ],
         },
         feedback: {

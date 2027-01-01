@@ -109,7 +109,7 @@ export const B1_U4_LESSONS: Lesson[] = [
         ],
         explanation: {
             ar: [
-                'المهمة: اكتب تقييم من ٩٠ لـ١٢٠ كلمة لمكان زرته (فندق، مطعم، كافيه) فيه ميزة وعيب وقرار.',
+                'المهمة: اكتب تقييم من 90 لـ120 كلمة لمكان زرته (فندق، مطعم، كافيه) فيه ميزة وعيب وقرار.',
                 'الترتيب اللي بيشتغل: جملة افتتاحية بالمكان، الميزة، العيب بـUnfortunately أو However، اللي اتعمل، والقرار.',
                 'التطبيق مش بيصحح الكتابة. إنت اللي هتقارن بالتقييم النموذجي والقايمة.',
             ],
@@ -127,7 +127,7 @@ export const B1_U4_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب تقييم قصير (٩٠–١٢٠ كلمة) لمكان زرته: ميزة، عيب، واللي اتعمل، وهترجع تاني ولا لأ.',
+                ar: 'اكتب تقييم قصير (90–120 كلمة) لمكان زرته: ميزة، عيب، واللي اتعمل، وهترجع تاني ولا لأ.',
                 en: 'Write a short review (90 to 120 words) of a place you visited: one good point, one problem, what was done, and whether you would return.',
             },
             modelAnswer:
@@ -138,7 +138,7 @@ export const B1_U4_LESSONS: Lesson[] = [
                 { ar: 'قلت عيب واحد واستخدمت Unfortunately أو However؟', en: 'Did you give one problem with Unfortunately or However?' },
                 { ar: 'قلت اللي اتعمل حيال العيب؟', en: 'Did you say what was done about it?' },
                 { ar: 'ختمت بقرار واضح (هترجع ولا لأ)؟', en: 'Did you close with a clear decision (would you return)?' },
-                { ar: 'التقييم بين ٩٠ و١٢٠ كلمة؟', en: 'Is it between 90 and 120 words?' },
+                { ar: 'التقييم بين 90 و120 كلمة؟', en: 'Is it between 90 and 120 words?' },
             ],
         },
         feedback: {

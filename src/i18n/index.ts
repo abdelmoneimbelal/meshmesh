@@ -76,11 +76,24 @@ export function scriptOf(value: string): 'ar' | 'latin' | 'other' {
     return 'other';
 }
 
-/** Digits in the script of the interface language. */
-export function num(value: number | string, lang: Lang = current): string {
-    const digits = '٠١٢٣٤٥٦٧٨٩';
-    const text = String(value);
-    return lang === 'ar' ? text.replace(/[0-9]/g, (d) => digits[Number(d)]) : text;
+/**
+ * Numbers are written in Latin digits in both interface languages: one
+ * convention for counts, durations, dates and percentages. The parameter stays
+ * so callers do not have to change and so the decision has one home.
+ */
+export function num(value: number | string, _lang: Lang = current): string {
+    return String(value);
+}
+
+/** A date in the interface's own order, always in Latin digits. */
+export function formatDate(date: Date, lang: Lang = current): string {
+    try {
+        return new Intl.DateTimeFormat(localeOf(lang), { day: 'numeric', month: 'numeric', year: 'numeric', numberingSystem: 'latn' })
+            .format(date)
+            .replace(/\u200f/g, '');
+    } catch {
+        return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+    }
 }
 
 /** The date locale that matches the interface language. */

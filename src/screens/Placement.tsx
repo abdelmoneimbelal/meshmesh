@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { Mascot } from '../brand/mascot';
 import { AppBar, Bar, Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
 import { Player } from '../ds/player';
-import { localeOf, num, t } from '../i18n';
+import { formatDate, num, t } from '../i18n';
 import { PASSAGE_BY_ID } from '../test/questions';
 import type { Level, Question, SkillArea } from '../test/questions';
 import { LISTENING_ON, SECTIONS, SKILL_LABELS, TEST_LENGTH, feedbackFor, isCorrect, levelIndexOf, newSeed, questionById, scoreAttempt, selectNext } from '../test/engine';
@@ -111,7 +111,7 @@ function ResultView(props: {
                     <div className="m-grow">
                         <div className="m-level">
                             <span className="m-level-num" style={{ color: 'var(--m-on-brand)' }}>{r.level}</span>
-                            <span style={{ color: 'var(--m-on-brand)', fontWeight: 700 }}>{t('من ٦ مستويات', 'of 6 levels')}</span>
+                            <span style={{ color: 'var(--m-on-brand)', fontWeight: 700 }}>{t('من 6 مستويات', 'of 6 levels')}</span>
                         </div>
                         <p style={{ margin: '8px 0 0', color: 'var(--m-on-brand)', fontSize: 14, lineHeight: 1.6 }}>{t(fb.ar, fb.en)}</p>
                     </div>
@@ -362,7 +362,7 @@ export function Placement(props: {
                     </div>
                     <div className="m-spread">
                         <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('الوقت', 'Time')}</span>
-                        <span className="m-small">{t('حوالي ٧ دقايق', 'About 7 minutes')}</span>
+                        <span className="m-small">{t('حوالي 7 دقايق', 'About 7 minutes')}</span>
                     </div>
                     <div className="m-spread">
                         <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('المهارات', 'Skills')}</span>
@@ -404,7 +404,7 @@ export function Placement(props: {
                     <div className="m-stack" style={{ marginTop: 10 }}>
                         {props.attempts.slice(0, 6).map((a) => (
                             <div key={a.id} className="m-spread">
-                                <span className="m-small">{new Date(a.completedAt).toLocaleDateString(localeOf())}</span>
+                                <span className="m-small">{formatDate(new Date(a.completedAt))}</span>
                                 <span className="m-small">{a.result.correct}/{a.result.total}</span>
                                 <Chip brand>{a.result.level}</Chip>
                             </div>

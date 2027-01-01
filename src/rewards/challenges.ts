@@ -15,13 +15,13 @@ export type Challenge = {
 
 export const CHALLENGE_POOL: Challenge[] = [
     { id: 'two-lessons', title: { ar: 'خلّص درسين', en: 'Finish two lessons' }, target: 2, counter: 'lesson' },
-    { id: 'review-ten', title: { ar: 'راجع ١٠ كلمات', en: 'Review ten words' }, target: 10, counter: 'review' },
+    { id: 'review-ten', title: { ar: 'راجع 10 كلمات', en: 'Review ten words' }, target: 10, counter: 'review' },
     { id: 'listen-one', title: { ar: 'تمرين استماع واحد', en: 'One listening exercise' }, target: 1, counter: 'listening' },
     { id: 'grammar-one', title: { ar: 'تمرين قواعد واحد', en: 'One grammar practice' }, target: 1, counter: 'grammar' },
     { id: 'read-one', title: { ar: 'قطعة قراءة', en: 'One passage' }, target: 1, counter: 'reading' },
     { id: 'write-one', title: { ar: 'تمرين كتابة', en: 'One writing exercise' }, target: 1, counter: 'writing' },
     { id: 'talk-one', title: { ar: 'حوار واحد', en: 'One conversation' }, target: 1, counter: 'conversation' },
-    { id: 'review-five', title: { ar: 'راجع ٥ كلمات', en: 'Review five words' }, target: 5, counter: 'review' },
+    { id: 'review-five', title: { ar: 'راجع 5 كلمات', en: 'Review five words' }, target: 5, counter: 'review' },
 ];
 
 function hash(text: string): number {

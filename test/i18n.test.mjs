@@ -45,3 +45,23 @@ test('the Arabic side is Arabic where it should be', () => {
     }
     assert.deepEqual(bad, []);
 });
+
+// One numeral system everywhere: Latin digits, in both interface languages.
+test('no Arabic-Indic digits are left in the app', () => {
+    const bad = [];
+    for (const f of files) {
+        const src = readFileSync(f, 'utf8');
+        for (const m of src.matchAll(/[\u0660-\u0669]/g)) bad.push(`${f}: ${m[0]}`);
+    }
+    assert.deepEqual(bad, []);
+});
+
+test('numbers and dates are written in Latin digits', async () => {
+    const i18n = await import('/tmp/meshmesh-i18n.mjs');
+    for (const lang of ['ar', 'en']) {
+        assert.equal(i18n.num(143, lang), '143');
+        const text = i18n.formatDate(new Date(2027, 0, 1), lang);
+        assert.match(text, /[0-9]/, `${lang} date has digits`);
+        assert.doesNotMatch(text, /[\u0660-\u0669]/, `${lang} date uses Latin digits`);
+    }
+});

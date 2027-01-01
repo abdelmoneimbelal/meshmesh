@@ -101,13 +101,13 @@ export const C2_U1_LESSONS: Lesson[] = [
         minutes: 25,
         difficulty: 5,
         objectives: [
-            { ar: 'تكتب مراجعة ٢٢٠ كلمة بموقف واضح.', en: 'Write a 220 word review with a clear stance.' },
+            { ar: 'تكتب مراجعة 220 كلمة بموقف واضح.', en: 'Write a 220 word review with a clear stance.' },
             { ar: 'تستخدم الوصف والحكم في مكانهم.', en: 'Use description and judgement in their places.' },
             { ar: 'تحكم على مراجعتك بقايمة.', en: 'Judge your review against a checklist.' },
         ],
         explanation: {
             ar: [
-                'المهمة: اكتب مراجعة ٢٢٠–٢٦٠ كلمة لكتاب أو فيلم أو مطعم، بموقف واضح وعيب حقيقي.',
+                'المهمة: اكتب مراجعة 220–260 كلمة لكتاب أو فيلم أو مطعم، بموقف واضح وعيب حقيقي.',
                 'الهيكل: وصف قصير، جملة تقلب التقييم، عيب واحد محدد، وحكم نهائي متحفظ.',
                 'التطبيق مش بيصحح الكتابة. إنت اللي هتقارن بالقايمة والمراجعة النموذجية.',
             ],
@@ -125,7 +125,7 @@ export const C2_U1_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب مراجعة (٢٢٠–٢٦٠ كلمة) لكتاب أو فيلم أو مطعم: وصف قصير، حكم، عيب محدد، وحكم نهائي متحفظ.',
+                ar: 'اكتب مراجعة (220–260 كلمة) لكتاب أو فيلم أو مطعم: وصف قصير، حكم، عيب محدد، وحكم نهائي متحفظ.',
                 en: 'Write a review (220 to 260 words) of a book, film or restaurant: short description, judgement, one specific flaw, hedged verdict.',
             },
             modelAnswer:
@@ -136,7 +136,7 @@ export const C2_U1_LESSONS: Lesson[] = [
                 { ar: 'في جملة بتقلب التقييم (for all that / though)?', en: 'Is there a sentence that turns the verdict (for all that, though)?' },
                 { ar: 'الحكم النهائي متحفظ، مش مطلق؟', en: 'Is the final judgement hedged, not absolute?' },
                 { ar: 'الوصف والحكم منفصلين، مش مخلوطين؟', en: 'Are description and judgement kept apart?' },
-                { ar: 'المراجعة بين ٢٢٠ و٢٦٠ كلمة؟', en: 'Is it between 220 and 260 words?' },
+                { ar: 'المراجعة بين 220 و260 كلمة؟', en: 'Is it between 220 and 260 words?' },
             ],
         },
         feedback: {

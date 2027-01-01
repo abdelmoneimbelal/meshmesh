@@ -153,7 +153,7 @@ check "home offers the placement test" "$d" 'اختبار تحديد المست�
 d=$(dom "theme=light&lang=en&profile=1")
 check "home states the same length as the test" "$d" '25 questions on vocabulary, grammar, reading and listening'
 d=$(dom "theme=light&lang=ar&profile=1")
-check "the arabic home states the same length" "$d" '٢٥ سؤال'
+check "the arabic home states the same length" "$d" '25 سؤال'
 d=$(dom "theme=dark&lang=en&profile=1&name=معنم")
 check "an Arabic name in the English ui gets a neutral greeting" "$d" 'Welcome back'
 check "the name is still shown, in its own run" "$d" '<bdi dir="auto">معنم</bdi>'
@@ -271,7 +271,7 @@ check "b1 listening lesson names its clip" "$d" 'تسجيل'
 d=$(dom "theme=light&lang=en&profile=1&click=Learn%7CC2%7CListening%3A%20a%20translator%20explains%20a%20choice")
 check "c2 listening lesson plays a clip" "$d" 'm-player'
 d=$(dom "theme=light&lang=ar&profile=1&click=ابدأ الاختبار")
-check "the intro renders" "$d" 'حوالي ٧ دقايق'
+check "the intro renders" "$d" 'حوالي 7 دقايق'
 check "the intro states the skills" "$d" 'كلمات · قواعد · قراءة'
 check "the intro says listening is bundled" "$d" 'كل سؤال استماع معاه تسجيله الصوتي'
 check "the intro lists listening as a skill" "$d" 'استماع'

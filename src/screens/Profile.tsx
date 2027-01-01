@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar } from '../brand/mascot';
 import { Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
-import { localeOf, t } from '../i18n';
+import { formatDate, t } from '../i18n';
 import { AVATARS, GOALS, NAME_MAX, PURPOSES, SKILLS, validName } from '../store/profile';
 import type { Cefr, Profile as ProfileModel, Purpose, Skill } from '../store/profile';
 import type { Route } from '../nav/tabbar';
@@ -175,7 +175,7 @@ export function Profile(props: {
                                 <div className="m-spread">
                                     <span className="m-body" style={{ color: 'var(--m-ink)' }}>{t('آخر اختبار', 'Last test')}</span>
                                     <span className="m-small">
-                                        {props.lastAttempt.result.level} · {new Date(props.lastAttempt.completedAt).toLocaleDateString(localeOf())}
+                                        {props.lastAttempt.result.level} · {formatDate(new Date(props.lastAttempt.completedAt))}
                                     </span>
                                 </div>
                             ) : null}

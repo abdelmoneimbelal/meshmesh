@@ -105,7 +105,7 @@ export const WRITINGS: WritingExercise[] = [
         kind: 'guided',
         title: { ar: 'اكتب جملتين عن يومك', en: 'Two sentences about your day' },
         objective: { ar: 'تكتب جملتين في الماضي عن يوم عادي.', en: 'Write two sentences in the past about an ordinary day.' },
-        instructions: { ar: 'اكتب من ١٢ لـ٤٠ كلمة، بفعلين في الماضي على الأقل.', en: 'Write 12 to 40 words, with at least two past verbs.' },
+        instructions: { ar: 'اكتب من 12 لـ40 كلمة، بفعلين في الماضي على الأقل.', en: 'Write 12 to 40 words, with at least two past verbs.' },
         prompt: 'What did you do yesterday?',
         checks: [
             { kind: 'length', label: { ar: 'الطول', en: 'length' }, unit: 'words', min: 12, max: 40 },
@@ -121,7 +121,7 @@ export const WRITINGS: WritingExercise[] = [
         kind: 'paragraph',
         title: { ar: 'فقرة عن مدينة اتغيرت', en: 'A paragraph about a changing city' },
         objective: { ar: 'تكتب فقرة فيها ميزة وعيب برابط اعتراض.', en: 'Write a paragraph with a benefit and a drawback, using a concession linker.' },
-        instructions: { ar: 'اكتب من ٧٠ لـ١٣٠ كلمة، ٤ جمل على الأقل، وفيه however أو although.', en: 'Write 70 to 130 words, at least four sentences, including however or although.' },
+        instructions: { ar: 'اكتب من 70 لـ130 كلمة، 4 جمل على الأقل، وفيه however أو although.', en: 'Write 70 to 130 words, at least four sentences, including however or although.' },
         prompt: 'How has your city changed in the last ten years?',
         checks: [
             { kind: 'length', label: { ar: 'الطول', en: 'length' }, unit: 'words', min: 70, max: 130 },
@@ -137,7 +137,7 @@ export const WRITINGS: WritingExercise[] = [
         kind: 'email',
         title: { ar: 'إيميل شكوى', en: 'A complaint email' },
         objective: { ar: 'تكتب إيميل رسمي بتحية وطلب وختام.', en: 'Write a formal email with a greeting, a request and a closing.' },
-        instructions: { ar: 'اكتب من ٧٠ لـ١٣٠ كلمة: تحية، المشكلة، طلب واضح، وختام رسمي.', en: 'Write 70 to 130 words: a greeting, the problem, a clear request, and a formal closing.' },
+        instructions: { ar: 'اكتب من 70 لـ130 كلمة: تحية، المشكلة، طلب واضح، وختام رسمي.', en: 'Write 70 to 130 words: a greeting, the problem, a clear request, and a formal closing.' },
         prompt: 'Write to a shop about an order that arrived damaged.',
         checks: [
             { kind: 'length', label: { ar: 'الطول', en: 'length' }, unit: 'words', min: 70, max: 130 },
@@ -154,7 +154,7 @@ export const WRITINGS: WritingExercise[] = [
         kind: 'essay',
         title: { ar: 'مقال قصير', en: 'A short essay' },
         objective: { ar: 'تكتب مقال بموقف واضح واعتراف ودليل.', en: 'Write an essay with a clear stance, a concession and evidence.' },
-        instructions: { ar: 'اكتب من ١٤٠ لـ٢٢٠ كلمة: موقف، اعتراف، دليل، وخلاصة.', en: 'Write 140 to 220 words: a stance, a concession, evidence, and a conclusion.' },
+        instructions: { ar: 'اكتب من 140 لـ220 كلمة: موقف، اعتراف، دليل، وخلاصة.', en: 'Write 140 to 220 words: a stance, a concession, evidence, and a conclusion.' },
         prompt: 'Should cities make public transport free?',
         checks: [
             { kind: 'length', label: { ar: 'الطول', en: 'length' }, unit: 'words', min: 140, max: 220 },

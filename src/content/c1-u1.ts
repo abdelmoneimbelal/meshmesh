@@ -107,7 +107,7 @@ export const C1_U1_LESSONS: Lesson[] = [
         ],
         explanation: {
             ar: [
-                'المهمة: اكتب فقرة من ١٨٠ لـ٢٢٠ كلمة عن السؤال: هل تمنع المدن العربيات من وسط البلد؟',
+                'المهمة: اكتب فقرة من 180 لـ220 كلمة عن السؤال: هل تمنع المدن العربيات من وسط البلد؟',
                 'الترتيب: ادعاء، دليل برقم، اعتراض حقيقي، رد، وخلاصة بتحفظ (may / tends to).',
                 'التطبيق مش بيصحح الكتابة. إنت اللي هتقارن بالقايمة والفقرة النموذجية.',
             ],
@@ -125,7 +125,7 @@ export const C1_U1_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب فقرة حجة (١٨٠–٢٢٠ كلمة): هل تمنع المدن العربيات من وسط البلد؟ ادعاء، دليل، اعتراض، رد، وخلاصة متحفظة.',
+                ar: 'اكتب فقرة حجة (180–220 كلمة): هل تمنع المدن العربيات من وسط البلد؟ ادعاء، دليل، اعتراض، رد، وخلاصة متحفظة.',
                 en: 'Write an argument paragraph (180 to 220 words): should cities ban cars from their centres? Claim, evidence, objection, reply, hedged conclusion.',
             },
             modelAnswer:
@@ -136,7 +136,7 @@ export const C1_U1_LESSONS: Lesson[] = [
                 { ar: 'ذكرت أقوى اعتراض بجدية؟', en: 'Did you state the strongest objection seriously?' },
                 { ar: 'رديت على الاعتراض بحل عملي؟', en: 'Did you answer it with a practical solution?' },
                 { ar: 'الخلاصة متحفظة (may / tends to) مش مطلقة؟', en: 'Is the conclusion hedged (may, tends to), not absolute?' },
-                { ar: 'الفقرة بين ١٨٠ و٢٢٠ كلمة؟', en: 'Is it between 180 and 220 words?' },
+                { ar: 'الفقرة بين 180 و220 كلمة؟', en: 'Is it between 180 and 220 words?' },
             ],
         },
         feedback: {

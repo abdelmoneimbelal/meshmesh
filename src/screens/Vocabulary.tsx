@@ -114,7 +114,7 @@ export function Vocabulary(props: { onBack: () => void }) {
                 </div>
                 {hits.length > 60 ? (
                     <p className="m-small" style={{ marginTop: 8 }}>
-                        {t('أول ٦٠ نتيجة. ضيّق البحث تشوف الباقي.', 'The first 60 results. Narrow the search for the rest.')}
+                        {t('أول 60 نتيجة. ضيّق البحث تشوف الباقي.', 'The first 60 results. Narrow the search for the rest.')}
                     </p>
                 ) : null}
                 {hits.length === 0 ? (

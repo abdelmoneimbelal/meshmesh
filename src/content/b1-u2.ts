@@ -127,7 +127,7 @@ export const B1_U2_LESSONS: Lesson[] = [
         exercises: [],
         selfAssessment: {
             task: {
-                ar: 'اكتب إيميل تقديم على وظيفة Front Desk Assistant. من ٨٠ لـ١٢٠ كلمة، واذكر خبرتك بالإنجليزي، واطلب مقابلة.',
+                ar: 'اكتب إيميل تقديم على وظيفة Front Desk Assistant. من 80 لـ120 كلمة، واذكر خبرتك بالإنجليزي، واطلب مقابلة.',
                 en: 'Write an application email for the Front Desk Assistant job. 80 to 120 words, mention your experience in English, and ask for an interview.',
             },
             modelAnswer:
@@ -138,7 +138,7 @@ export const B1_U2_LESSONS: Lesson[] = [
                 { ar: 'ربطت خبرتك بالوظيفة نفسها، مش كلام عام؟', en: 'Did you connect your experience to this job, not write in general?' },
                 { ar: 'طلبت مقابلة بأدب؟', en: 'Did you ask for an interview politely?' },
                 { ar: 'ختمت باسمك وبختام يناسب الرسمية؟', en: 'Did you close with your name and a formal closing?' },
-                { ar: 'الإيميل تحت ١٢٠ كلمة ومفيش جملة طويلة مش مفهومة؟', en: 'Is it under 120 words with no sentence you cannot follow?' },
+                { ar: 'الإيميل تحت 120 كلمة ومفيش جملة طويلة مش مفهومة؟', en: 'Is it under 120 words with no sentence you cannot follow?' },
             ],
         },
         feedback: {

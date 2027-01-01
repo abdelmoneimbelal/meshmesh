@@ -156,7 +156,7 @@ export function Review(props: { level: Cefr; onBack: () => void }) {
                     </div>
                     <p className="m-body">
                         {stats.due
-                            ? t(`${stats.due} كلمة مستحقة. الجلسة ١٠ كلمات.`, `${stats.due} words are due. A session is ten words.`)
+                            ? t(`${stats.due} كلمة مستحقة. الجلسة 10 كلمات.`, `${stats.due} words are due. A session is ten words.`)
                             : t('مفيش مستحق النهاردة. تقدر تراجع المحفوظة أو الصعبة.', 'Nothing is due today. You can review your saved or difficult words.')}
                     </p>
                     <div className="m-stack" style={{ marginTop: 12 }}>

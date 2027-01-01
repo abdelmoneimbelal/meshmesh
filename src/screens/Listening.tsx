@@ -106,7 +106,7 @@ export function Listening(props: { onBack: () => void }) {
 
             <Note>
                 {t(
-                    'كل تسجيل ليه نص مكتوب تقدر تفتحه، وسرعة التشغيل ٠٫٧٥ و١ و١٫٢٥. مفيش أي صوت بيتنزّل من النت.',
+                    'كل تسجيل ليه نص مكتوب تقدر تفتحه، وسرعة التشغيل 0٫75 و1 و1٫25. مفيش أي صوت بيتنزّل من النت.',
                     'Every clip has a transcript you can open, and playback runs at 0.75, 1 and 1.25. No audio is downloaded from the internet.',
                 )}
             </Note>

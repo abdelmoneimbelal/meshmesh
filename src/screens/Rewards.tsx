@@ -7,7 +7,7 @@
 import React, { useMemo } from 'react';
 import { Mascot } from '../brand/mascot';
 import { BackButton, Bar, Card, Chip, Note, Screen } from '../ds/ui';
-import { localeOf, t } from '../i18n';
+import { formatDate, t } from '../i18n';
 import { rewardsView } from '../rewards/earn';
 import { XP_RULES } from '../store/rewards';
 import type { ActivityKind } from '../store/rewards';
@@ -28,7 +28,7 @@ const ICON: Record<string, string> = {
 function formatDay(key: string): string {
     const [y, m, d] = key.split('-').map(Number);
     if (!y || !m || !d) return key;
-    return new Date(y, m - 1, d).toLocaleDateString(localeOf());
+    return formatDate(new Date(y, m - 1, d));
 }
 
 function AchievementIcon(props: { icon: string; on: boolean }) {
