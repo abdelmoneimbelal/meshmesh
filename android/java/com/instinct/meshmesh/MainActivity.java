@@ -9,7 +9,10 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.Toast;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -40,6 +43,7 @@ public class MainActivity extends Activity {
     private int pendingMinute = 30;
 
     private WebView web;
+    private long lastRootBack = 0L;
     private ValueCallback<Uri[]> fileCallback;
     private byte[] pendingSave;
     private String pendingSaveName;
@@ -100,7 +104,22 @@ public class MainActivity extends Activity {
 
         web.loadUrl(startUrl(getIntent()));
         setContentView(web, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        web.setFitsSystemWindows(true);
+        // The page draws its own canvas; the shell keeps it out from under the
+        // status bar, the cutout and the gesture area, on any phone.
+        web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    android.graphics.Insets bars = insets.getInsets(
+                            WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                    view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                } else {
+                    view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                            insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                }
+                return insets;
+            }
+        });
     }
 
     /** The page calls saveFile(name, base64) to write an exported backup. */
@@ -273,12 +292,29 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
+    /**
+     * Back walks the app's own history, asked of the page itself: a sheet in
+     * front closes first, then one screen at a time, and the app only leaves
+     * from the home screen, where a second press within two seconds exits.
+     */
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) {
-            web.goBack();
+        if (web == null) {
+            super.onBackPressed();
             return;
         }
-        super.onBackPressed();
+        web.evaluateJavascript("(window.__meshBack ? window.__meshBack() : 'exit')", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+                if (value != null && !value.contains("exit")) return;
+                long now = System.currentTimeMillis();
+                if (now - lastRootBack < 2000) {
+                    finish();
+                    return;
+                }
+                lastRootBack = now;
+                Toast.makeText(getApplicationContext(), "دوس رجوع تاني عشان تقفل مشمش", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

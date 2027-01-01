@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Mark } from './brand/mascot';
 import { Splash } from './ds/ui';
 import { initLang, setLang, t, useLang } from './i18n';
 import { initTheme } from './i18n/theme';
 import { TabBar } from './nav/tabbar';
 import type { Route } from './nav/tabbar';
+import { currentRoute, popRoute, pushRoute, startStack, tabStack } from './nav/stack';
+import { holdHistory } from './sys/back';
 import { Home } from './screens/Home';
 import { Learn, Practice } from './screens/Simple';
 import { Progress } from './screens/Progress';
@@ -37,12 +39,16 @@ export function App() {
     const [draft, setDraft] = useState<Draft | null>(null);
     const [recovered, setRecovered] = useState(false);
     const [ready, setReady] = useState(false);
-    const [route, setRoute] = useState<Route>(() => {
-        // A notification opens the app on the screen where he practises.
+    // The app's own history. A notification opens on the screen where he
+    // practises, with home underneath, so back lands on home rather than leaving.
+    const [stack, setStack] = useState<Route[]>(() => {
         const hash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
         const known = ['home', 'learn', 'practice', 'progress', 'profile', 'settings', 'review', 'vocabulary', 'grammar', 'listening', 'speaking', 'tutor', 'reading', 'writing', 'rewards', 'analytics', 'backup'];
-        return (known.includes(hash) ? hash : 'home') as Route;
+        return startStack(known.includes(hash) ? (hash as Route) : null);
     });
+    const route = currentRoute(stack);
+    const stackRef = useRef(stack);
+    stackRef.current = stack;
     const [attempts, setAttempts] = useState<Attempt[]>([]);
     const [inProgress, setInProgress] = useState<InProgress | null>(null);
 
@@ -72,9 +78,31 @@ export function App() {
     }, [profile?.reduceMotion, profile?.largeText]);
 
     const go = (next: Route) => {
-        setRoute(next);
+        const nextStack = pushRoute(stackRef.current, next);
+        stackRef.current = nextStack;
+        setStack(nextStack);
         window.scrollTo({ top: 0 });
     };
+
+    /** A tab is a root move: the tab's page, with home underneath it. */
+    const tab = (next: Route) => {
+        const nextStack = tabStack(next);
+        stackRef.current = nextStack;
+        setStack(nextStack);
+        window.scrollTo({ top: 0 });
+    };
+
+    // The hardware back button and Escape walk this history, sheet first.
+    useEffect(() => {
+        holdHistory(() => {
+            const back = popRoute(stackRef.current);
+            if (back.exited) return 'exit';
+            stackRef.current = back.stack;
+            setStack(back.stack);
+            window.scrollTo({ top: 0 });
+            return 'nav';
+        });
+    }, []);
 
     const content = useMemo(() => {
         if (!ready) return null;
@@ -93,7 +121,7 @@ export function App() {
                         clearDraft();
                         setLang(created.interfaceLanguage);
                         setProfile(created);
-                        setRoute('home');
+                        setStack([ 'home' ]);
                     }}
                 />
             );
@@ -167,14 +195,14 @@ export function App() {
     // The learning clock counts only while a learning screen is in front of him.
     useLearningClock(route === 'learn' || route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing');
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' || route === 'rewards' || route === 'analytics' ? 'practice' : route === 'backup' ? 'profile' : route;
+    const here: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' || route === 'rewards' || route === 'analytics' ? 'practice' : route === 'backup' ? 'profile' : route;
 
     return (
-        <div className="m-app">
+        <div className="m-app" data-route={route}>
             {booted ? null : <Splash mark={<Mark size={64} />} name="Meshmesh" tagline={t('اتعلم إنجليزي مع مشمش', 'Learn English with Meshmesh')} />}
             {content}
             <Celebration />
-            {profile ? <TabBar here={tab} onGo={go} /> : null}
+            {profile ? <TabBar here={here} onGo={tab} /> : null}
         </div>
     );
 }

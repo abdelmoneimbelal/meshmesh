@@ -31,6 +31,21 @@ export function isSupported(e: Exercise): boolean {
     );
 }
 
+/** What each exercise kind is called, in his language. */
+const KIND_LABEL: Record<string, { ar: string; en: string }> = {
+    choice: { ar: 'اختيار', en: 'Choice' },
+    selectWord: { ar: 'اختار كلمة', en: 'Pick a word' },
+    correction: { ar: 'تصحيح', en: 'Correct it' },
+    reading: { ar: 'قراءة', en: 'Reading' },
+    listen: { ar: 'استماع', en: 'Listening' },
+    fill: { ar: 'كمّل', en: 'Fill in' },
+    translate: { ar: 'ترجمة', en: 'Translate' },
+    order: { ar: 'ترتيب', en: 'Word order' },
+    trueFalse: { ar: 'صح ولا غلط', en: 'True or false' },
+    match: { ar: 'توصيل', en: 'Matching' },
+    missingWords: { ar: 'كلمات ناقصة', en: 'Missing words' },
+};
+
 export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (correct: number, total: number) => void; onAnswer?: (index: number) => void }) {
     const list = props.exercises.filter(isSupported);
     const [index, setIndex] = useState(0);
@@ -113,7 +128,7 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
         <Card>
             <div className="m-spread" style={{ marginBottom: 10 }}>
                 <Chip>{t(`${index + 1} من ${list.length}`, `${index + 1} of ${list.length}`)}</Chip>
-                <Chip>{exercise.kind}</Chip>
+                <Chip brand>{KIND_LABEL[exercise.kind] ? t(KIND_LABEL[exercise.kind].ar, KIND_LABEL[exercise.kind].en) : exercise.kind}</Chip>
             </div>
             {exercise.kind === 'reading' ? (
                 <p className="m-body" dir="ltr" style={{ textAlign: 'start', marginBottom: 10 }}>
@@ -230,7 +245,7 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                             <p className="m-body" dir="auto" style={{ textAlign: 'start', fontWeight: 700 }}>
                                 {pair.left}
                             </p>
-                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                            <div className="m-chips" style={{ marginTop: 8 }}>
                                 {exercise.pairs.map((candidate, ci) => {
                                     const chosen = given.match[row] === ci;
                                     const showRight = checked && chosen && candidate.right === pair.right;
@@ -265,7 +280,7 @@ export function ExerciseRunner(props: { exercises: Exercise[]; onFinish?: (corre
                     <p className="m-body" dir="ltr" style={{ textAlign: 'start' }}>
                         {exercise.text.replace(/\{\{(\d)\}\}/g, (_, n) => `[${given.blanks[Number(n) - 1] || '___'}]`)}
                     </p>
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+                    <div className="m-chips" style={{ marginTop: 8 }}>
                         {exercise.bank.map((word) => (
                             <button
                                 key={word}

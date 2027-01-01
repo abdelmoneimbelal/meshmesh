@@ -1,6 +1,8 @@
 /** The component library. Every screen is built from these and nothing else. */
 import React from 'react';
 import { splitBidi } from './bidi';
+import { t } from '../i18n';
+import { holdSheet } from '../sys/back';
 
 export function Screen(props: { children: React.ReactNode }) {
     return <div className="m-screen">{props.children}</div>;
@@ -87,14 +89,67 @@ export function Bar(props: { value: number; max: number }) {
 }
 
 
+/**
+ * A sheet over the page. It is bounded by the screen, its body scrolls, and it
+ * closes four ways: the ✕, the Close action, a downward drag on the grabber, and
+ * the hardware back button (the sheet in front answers back before any screen).
+ */
 export function Dialog(props: { open: boolean; title: string; children: React.ReactNode; onClose: () => void; actions?: React.ReactNode }) {
+    const closeRef = React.useRef(props.onClose);
+    closeRef.current = props.onClose;
+    const sheetRef = React.useRef<HTMLDivElement | null>(null);
+    const drag = React.useRef({ from: 0, moved: 0, active: false });
+
+    React.useEffect(() => {
+        if (!props.open) return;
+        return holdSheet(() => closeRef.current());
+    }, [props.open]);
+
     if (!props.open) return null;
+
+    const dragStart = (event: React.PointerEvent) => {
+        drag.current = { from: event.clientY, moved: 0, active: true };
+        (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    };
+    const dragMove = (event: React.PointerEvent) => {
+        if (!drag.current.active) return;
+        const moved = Math.max(0, event.clientY - drag.current.from);
+        drag.current.moved = moved;
+        if (sheetRef.current) sheetRef.current.style.transform = `translateY(${moved}px)`;
+    };
+    const dragEnd = () => {
+        if (!drag.current.active) return;
+        const moved = drag.current.moved;
+        drag.current.active = false;
+        const sheet = sheetRef.current;
+        if (sheet) {
+            sheet.style.transition = 'transform .18s ease';
+            sheet.style.transform = '';
+            window.setTimeout(() => {
+                if (sheet) sheet.style.transition = '';
+            }, 200);
+        }
+        if (moved > 110) closeRef.current();
+    };
+
     return (
         <div className="m-scrim" onClick={props.onClose} role="presentation">
-            <div className="m-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={props.title}>
-                <h2 className="m-head">{props.title}</h2>
-                <div className="m-body">{props.children}</div>
-                {props.actions ? <div className="m-row">{props.actions}</div> : null}
+            <div className="m-dialog" ref={sheetRef} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={props.title}>
+                <div className="m-dialog-grab" onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd} aria-hidden="true">
+                    <i />
+                </div>
+                <div className="m-dialog-head">
+                    <h2 className="m-head m-dialog-title">{props.title}</h2>
+                    <button type="button" className="m-dialog-close" aria-label={t('اقفل', 'Close')} onClick={() => closeRef.current()}>
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div className="m-dialog-body">
+                    <div className="m-body">{props.children}</div>
+                </div>
+                {props.actions ? <div className="m-dialog-foot m-row">{props.actions}</div> : null}
             </div>
         </div>
     );

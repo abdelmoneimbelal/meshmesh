@@ -70,3 +70,40 @@ The reminder is a real local notification, not a settings placeholder.
   streak, then a line with no numbers at all. Nothing is invented.
 - The browser cannot post notifications, so the row says so instead of
   pretending: the toggle is inert there and the subtitle explains why.
+
+## 12.5 — the lesson sheet, the chips, and the back button
+
+Four faults, one release. The first three shared a root cause.
+
+- **Nothing scrolled.** `.m-dialog` had no height bound. It was laid out at the
+  bottom of a fixed scrim, so a sheet taller than the screen simply grew past
+  the top edge: the content above was clipped, the page behind could not be
+  reached, and no element in the tree was a scroll container. The sheet is now
+  `max-height: 100%` of a scrim that keeps clear of the status bar, its head
+  (title and close) is fixed, and `.m-dialog-body` is the one scroller with
+  `-webkit-overflow-scrolling: touch` and `overscroll-behavior: contain`.
+- **It could not be closed.** There was no close control at all: the only way
+  out was a quiet button at the very end of the content, below the fold. The
+  sheet now carries a 44px ✕ in its head, a grabber that dismisses on a
+  downward drag, tap-outside, and the back button.
+- **The tags looked double-bordered.** The chips are `<button class="m-chip">`,
+  and `.m-chip` set a background and a radius but never reset the browser's
+  default button border. So each chip drew a UA `outset` border over its own
+  fill: two edges, one of them dark on the bottom right. `.m-chip` now resets
+  `border`, `box-shadow` and `font`, has one filled shape, a 40px tap target
+  when it is a button, a brand-soft selected state, and a `.m-chips` row with a
+  10px gap. The exercise kind tag also stopped printing the raw English key
+  ("match") in an Arabic screen; it says «توصيل».
+- **Back exited the app.** The shell's `onBackPressed` only asked the WebView
+  whether it could go back, which for a single-page app is almost never. The
+  page now owns its history (`src/nav/stack.ts`, `src/sys/back.ts`), the shell
+  asks it through `window.__meshBack()`, and the answer decides: a sheet closes
+  first, then one screen at a time, and only from home does the shell offer to
+  exit, on a second press within two seconds. A screen opened from a
+  notification starts as home-then-that-screen, so back lands on home.
+
+Proven on the shipped package, not asserted: the render suite measures the
+document and the sheet in a real browser (taller than the screen, scrolls, last
+control reachable), checks the chip's computed border and tap target, and drives
+`__meshBack()` through sheet, screen, home, exit. `test/sweep.sh` does the same
+page measurement on all sixteen screens.

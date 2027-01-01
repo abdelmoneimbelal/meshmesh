@@ -180,11 +180,12 @@ cat > "$DIR/www/seed.js" <<SEEDJS
   }, 120);
 })();
 SEEDJS
+cp "$(dirname "$0")/probe.js" "$DIR/www/probe.js"
 python3 - "$DIR" <<'PATCHHTML'
 import sys
 p = sys.argv[1] + '/www/index.html'
 s = open(p).read()
-s = s.replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css">' + chr(10) + '    <script src="seed.js"></script>')
+s = s.replace('<link rel="stylesheet" href="app.css">', '<link rel="stylesheet" href="app.css">' + chr(10) + '    <script src="seed.js"></script>' + chr(10) + '    <script src="probe.js"></script>')
 open(p, 'w').write(s)
 PATCHHTML
 
@@ -451,5 +452,49 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D
 check "a pronunciation clip plays from an m4a file" "$d" 'audio/pron-'
 check "the pronunciation player is on the page" "$d" 'm-player-time'
 checknot "the pronunciation clip is not zero length" "$d" '0:00 / 0:00'
+
+echo "== long pages scroll, the sheet is bounded and closes, back walks history"
+d=$(dom "theme=light&lang=ar&profile=1&probe=scrollsheet" 12000)
+pj=$(printf '%s' "$d" | sed -n 's/.*id="probe-out">\([^<]*\)<.*/\1/p' | head -1 | sed 's/&quot;/"/g; s/&amp;/\&/g')
+if [ -z "$pj" ]; then
+  echo "  FAIL the scroll/back probe never reported"
+  fail=1
+else
+  python3 - "$pj" <<'PROBE' || fail=1
+import json, sys
+o = json.loads(sys.argv[1])
+bad = 0
+def chk(name, ok, extra=''):
+    global bad
+    if ok:
+        print('  ok   ' + name)
+    else:
+        print('  FAIL ' + name + ((' (' + extra + ')') if extra else ''))
+        bad = 1
+p, s, b = o['page'], o['sheet'], o['back']
+chk('a long page is taller than the screen', p['sh'] > p['ch'], '%s vs %s' % (p['sh'], p['ch']))
+chk('scrolling a long page moves it', p['scrolled'] > 0, str(p['scrolled']))
+chk('the last control on a long page becomes visible', p['lastVisible'], str(p.get('lastLabel')))
+chk('the lesson sheet opens', bool(s.get('open')))
+chk('the sheet stays inside the screen', s['top'] >= 0 and s['bottom'] <= s['viewport'], '%s..%s of %s' % (s.get('top'), s.get('bottom'), s.get('viewport')))
+chk('the close control is on screen without scrolling', bool(s.get('closeInView')))
+chk('the close control is labelled', bool(s.get('closeLabel')))
+chk('the sheet body is taller than its window', s['bodySh'] > s['bodyCh'], '%s vs %s' % (s['bodySh'], s['bodyCh']))
+chk('the sheet body scrolls to its end', s['bodyScrolled'] > 0, str(s['bodyScrolled']))
+chk('the last control in the sheet is reachable', s['lastVisible'], str(s.get('lastLabel')))
+chip = s.get('chip') or {}
+chk('a chip has no border of its own', chip.get('border') == '0px', str(chip.get('border')))
+chk('a chip is a real tap target', (chip.get('height') or 0) >= 40, str(chip.get('height')))
+chk('chips are evenly spaced', chip.get('gap') == '10px', str(chip.get('gap')))
+chk('the answer chips are a row of four or more', (chip.get('count') or 0) >= 4, str(chip.get('count')))
+chk('back closes the sheet before it navigates', b[0]['result'] == 'sheet' and b[0]['route'] == 'learn' and b[0]['sheet'] is False, str(b[0]))
+chk('the next back leaves the lesson list', b[1]['result'] == 'nav' and b[1]['route'] == 'home', str(b[1]))
+chk('back at home is the exit', b[2]['result'] == 'exit' and b[2]['route'] == 'home', str(b[2]))
+sys.exit(bad)
+PROBE
+fi
+
+echo "== every screen: a long page must scroll to its end"
+bash "$(dirname "$0")/sweep.sh" "$APK" || fail=1
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }

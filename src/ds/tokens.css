@@ -190,13 +190,23 @@ html[data-theme="dark"] .m-card-hero { background: linear-gradient(150deg, #ff8a
 .m-input:focus { outline: 3px solid var(--m-focus); outline-offset: 1px; border-color: var(--m-brand); }
 
 /* chips + segmented */
+/* chips: one soft filled shape, one edge at most. A chip that is a button
+   carries no border and no UA chrome, so it never reads as double-outlined. */
 .m-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; border-radius: var(--m-r-pill);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 14px; border-radius: var(--m-r-pill); min-height: 38px;
   background: var(--m-surface-2); color: var(--m-ink-2);
-  font-size: var(--m-t-small); font-weight: 700;
+  border: 0; box-shadow: none;
+  font: inherit; font-size: var(--m-t-small); font-weight: 700; line-height: 1.2;
+  text-align: center;
 }
+button.m-chip { cursor: pointer; min-height: var(--m-tap); padding: 10px 16px; }
+button.m-chip[aria-pressed="true"] { background: var(--m-brand-soft); color: var(--m-brand); font-weight: 800; }
+button.m-chip:disabled { cursor: default; }
+button.m-chip[aria-pressed="true"]:disabled, button.m-chip:disabled { opacity: .85; }
 .m-chip-brand { background: var(--m-brand-soft); color: var(--m-brand); }
+/* a row of chips breathes: four in a line must not look cramped */
+.m-chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .m-seg { display: flex; gap: 6px; padding: 5px; background: var(--m-surface-2); border-radius: var(--m-r-pill); }
 .m-seg-item {
   flex: 1; min-height: 40px; border: 0; border-radius: var(--m-r-pill);
@@ -222,9 +232,42 @@ html[data-theme="dark"] .m-card-hero { background: linear-gradient(150deg, #ff8a
 .m-error { border: 1px solid var(--m-danger); background: var(--m-danger-soft); color: var(--m-danger); border-radius: var(--m-r-md); padding: var(--m-3) var(--m-4); font-size: var(--m-t-small); font-weight: 700; }
 .m-note { border: 1px solid var(--m-line); background: var(--m-surface-2); border-radius: var(--m-r-md); padding: var(--m-3) var(--m-4); font-size: var(--m-t-small); color: var(--m-ink-2); }
 
-/* dialog */
-.m-scrim { position: fixed; inset: 0; background: rgba(12, 11, 9, .45); backdrop-filter: blur(3px); display: grid; place-items: end center; z-index: 60; }
-.m-dialog { width: 100%; max-width: 520px; background: var(--m-surface); border-radius: var(--m-r-xl) var(--m-r-xl) 0 0; padding: var(--m-6); display: grid; gap: var(--m-4); box-shadow: var(--m-shadow-lift); }
+/* dialog: a sheet that never grows past the screen and always scrolls inside.
+   The top edge stays clear of the status bar and the cutout, the bottom clears
+   the gesture bar, and the head (title + close) stays put while the body moves. */
+.m-scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(12, 11, 9, .45); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+}
+.m-dialog {
+  width: 100%; max-width: 520px; max-height: 100%;
+  display: flex; flex-direction: column;
+  background: var(--m-surface);
+  border-radius: var(--m-r-xl) var(--m-r-xl) 0 0;
+  box-shadow: var(--m-shadow-lift);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  touch-action: pan-y;
+}
+.m-dialog-grab { display: grid; place-items: center; padding: 10px 0 4px; touch-action: none; cursor: grab; }
+.m-dialog-grab > i { display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--m-line); }
+.m-dialog-head { display: flex; align-items: flex-start; gap: var(--m-3); padding: 2px var(--m-5) var(--m-3); }
+.m-dialog-title { flex: 1 1 auto; min-width: 0; padding-top: 8px; }
+.m-dialog-close {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: var(--m-surface-2); color: var(--m-ink); border: 0; cursor: pointer;
+}
+.m-dialog-body {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 var(--m-5) var(--m-5);
+}
+.m-dialog-foot {
+  flex: 0 0 auto; padding: var(--m-3) var(--m-5) var(--m-4);
+  border-top: 1px solid var(--m-line); background: var(--m-surface);
+}
 
 /* nav */
 .m-nav {

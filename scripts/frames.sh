@@ -15,7 +15,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 # tests passed, not a second build.
 bash test/render.sh "$APK" > /tmp/frames-render.log 2>&1
 rm -rf "$DIR" && mkdir -p "$DIR" && cp -r /tmp/meshmesh-render/www/. "$DIR/"
-rm -f "$DIR/probe2.js" "$DIR/probe3.js" "$DIR/probe.js" 2>/dev/null || true
+rm -f "$DIR/probe2.js" "$DIR/probe3.js" 2>/dev/null || true
 
 shoot() {
     google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
@@ -58,6 +58,9 @@ shoot profile_light.png   "theme=light&lang=ar&profile=1&attempt=1&click=%D8%AD%
 shoot settings_dark.png   "theme=dark&lang=ar&profile=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA"
 shoot learn_light.png     "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85"
 shoot lesson_dark.png     "theme=dark&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86"
+shoot lesson_sheet_top.png    "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D9%88%D8%B5%D9%81%20%D9%88%D8%A7%D9%84%D8%AC%D9%88"
+shoot lesson_sheet_end.png    "theme=dark&lang=ar&profile=1&probe=sheet"
+shoot lesson_sheet_chips.png  "theme=light&lang=ar&profile=1&probe=sheetchips"
 shoot step1_dark.png      "theme=dark&lang=ar&step=0"
 shoot step4_light.png     "theme=light&lang=ar&step=3"
 
