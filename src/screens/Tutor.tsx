@@ -11,6 +11,7 @@ import { Button, Card, Chip, Dialog, Note, Screen } from '../ds/ui';
 import { t } from '../i18n';
 import { ACTIVE_PROVIDER, PROVIDERS } from '../tutor/providers';
 import { evaluate, hintFor, isComplete, summaryOf } from '../tutor/engine';
+import { earnedNow } from '../rewards/celebrate';
 import type { Scenario, Turn } from '../tutor/types';
 import {
     addTurns,
@@ -79,6 +80,7 @@ export function Tutor(props: { level: string; onBack: () => void }) {
             if (nextStep) turns.push({ role: 'character', text: nextStep.character, at: now, stepId: nextStep.id });
         }
         const nextState = addTurns(state, session.id, turns, answered, now, complete);
+        if (complete) earnedNow('conversation', scenario.id);
         apply(nextState);
         const updated = nextState.sessions.find((s) => s.id === session.id) || null;
         setSession(updated);

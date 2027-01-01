@@ -10,6 +10,7 @@ import type { Cefr, Exercise } from '../content/types';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
 import { Player } from '../ds/player';
 import { ExerciseRunner } from '../ds/exercise';
+import { earnedNow } from '../rewards/celebrate';
 import { t } from '../i18n';
 
 const LEVELS: Cefr[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -82,7 +83,7 @@ export function Listening(props: { onBack: () => void }) {
                     </div>
                     <Player src={`audio/${open.id}.wav`} label={`${open.level} · ${clock(open.durationMs)}`} transcript={open.transcript} />
                     <p className="m-tiny" style={{ marginTop: 10 }}>{t('الأسئلة', 'Questions')}</p>
-                    <ExerciseRunner exercises={questionsFor(open)} />
+                    <ExerciseRunner exercises={questionsFor(open)} onFinish={() => earnedNow('listening', open.id)} />
                     <Button block variant="quiet" onClick={() => setOpenId(null)}>{t('اقفل', 'Close')}</Button>
                 </Card>
             ) : null}

@@ -44,6 +44,14 @@ cat > "$DIR/www/seed.js" <<SEEDJS
         startedAt: '2026-01-01T10:00:00.000Z', completedAt: '2026-01-01T10:09:00.000Z',
         answers: [{ qid: 'v-a1-01', given: 0, correct: true }], result: res }]));
     }
+    if (q.get('rewards') === '1') {
+      localStorage.setItem('meshmesh:rewards.v1', JSON.stringify({ schema: 1, xp: 145,
+        awarded: ['lesson:a1-u1-l1', 'review:a1-w-name:2026-01-01'],
+        days: { '2026-01-01': { day: '2026-01-01', xp: 25, lesson: 1, review: 1, listening: 0, grammar: 0, reading: 0, writing: 0, conversation: 0 } },
+        streak: { current: 4, longest: 9, lastActive: '2026-01-01' },
+        achievements: { 'first-lesson': '2026-01-01' }, challenges: null }));
+      localStorage.setItem('meshmesh:lessons.v1', JSON.stringify({ schema: 1, done: { 'a1-u1-l1': '2026-01-01' } }));
+    }
     if (q.get('resume') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE));
     if (q.get('resumeFill') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE_FILL));
   } catch (e) {}
@@ -293,5 +301,39 @@ d=$(dom "theme=light&lang=ar&profile=1&attempt=1")
 check "a saved result is visible on home" "$d" 'B1'
 d=$(dom "theme=dark&lang=ar&profile=1&attempt=1&click=تقدّمي")
 check "progress shows the last attempt" "$d" 'B1'
+
+echo "== rewards"
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
+check "practice offers my rewards" "$d" 'مكافآتي'
+check "practice shows the stored xp" "$d" '145 نقطة'
+check "practice shows the stored streak" "$d" 'سلسلتك 4 يوم'
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%D9%8A")
+check "the rewards screen shows the xp total" "$d" 'مجموع النقط'
+check "it shows the streak" "$d" 'السلسلة'
+check "it shows the longest streak" "$d" 'أطول سلسلة'
+check "it shows the last active day" "$d" 'آخر يوم نشاط'
+check "it shows today's challenges" "$d" 'تحديات النهاردة'
+check "it shows the achievements" "$d" 'الإنجازات'
+check "it shows the unlocked achievement" "$d" 'أول درس'
+check "it states how xp is counted" "$d" 'النقط بتتحسب إزاي'
+check "it marks a one-off activity as once only" "$d" 'مرة واحدة بس'
+check "it says a missed day only ends the streak" "$d" 'مفيش عقاب'
+check "it says the challenges need no claim" "$d" 'مفيش زرار تستلم'
+check "it says nothing leaves the device" "$d" 'مفيش حساب ومفيش سيرفر'
+checknot "it never threatens a loss" "$d" 'هتخسر'
+d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%A7%D9%81%D8%AA%D8%AD%20%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA%D9%8A")
+check "the rewards screen renders in dark" "$d" 'تحديات النهاردة'
+d=$(dom "theme=light&lang=en&profile=1&rewards=1&click=Practice%7COpen%20my%20rewards")
+check "the rewards screen renders in english" "$d" 'Total XP'
+check "the english screen states the streak rule" "$d" 'the streak starts again'
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A")
+check "progress shows the stored xp" "$d" '145'
+check "progress counts finished lessons" "$d" '1 / 95'
+check "progress shows the longest streak" "$d" 'أطول سلسلة'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86")
+check "a lesson can be finished from its page" "$d" 'خلصت الدرس ده'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%91%D9%85%7C%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D9%86%7C%D8%AE%D9%84%D8%B5%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%20%D8%AF%D9%87")
+check "finishing it celebrates the first achievement" "$d" 'إنجاز جديد'
+check "the celebration names the achievement" "$d" 'أول درس'
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }

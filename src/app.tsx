@@ -19,6 +19,8 @@ import { Speaking } from './screens/Speaking';
 import { Tutor } from './screens/Tutor';
 import { Reading } from './screens/Reading';
 import { Writing } from './screens/Writing';
+import { Rewards } from './screens/Rewards';
+import { Celebration } from './rewards/celebrate';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
 import { loadAttempts, loadInProgress } from './store/attempts';
@@ -103,6 +105,7 @@ export function App() {
                         onTutor={() => go('tutor')}
                         onReading={() => go('reading')}
                         onWriting={() => go('writing')}
+                        onRewards={() => go('rewards')}
                     />
                 );
             case 'review':
@@ -121,6 +124,8 @@ export function App() {
                 return <Reading onBack={() => go('practice')} />;
             case 'writing':
                 return <Writing onBack={() => go('practice')} />;
+            case 'rewards':
+                return <Rewards onBack={() => go('practice')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -140,18 +145,19 @@ export function App() {
                     />
                 );
             case 'progress':
-                return <Progress lastAttempt={attempts[0] || null} />;
+                return <Progress lastAttempt={attempts[0] || null} onRewards={() => go('rewards')} />;
             default:
                 return <Home profile={profile} onGo={go} bestLevel={attempts.length ? attempts[0].result.level : null} />;
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' ? 'practice' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' || route === 'rewards' ? 'practice' : route;
 
     return (
         <div className="m-app">
             {booted ? null : <Splash mark={<Mark size={64} />} name="Meshmesh" tagline={t('اتعلم إنجليزي مع مشمش', 'Learn English with Meshmesh')} />}
             {content}
+            <Celebration />
             {profile ? <TabBar here={tab} onGo={go} /> : null}
         </div>
     );

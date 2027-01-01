@@ -13,6 +13,7 @@ import type { Cefr } from '../content/types';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
 import { t } from '../i18n';
 import { lastReading, loadPractice, recordReading, savePractice } from '../store/practice';
+import { earnedNow } from '../rewards/celebrate';
 import type { PracticeState } from '../store/practice';
 
 function Header(props: { kicker: string; title: string }) {
@@ -142,6 +143,7 @@ export function Reading(props: { onBack: () => void }) {
                                 onClick={() => {
                                     setChecked(true);
                                     apply(recordReading(state, passage.id, answers, correct, passage.questions.length, new Date().toISOString()));
+                                    earnedNow('reading', passage.id);
                                 }}
                             >
                                 {t('صحّح الإجابات', 'Check the answers')}

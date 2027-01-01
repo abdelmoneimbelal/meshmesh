@@ -10,6 +10,7 @@ import { CONTENT } from '../content';
 import type { Cefr, VocabularyEntry } from '../content/types';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
 import { PronButton } from '../ds/pron';
+import { earnedNow } from '../rewards/celebrate';
 import { t } from '../i18n';
 import {
     completedOn,
@@ -130,6 +131,7 @@ export function Review(props: { level: Cefr; onBack: () => void }) {
         setRated(rating);
         const result = review(state, word.id, rating, today);
         apply(result.state);
+        earnedNow('review', word.id);
     };
 
     const advance = () => {

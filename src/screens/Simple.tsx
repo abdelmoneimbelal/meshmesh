@@ -7,6 +7,9 @@ import { Player } from '../ds/player';
 import type { Lesson } from '../content/types';
 import type { Attempt } from '../store/attempts';
 import { dueCount, loadReview } from '../store/review';
+import { isDone, loadLessons } from '../store/lessons';
+import { lessonFinishedNow } from '../rewards/celebrate';
+import { rewardsView } from '../rewards/earn';
 import { localeOf, t } from '../i18n';
 
 function Header(props: { kicker: string; title: string }) {
@@ -20,6 +23,7 @@ function Header(props: { kicker: string; title: string }) {
 
 export function Learn() {
     const [open, setOpen] = useState<Lesson | null>(null);
+    const [lessons, setLessons] = useState(() => loadLessons());
     const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     const totalLessons = CONTENT.levels.reduce((n, p) => n + p.lessons.length, 0);
     const totalExercises = CONTENT.levels.reduce((n, p) => n + p.lessons.reduce((m, l) => m + l.exercises.length, 0), 0);
@@ -80,6 +84,7 @@ export function Learn() {
                                                 <span style={{ display: 'block', fontWeight: 700 }}>{t(lesson.title.ar, lesson.title.en)}</span>
                                                 <span className="m-small">{lesson.minutes} {t('دقيقة', 'min')} · {lesson.exercises.length} {t('تمرين', 'exercises')}</span>
                                             </span>
+                                            {isDone(lessons, id) ? <span className="m-chip m-chip-brand">{t('خلصته', 'done')}</span> : null}
                                         </button>
                                     );
                                 })}
@@ -89,7 +94,7 @@ export function Learn() {
                 </React.Fragment>
             ))}
 
-            <Note>{t('المحتوى ده متخزن جوه التطبيق ومقروء من غير نت. التمارين التفاعلية بتيجي في المرحلة الجاية.', 'This content is stored inside the app and reads offline. The interactive exercises arrive in the next phase.')}</Note>
+            <Note>{t(`المحتوى ده متخزن جوه التطبيق ومقروء من غير نت. خلّصت ${Object.keys(lessons.done).length} من ${totalLessons} درس.`, `This content is stored inside the app and reads offline. You have finished ${Object.keys(lessons.done).length} of ${totalLessons} lessons.`)}</Note>
 
             <Dialog open={Boolean(open)} title={open ? t(open.title.ar, open.title.en) : ''} onClose={() => setOpen(null)}>
                 {open ? (
@@ -147,11 +152,23 @@ export function Learn() {
                             </div>
                         ) : null}
                         <div style={{ marginTop: 8 }}>
-                            <Button block variant="quiet" disabled onClick={() => undefined}>
-                                {t('التمارين التفاعلية في المرحلة الجاية', 'Interactive exercises arrive next phase')}
+                            <Button
+                                block
+                                variant="brand"
+                                disabled={isDone(lessons, open.id)}
+                                onClick={() => {
+                                    lessonFinishedNow(open.id);
+                                    setLessons(loadLessons());
+                                    setOpen(null);
+                                }}
+                            >
+                                {isDone(lessons, open.id) ? t('الدرس ده خلصته', 'You finished this lesson') : t('خلصت الدرس ده', 'I finished this lesson')}
                             </Button>
                             <p className="m-small" style={{ marginTop: 6 }}>
-                                {t('الدرس ده للقراءة بس دلوقتي: أهدافه وشرحه وأمثلته. التمارين هتتفتح هنا في المرحلة الجاية.', 'This lesson is reading only for now: objectives, explanation and examples. The exercises will open here in the next phase.')}
+                                {t(
+                                    'الدرس هنا للقراءة: أهدافه وشرحه وأمثلته. التمارين التفاعلية في المرحلة الجاية، واللي بيفتح النقط دلوقتي هو الدرس اللي تخلصه.',
+                                    'The lesson is read here: objectives, explanation and examples. The interactive exercises arrive in the next phase; what earns XP today is a lesson you finish.',
+                                )}
                             </p>
                         </div>
                         <Button block variant="quiet" onClick={() => setOpen(null)}>{t('اقفل', 'Close')}</Button>
@@ -162,12 +179,14 @@ export function Learn() {
     );
 }
 
-export function Practice(props: { onReview: () => void; onVocabulary: () => void; onGrammar: () => void; onListening: () => void; onSpeaking: () => void; onTutor: () => void; onReading: () => void; onWriting: () => void }) {
+export function Practice(props: { onReview: () => void; onVocabulary: () => void; onGrammar: () => void; onListening: () => void; onSpeaking: () => void; onTutor: () => void; onReading: () => void; onWriting: () => void; onRewards: () => void }) {
     const [due, setDue] = useState(0);
     const [ready, setReady] = useState(false);
+    const [view, setView] = useState(() => rewardsView());
     React.useEffect(() => {
         const state = loadReview();
         setDue(dueCount(state.cards, new Date()));
+        setView(rewardsView());
         setReady(true);
     }, []);
     return (
@@ -208,6 +227,24 @@ export function Practice(props: { onReview: () => void; onVocabulary: () => void
             </Card>
 
             <Card>
+                <div className="m-spread" style={{ marginBottom: 8 }}>
+                    <h3 className="m-head">{t('مكافآتي', 'My rewards')}</h3>
+                    <Chip brand>{t(`${view.snapshot.xp} نقطة`, `${view.snapshot.xp} XP`)}</Chip>
+                </div>
+                <p className="m-body">
+                    {view.snapshot.streakCurrent > 0
+                        ? t(
+                              `سلسلتك ${view.snapshot.streakCurrent} يوم، ومعاك ${view.achievements.filter((a) => a.unlockedOn).length} إنجاز.`,
+                              `Your streak is ${view.snapshot.streakCurrent} days and you have ${view.achievements.filter((a) => a.unlockedOn).length} achievements.`,
+                          )
+                        : t('النقط والسلسلة والإنجازات كلهم في مكان واحد.', 'XP, the streak and the achievements all live in one place.')}
+                </p>
+                <div className="m-stack" style={{ marginTop: 12 }}>
+                    <Button block variant="quiet" onClick={props.onRewards}>{t('افتح مكافآتي', 'Open my rewards')}</Button>
+                </div>
+            </Card>
+
+            <Card>
                 <div className="m-spread" style={{ marginBottom: 12 }}>
                     <h3 className="m-head">{t('أنواع التدريب', 'Kinds of practice')}</h3>
                     <Chip>{t('لسه مش مبني', 'Not built yet')}</Chip>
@@ -232,18 +269,36 @@ export function Practice(props: { onReview: () => void; onVocabulary: () => void
     );
 }
 
-export function Progress(props: { lastAttempt?: Attempt | null }) {
+export function Progress(props: { lastAttempt?: Attempt | null; onRewards: () => void }) {
     const last = props.lastAttempt || null;
+    const view = React.useMemo(() => rewardsView(), []);
+    const { snapshot } = view;
+    const totalLessons = CONTENT.levels.reduce((n, p) => n + p.lessons.length, 0);
+    const doneLessons = Object.keys(view.lessons.done).length;
+    const rows = [
+        { k: t('مجموع النقط', 'Total XP'), v: String(snapshot.xp) },
+        { k: t('أيام متواصلة', 'Streak'), v: t(`${snapshot.streakCurrent} يوم`, `${snapshot.streakCurrent} days`) },
+        { k: t('أطول سلسلة', 'Longest streak'), v: t(`${snapshot.streakLongest} يوم`, `${snapshot.streakLongest} days`) },
+        { k: t('دروس خلصتها', 'Lessons finished'), v: `${doneLessons} / ${totalLessons}` },
+        { k: t('كلمات في المراجعة', 'Words reviewed'), v: String(snapshot.reviews) },
+        { k: t('إنجازات', 'Achievements'), v: `${view.achievements.filter((a) => a.unlockedOn).length} / ${view.achievements.length}` },
+    ];
+    const share = totalLessons ? Math.round((doneLessons / totalLessons) * 100) : 0;
     return (
         <Screen>
             <Header kicker={t('تقدّمك', 'Your progress')} title={t('تقدّمي', 'Progress')} />
             <Card>
                 <div style={{ display: 'grid', placeItems: 'center', gap: 10 }}>
-                    <Ring value={0} max={1} label="0%" size={112} />
+                    <Ring value={doneLessons} max={totalLessons} label={`${share}%`} size={112} />
                     <div>
-                        <h3 className="m-head" style={{ textAlign: 'center' }}>{t('لسه مفيش بيانات', 'No data yet')}</h3>
+                        <h3 className="m-head" style={{ textAlign: 'center' }}>
+                            {doneLessons ? t(`${doneLessons} درس من ${totalLessons}`, `${doneLessons} of ${totalLessons} lessons`) : t('لسه مفيش دروس', 'No lessons yet')}
+                        </h3>
                         <p className="m-small" style={{ marginTop: 4, textAlign: 'center' }}>
-                            {t('أول ما تبدأ دروس، الأرقام دي هتبقى حقيقية: أيام متواصلة، كلمات، ووقت التعلّم.', 'Once lessons start, these become real numbers: streak, words, and study time.')}
+                            {t(
+                                'النسبة دي من الدروس اللي خلصتها فعلًا في المنهج، مش تقدير.',
+                                'This percentage counts lessons you actually finished in the curriculum, not an estimate.',
+                            )}
                         </p>
                     </div>
                 </div>
@@ -262,11 +317,7 @@ export function Progress(props: { lastAttempt?: Attempt | null }) {
                 </Card>
             ) : null}
             <div className="m-stack">
-                {[
-                    { k: t('أيام متواصلة', 'Streak'), v: '0' },
-                    { k: t('كلمات اتعلمتها', 'Words learned'), v: '0' },
-                    { k: t('دقايق النهاردة', 'Minutes today'), v: '0' },
-                ].map((row) => (
+                {rows.map((row) => (
                     <Card key={row.k}>
                         <div className="m-spread">
                             <span className="m-body" style={{ color: 'var(--m-ink)' }}>{row.k}</span>
@@ -276,25 +327,14 @@ export function Progress(props: { lastAttempt?: Attempt | null }) {
                 ))}
             </div>
 
-            <Card>
-                <div className="m-spread" style={{ marginBottom: 12 }}>
-                    <h3 className="m-head">{t('هيتحسب إزاي', 'How it will count')}</h3>
-                    <Chip>{t('لسه مش مبني', 'Not built yet')}</Chip>
-                </div>
-                <div className="m-stack">
-                    {[
-                        { ar: 'كل درس تخلصه', en: 'Every lesson you finish', dar: 'بيتحسب يوم في السلسلة', den: 'counts as a day in the streak' },
-                        { ar: 'كل كلمة تعدي عليها', en: 'Every word you meet', dar: 'بتتسجل وتتراجع في وقتها', den: 'is recorded and reviewed on time' },
-                        { ar: 'وقت التعلّم', en: 'Study time', dar: 'بيتجمع بالدقايق', den: 'adds up in minutes' },
-                    ].map((row) => (
-                        <div key={row.en} style={{ padding: '10px 0', borderBottom: '1px solid var(--m-line)' }}>
-                            <span className="m-body" style={{ color: 'var(--m-ink)', fontWeight: 700 }}>{t(row.ar, row.en)}</span>
-                            <p className="m-small" style={{ marginTop: 4 }}>{t(row.dar, row.den)}</p>
-                        </div>
-                    ))}
-                </div>
-            </Card>
-            <Note>{t('الأصفار دي حقيقية: حساب جديد مفيهوش نشاط. مفيش أرقام مزوّقة.', 'These zeros are real: a new account has no activity. No invented numbers.')}</Note>
+            <Button block variant="brand" onClick={props.onRewards}>{t('افتح مكافآتي', 'Open my rewards')}</Button>
+
+            <Note>
+                {t(
+                    'الأرقام دي من نشاطك الحقيقي على الجهاز: مفيش أرقام مزوّقة، ومفيش حساب على سيرفر.',
+                    'These numbers come from your real activity on the device: nothing invented, and no account on a server.',
+                )}
+            </Note>
         </Screen>
     );
 }

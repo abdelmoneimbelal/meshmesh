@@ -8,6 +8,7 @@ import { CONTENT } from '../content';
 import type { Cefr, Exercise, GrammarTopic } from '../content/types';
 import { Button, Card, Chip, Dialog, Note, Screen } from '../ds/ui';
 import { ExerciseRunner } from '../ds/exercise';
+import { earnedNow } from '../rewards/celebrate';
 import { t } from '../i18n';
 import { dateKey } from '../store/srs';
 import { levelProgress, loadGrammar, progressOf, recordPractice, saveGrammar } from '../store/grammar';
@@ -131,7 +132,10 @@ export function Grammar(props: { onBack: () => void }) {
                         <p className="m-tiny" style={{ marginTop: 6 }}>{t('تمارين', 'Exercises')}</p>
                         <ExerciseRunner
                             exercises={open.exercises}
-                            onFinish={(correct, total) => apply(recordPractice(state, open.topic.id, correct, total, dateKey(new Date())))}
+                            onFinish={(correct, total) => {
+                                apply(recordPractice(state, open.topic.id, correct, total, dateKey(new Date())));
+                                earnedNow('grammar', open.topic.id);
+                            }}
                         />
                         <Note>
                             {t('التصحيح كله محلي من غير نت. النتيجة بتتحفظ على الجهاز.', 'Checking is entirely offline. The result is stored on the device.')}

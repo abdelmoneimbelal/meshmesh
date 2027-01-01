@@ -13,6 +13,7 @@ import { t } from '../i18n';
 import { ACTIVE_EVALUATOR, EVALUATORS } from '../writing/evaluators';
 import type { WritingResult } from '../writing/evaluator';
 import { bestWriting, clearDraft, loadPractice, recordWriting, savePractice, setDraft } from '../store/practice';
+import { earnedNow } from '../rewards/celebrate';
 import type { PracticeState } from '../store/practice';
 
 function Header(props: { kicker: string; title: string }) {
@@ -66,6 +67,7 @@ export function Writing(props: { onBack: () => void }) {
         setResult(r);
         const passed = r.checks.filter((c) => c.ok).length;
         apply(recordWriting(state, exercise.id, text, r.score, passed, r.checks.length, new Date().toISOString()));
+        earnedNow('writing', exercise.id);
     };
 
     if (exercise) {
