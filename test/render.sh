@@ -210,6 +210,23 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D
 check "a scenario opens with the character" "$d" 'Sara'
 check "the conversation screen says it is not AI" "$d" 'مش ذكاء اصطناعي'
 check "the conversation offers suggestions" "$d" 'اقتراحات'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
+check "practice links to the reading library" "$d" 'مكتبة القراءة'
+check "practice links to the writing library" "$d" 'مكتبة الكتابة'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9")
+check "the reading library opens" "$d" 'مكتبة القراءة'
+check "the reading library lists a passage" "$d" 'صباحي'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%7C%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A")
+check "a passage renders its paragraphs left to right" "$d" 'dir="ltr" lang="en"'
+check "a passage renders its glosses right to left" "$d" 'dir="rtl" lang="ar"'
+check "a passage has comprehension questions" "$d" 'أسئلة الفهم'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9")
+check "the writing library opens" "$d" 'مكتبة الكتابة'
+check "the writing library names its evaluator" "$d" 'قواعد مكتوبة'
+check "the writing library lists an exercise" "$d" 'كوّن جملة'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%7C%D9%83%D9%88%D9%91%D9%86%20%D8%AC%D9%85%D9%84%D8%A9")
+check "a writing exercise offers the check" "$d" 'افحص الكتابة'
+check "a writing exercise states its limit" "$d" 'مش حكم على المعنى'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'

@@ -17,9 +17,14 @@ $ES src/sys/capabilities.ts --bundle --platform=node --format=esm --outfile=/tmp
 $ES src/tutor/engine.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-tutor-engine.mjs >/dev/null
 $ES src/store/tutor.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-tutor-store.mjs >/dev/null
 $ES src/content/scenarios.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-scenarios.mjs >/dev/null
+$ES src/content/readings.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-readings.mjs >/dev/null
+$ES src/content/writings.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-writings.mjs >/dev/null
+$ES src/writing/evaluator.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-writing-eval.mjs >/dev/null
+$ES src/writing/evaluators.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-writing-evaluators.mjs >/dev/null
+$ES src/store/practice.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-practice-store.mjs >/dev/null
 $ES src/tutor/providers.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-tutor-providers.mjs >/dev/null
 $ES src/content/audio-assets.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-audio-assets.mjs >/dev/null
 $ES src/content/transcripts.ts --bundle --platform=node --format=esm --outfile=/tmp/meshmesh-transcripts.mjs >/dev/null
-node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/review.test.mjs test/srs.test.mjs test/vocab.test.mjs test/capabilities.test.mjs test/tutor.test.mjs test/audio-assets.test.mjs test/audio.test.mjs test/content.test.mjs test/bidi.test.mjs
+node --test test/i18n.test.mjs test/tokens.test.mjs test/store.test.mjs test/questions.test.mjs test/engine.test.mjs test/attempts.test.mjs test/review.test.mjs test/srs.test.mjs test/vocab.test.mjs test/capabilities.test.mjs test/tutor.test.mjs test/writing.test.mjs test/audio-assets.test.mjs test/audio.test.mjs test/content.test.mjs test/bidi.test.mjs
 node scripts/validate-content.mjs
 bash test/render.sh "${1:-/downloads/Meshmesh_2.0.apk}"

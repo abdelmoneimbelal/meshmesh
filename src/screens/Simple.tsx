@@ -162,7 +162,7 @@ export function Learn() {
     );
 }
 
-export function Practice(props: { onReview: () => void; onVocabulary: () => void; onGrammar: () => void; onListening: () => void; onSpeaking: () => void; onTutor: () => void }) {
+export function Practice(props: { onReview: () => void; onVocabulary: () => void; onGrammar: () => void; onListening: () => void; onSpeaking: () => void; onTutor: () => void; onReading: () => void; onWriting: () => void }) {
     const [due, setDue] = useState(0);
     const [ready, setReady] = useState(false);
     React.useEffect(() => {
@@ -202,6 +202,8 @@ export function Practice(props: { onReview: () => void; onVocabulary: () => void
                     <Button block variant="quiet" onClick={props.onListening}>{t('مكتبة الاستماع', 'Listening library')}</Button>
                     <Button block variant="quiet" onClick={props.onSpeaking}>{t('تدريب الكلام', 'Speaking practice')}</Button>
                     <Button block variant="quiet" onClick={props.onTutor}>{t('تدريب المحادثة', 'Conversation practice')}</Button>
+                    <Button block variant="quiet" onClick={props.onReading}>{t('مكتبة القراءة', 'Reading library')}</Button>
+                    <Button block variant="quiet" onClick={props.onWriting}>{t('مكتبة الكتابة', 'Writing library')}</Button>
                 </div>
             </Card>
 

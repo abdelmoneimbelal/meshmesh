@@ -17,6 +17,8 @@ import { Grammar } from './screens/Grammar';
 import { Listening } from './screens/Listening';
 import { Speaking } from './screens/Speaking';
 import { Tutor } from './screens/Tutor';
+import { Reading } from './screens/Reading';
+import { Writing } from './screens/Writing';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
 import { loadAttempts, loadInProgress } from './store/attempts';
@@ -99,6 +101,8 @@ export function App() {
                         onListening={() => go('listening')}
                         onSpeaking={() => go('speaking')}
                         onTutor={() => go('tutor')}
+                        onReading={() => go('reading')}
+                        onWriting={() => go('writing')}
                     />
                 );
             case 'review':
@@ -113,6 +117,10 @@ export function App() {
                 return <Speaking level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
             case 'tutor':
                 return <Tutor level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
+            case 'reading':
+                return <Reading onBack={() => go('practice')} />;
+            case 'writing':
+                return <Writing onBack={() => go('practice')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -138,7 +146,7 @@ export function App() {
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' ? 'practice' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' || route === 'reading' || route === 'writing' ? 'practice' : route;
 
     return (
         <div className="m-app">
