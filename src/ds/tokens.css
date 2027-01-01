@@ -146,6 +146,12 @@ body { font-family: var(--m-f); -webkit-font-smoothing: antialiased; }
   box-shadow: var(--m-shadow-lift);
 }
 html[data-theme="dark"] .m-card-hero { background: linear-gradient(150deg, #ff8a4d 0%, #f2601f 55%, #c9420a 100%); color: #fff; }
+/* Text classes set their own colour, so a hero card has to restate it or the
+   copy lands dark on orange. */
+.m-card-hero .m-body, .m-card-hero .m-head, .m-card-hero .m-display { color: #fff; }
+.m-card-hero .m-small, .m-card-hero .m-tiny, .m-card-hero .m-title { color: rgba(255, 255, 255, 0.9); }
+.m-card-hero .m-chip { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.m-card-hero .m-chip-brand { background: #fff; color: var(--m-ember); }
 
 /* buttons */
 .m-btn {
