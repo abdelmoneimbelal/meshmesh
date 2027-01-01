@@ -21,12 +21,19 @@ const SKILL_LABEL: Record<SkillId, { ar: string; en: string }> = {
     writing: { ar: 'الكتابة', en: 'Writing' },
 };
 
-function Stat(props: { label: string; value: string; sub?: string }) {
+function Stat(props: { label: string; value: string; sub?: string; numeric?: boolean }) {
     return (
         <Card>
             <p className="m-tiny">{props.label}</p>
             <p className="m-display" style={{ marginTop: 2, fontSize: 26 }}>
-                {props.value}
+                {/* A fraction is one left-to-right run, or RTL reorders its halves. */}
+                {props.numeric ? (
+                    <bdi dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+                        {props.value}
+                    </bdi>
+                ) : (
+                    props.value
+                )}
             </p>
             {props.sub ? (
                 <p className="m-small" style={{ marginTop: 2 }}>
@@ -154,8 +161,8 @@ export function Progress(props: { lastAttempt?: Attempt | null; onRewards: () =>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <Stat label={t('مجموع النقط', 'Total XP')} value={String(d.xp)} />
                 <Stat label={t('السلسلة', 'Streak')} value={t(`${d.streak.current} يوم`, `${d.streak.current} days`)} sub={t(`أطول سلسلة ${d.streak.longest}`, `longest ${d.streak.longest}`)} />
-                <Stat label={t('دروس خلصتها', 'Lessons finished')} value={`${d.lessons.done} / ${d.lessons.total}`} />
-                <Stat label={t('وحدات كاملة', 'Units completed')} value={`${d.units.done} / ${d.units.total}`} />
+                <Stat label={t('دروس خلصتها', 'Lessons finished')} value={`${d.lessons.done} / ${d.lessons.total}`} numeric />
+                <Stat label={t('وحدات كاملة', 'Units completed')} value={`${d.units.done} / ${d.units.total}`} numeric />
             </div>
 
             <Card>
