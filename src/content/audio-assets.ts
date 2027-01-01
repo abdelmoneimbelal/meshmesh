@@ -87,6 +87,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "The train leaves at seven thirty. Please be at the platform ten minutes early."
     },
     {
+        "id": "a1-u2-lx-01",
+        "level": "A1",
+        "lessons": [
+            "a1-u2-l8"
+        ],
+        "questions": 6,
+        "durationMs": 16760,
+        "bytes": 88004,
+        "language": "en",
+        "transcript": "My flat is on the third floor. There are two rooms and a small kitchen. The bedroom has a bed, a desk and a window. There is no lift in the building."
+    },
+    {
         "id": "a2-lx-01",
         "level": "A2",
         "lessons": [

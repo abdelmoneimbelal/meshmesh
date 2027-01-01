@@ -334,4 +334,49 @@ export const A1_U2_LESSONS: Lesson[] = [
             en: 'You make this call at least a few times in your life. If you can ask those three questions, you are not going to be caught out.',
         },
     },
+    {
+        id: 'a1-u2-l8',
+        level: 'A1',
+        unitId: 'a1-u2',
+        order: 8,
+        title: { ar: 'استماع: في الشقة', en: 'Listening: in the flat' },
+        skill: 'listening',
+        minutes: 12,
+        difficulty: 3,
+        objectives: [
+            { ar: 'تسمع وصف شقة وتطلع منه الدور وعدد الأوض.', en: 'Hear a flat described and pull out the floor and the room count.' },
+            { ar: 'تفهم there is وthere are في الكلام المسموع.', en: 'Hear there is and there are in speech.' },
+            { ar: 'تعرف إن كلمة no في الوصف بتغيّر المعنى.', en: 'Notice that the word no in a description changes the meaning.' },
+        ],
+        explanation: {
+            ar: [
+                'في الاستماع مش محتاج تفهم كل كلمة. حدد اللي بتدور عليه قبل ما تشغّل: رقم، دور، أو حاجة موجودة.',
+                'الوصف المسموع بيمشي بنفس ترتيب القراءة: المكان، وبعده اللي فيه، وبعده تفصيلة.',
+                'خد بالك من no وnot، لأنهم بيقلبوا المعنى. There is no lift معناها مفيش أسانسير.',
+            ],
+            en: [
+                'In listening you do not need every word. Decide what you are looking for before you press play: a number, a floor, or whether something exists.',
+                'A spoken description follows the same order as a written one: the place, what is in it, then one detail.',
+                'Watch for no and not, because they flip the meaning. There is no lift means there is none.',
+            ],
+        },
+        examples: [
+            { text: 'There are two rooms and a small kitchen.', note: { ar: 'الجمع بـare، والمفرد بـis.', en: 'The plural takes are, the singular takes is.' } },
+            { text: 'There is no lift in the building.', note: { ar: 'no معناها مش موجود خالص.', en: 'No means it does not exist at all.' } },
+        ],
+        exercises: [
+            { id: 'a1-u2-l8-e1', kind: 'listen', prompt: 'Listen: which floor is the flat on?', audioId: 'a1-u2-lx-01', options: ['The third floor', 'The first floor', 'The ground floor', 'The fifth floor'], answer: 0, explanation: { ar: 'أول جملة في التسجيل: on the third floor.', en: 'The first sentence says on the third floor.' } },
+            { id: 'a1-u2-l8-e2', kind: 'listen', prompt: 'Listen: how many rooms are there?', audioId: 'a1-u2-lx-01', options: ['Two', 'Three', 'One', 'Four'], answer: 0, explanation: { ar: 'There are two rooms — العدد أوضتين.', en: 'There are two rooms.' } },
+            { id: 'a1-u2-l8-e3', kind: 'listen', prompt: 'Listen: what is in the bedroom?', audioId: 'a1-u2-lx-01', options: ['A bed, a desk and a window', 'A bed and a wardrobe', 'A sofa and a desk', 'Two beds and a window'], answer: 0, explanation: { ar: 'التسجيل بيقول bed وdesk وwindow.', en: 'The clip says bed, desk and window.' } },
+            { id: 'a1-u2-l8-e4', kind: 'listen', prompt: 'Listen: is there a lift in the building?', audioId: 'a1-u2-lx-01', options: ['No, there is no lift', 'Yes, there is one', 'There are two lifts', 'The clip does not say'], answer: 0, explanation: { ar: 'آخر جملة: There is no lift.', en: 'The last sentence says there is no lift.' } },
+            { id: 'a1-u2-l8-e5', kind: 'listen', prompt: 'Listen: the kitchen is described as:', audioId: 'a1-u2-lx-01', options: ['small', 'big', 'new', 'dark'], answer: 0, explanation: { ar: 'a small kitchen — صغيرة.', en: 'A small kitchen.' } },
+            { id: 'a1-u2-l8-e6', kind: 'listen', prompt: 'Listen again: which sentence is true?', audioId: 'a1-u2-lx-01', options: ['The flat has a window in the bedroom.', 'The flat has a lift.', 'The flat has four rooms.', 'The flat is on the ground floor.'], answer: 0, explanation: { ar: 'الشباك مذكور في وصف أوضة النوم، والباقي غلط.', en: 'The window is mentioned for the bedroom; the other three are wrong.' } },
+            { id: 'a1-u2-l8-e7', kind: 'fill', prompt: 'From the clip: There ___ no lift in the building.', accepted: ['is'], explanation: { ar: 'lift مفرد، فـthere is، والـno بعديها.', en: 'Lift is singular, so there is, followed by no.' } },
+            { id: 'a1-u2-l8-e8', kind: 'translate', prompt: 'Translate into English: مفيش أسانسير في العمارة.', source: 'مفيش أسانسير في العمارة.', accepted: ['There is no lift in the building', 'There is no lift in the building.', 'There isn’t a lift in the building'], explanation: { ar: 'مفيش = there is no + الاسم.', en: 'There is no plus the noun.' } },
+        ],
+        feedback: {
+            ar: 'لو عرفت تطلع الدور وعدد الأوض من التسجيل، إنت سامع مش بتقرا. كرر المقطع مرة تانية وإنت بتقرا النص بعد كده.',
+            en: 'If you pulled the floor and the room count out of the clip, you were listening, not reading. Play it once more afterwards while you read the transcript.',
+        },
+    },
 ];

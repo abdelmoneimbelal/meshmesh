@@ -12,6 +12,7 @@ export const TRANSCRIPTS: Record<string, string> = {
     'a1-lx-03': 'My brother is twenty years old. He lives in Cairo with my parents.',
     'a1-lx-04': 'Excuse me, where is the station? Go straight, then turn left at the bank.',
     'a1-lx-05': 'I have three classes today. English at ten, Arabic at one, and maths at four.',
+    'a1-u2-lx-01': 'My flat is on the third floor. There are two rooms and a small kitchen. The bedroom has a bed, a desk and a window. There is no lift in the building.',
     'a1-lx-06': 'The train leaves at seven thirty. Please be at the platform ten minutes early.',
     'a2-lx-01': 'Last Friday I went to the market with my brother. We bought bread, cheese and two kilos of tomatoes.',
     'a2-lx-02': 'The train to Alexandria leaves at six fifteen from platform two. It arrives at nine, so the journey is about three hours.',
