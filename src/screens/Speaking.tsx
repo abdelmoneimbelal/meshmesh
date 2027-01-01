@@ -149,7 +149,7 @@ export function Speaking(props: { level: string; onBack: () => void }) {
                     {mode === 'repeat' ? (
                         <>
                             <p className="m-body" dir="ltr" style={{ textAlign: 'start', marginTop: 8 }}>{word.example}</p>
-                            <Player src={`audio/pron-${word.id}.wav`} label={t('المرجع', 'The reference')} />
+                            <Player src={`audio/pron-${word.id}.m4a`} label={t('المرجع', 'The reference')} />
                             <p className="m-tiny" style={{ marginTop: 10 }}>{t('قايمة الحكم', 'Judge yourself')}</p>
                             <p className="m-small">· {t('الكلمة واضحة من أول مرة؟', 'Was the word clear the first time?')}</p>
                             <p className="m-small">· {t('الجملة مفهومة من غير ما تعيدها؟', 'Was the sentence understandable without repeating it?')}</p>
@@ -179,7 +179,7 @@ export function Speaking(props: { level: string; onBack: () => void }) {
                     {mode === 'read' ? (
                         <>
                             <p className="m-body" dir="ltr" style={{ textAlign: 'start', marginTop: 8 }}>{word.example}</p>
-                            <Player src={`audio/pron-${word.id}.wav`} label={t('المرجع', 'The reference')} speeds={false} />
+                            <Player src={`audio/pron-${word.id}.m4a`} label={t('المرجع', 'The reference')} speeds={false} />
                             <p className="m-small" style={{ marginTop: 8 }}>
                                 {t('اقرا الجملة بصوت عالي مرتين، وبعدين اسمع المرجع وقارن.', 'Read the sentence aloud twice, then play the reference and compare.')}
                             </p>

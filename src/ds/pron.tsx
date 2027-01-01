@@ -35,7 +35,7 @@ export function PronButton(props: { id: string }) {
             audio.current.pause();
             audio.current.currentTime = 0;
         }
-        const el = new Audio(`audio/pron-${props.id}.wav`);
+        const el = new Audio(`audio/pron-${props.id}.m4a`);
         audio.current = el;
         el.onended = () => setPlaying(false);
         el.onerror = () => setPlaying(false);

@@ -13,8 +13,8 @@ const ids = [...listeningSrc.matchAll(/audioId:\s*'([^']+)'/g)].map((m) => m[1])
 const present = [];
 const missing = [];
 for (const id of ids) {
-    const file = path.join(audioDir, `${id}.wav`);
-    if (fs.existsSync(file) && fs.statSync(file).size > 8000) present.push(id);
+    const file = path.join(audioDir, `${id}.m4a`);
+    if (fs.existsSync(file) && fs.statSync(file).size > 2000) present.push(id);
     else missing.push(id);
 }
 

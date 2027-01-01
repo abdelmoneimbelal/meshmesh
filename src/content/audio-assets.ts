@@ -22,7 +22,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 7560,
-        "bytes": 370640,
+        "bytes": 40237,
         "language": "en",
         "transcript": "Good morning. I am at the cafe with my sister. We want two coffees, please."
     },
@@ -34,7 +34,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 8440,
-        "bytes": 412880,
+        "bytes": 44714,
         "language": "en",
         "transcript": "The shop opens at nine and closes at six. It is closed on Sunday."
     },
@@ -46,7 +46,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 1,
         "durationMs": 7000,
-        "bytes": 343760,
+        "bytes": 37354,
         "language": "en",
         "transcript": "My brother is twenty years old. He lives in Cairo with my parents."
     },
@@ -58,7 +58,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 1,
         "durationMs": 7680,
-        "bytes": 376400,
+        "bytes": 40480,
         "language": "en",
         "transcript": "Excuse me, where is the station? Go straight, then turn left at the bank."
     },
@@ -70,7 +70,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 10760,
-        "bytes": 524240,
+        "bytes": 56521,
         "language": "en",
         "transcript": "I have three classes today. English at ten, Arabic at one, and maths at four."
     },
@@ -82,7 +82,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 8360,
-        "bytes": 409040,
+        "bytes": 44124,
         "language": "en",
         "transcript": "The train leaves at seven thirty. Please be at the platform ten minutes early."
     },
@@ -94,7 +94,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 8840,
-        "bytes": 432080,
+        "bytes": 46592,
         "language": "en",
         "transcript": "Last Friday I went to the market with my brother. We bought bread, cheese and two kilos of tomatoes."
     },
@@ -106,7 +106,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 10800,
-        "bytes": 526160,
+        "bytes": 57049,
         "language": "en",
         "transcript": "The train to Alexandria leaves at six fifteen from platform two. It arrives at nine, so the journey is about three hours."
     },
@@ -118,7 +118,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 7440,
-        "bytes": 364880,
+        "bytes": 39676,
         "language": "en",
         "transcript": "I paid forty pounds for the shirt, but the receipt says thirty. I think the shop made a mistake."
     },
@@ -130,7 +130,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 2,
         "durationMs": 8400,
-        "bytes": 410960,
+        "bytes": 44248,
         "language": "en",
         "transcript": "My new phone was more expensive than the old one, but it is much faster and the battery lasts longer."
     },
@@ -142,7 +142,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 17120,
-        "bytes": 829520,
+        "bytes": 89767,
         "language": "en",
         "transcript": "Hello, this is Nadia from the Cedar Hotel. I am calling about your interview on Thursday. The time has changed from ten to half past eleven, in the same office on the second floor. Please bring your passport. If the new time is difficult, call me back before Wednesday."
     },
@@ -154,7 +154,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 19400,
-        "bytes": 938960,
+        "bytes": 101546,
         "language": "en",
         "transcript": "I used to drink three cups of coffee before noon. Then I started sleeping badly, and my doctor told me to stop after eleven. For two weeks I was tired and angry. Now I sleep at eleven every night and I wake up before my alarm. I still drink one cup, but only in the morning."
     },
@@ -166,7 +166,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 17440,
-        "bytes": 844880,
+        "bytes": 91618,
         "language": "en",
         "transcript": "Good evening. The train to Alexandria, the eight fifteen service, is delayed by forty minutes because of work on the line. Passengers for this service should wait on platform four. The cafe on the platform stays open until ten, and tickets can be changed at the desk without a fee."
     },
@@ -178,7 +178,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 18920,
-        "bytes": 915920,
+        "bytes": 98960,
         "language": "en",
         "transcript": "People say the new bus line is a waste of money. I disagree. I take it every morning, and it is full by the third stop. Yes, it is slow in the centre, but it costs a quarter of a taxi. I think the city should add two more lines before it decides the first one failed."
     },
@@ -190,7 +190,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 18520,
-        "bytes": 896720,
+        "bytes": 97328,
         "language": "en",
         "transcript": "Before we finish, one change from next month. The team will be in the office on Tuesdays and Wednesdays, and at home the rest of the week. Tuesday mornings are for training, so please keep them free of client calls. The survey we ran in March showed that new staff learn faster when they sit with someone, and that is the reason for the change."
     },
@@ -202,7 +202,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 18400,
-        "bytes": 890960,
+        "bytes": 96654,
         "language": "en",
         "transcript": "The city says traffic inside the closed streets of the old centre has fallen by thirty per cent in the first year. According to a spokesperson for the transport authority, two bus lines will be added in September. Some shop owners say deliveries still arrive late, and the authority says a loading bay will open on each street before the end of the summer."
     },
@@ -214,7 +214,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 19040,
-        "bytes": 921680,
+        "bytes": 99715,
         "language": "en",
         "transcript": "A company in the eastern district says it will open a new factory in April. The company claims the factory will employ four hundred people, though the figure has not been confirmed by the local authority. A spokesperson said the building work was finished in December. Residents we spoke to asked about the traffic the new site will bring."
     },
@@ -226,7 +226,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 17760,
-        "bytes": 860240,
+        "bytes": 93308,
         "language": "en",
         "transcript": "I do not think social media pushed people apart. My brother lives in another country, and I see his face every week, which was impossible twenty years ago. What I do think is that we use it badly. A family can sit in one room and speak to nobody. The tool is not the problem; the way we hold it is."
     },
@@ -238,7 +238,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 20680,
-        "bytes": 1000400,
+        "bytes": 108604,
         "language": "en",
         "transcript": "Our data suggest that the effect may be temporary. We followed two hundred households for a year, and the reduction in energy use held for the first six months before it began to fade. I would not claim that the policy failed. What I would claim is that a one-off intervention tends to need a second one, and that the second one is cheaper if it comes early."
     },
@@ -250,7 +250,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 19000,
-        "bytes": 919760,
+        "bytes": 99804,
         "language": "en",
         "transcript": "I can hold the price until March, provided that the order stays above four hundred units. Below that, the margin disappears and I would have to reprice. If you had told me in December that the volume was uncertain, we would have written a different clause, so let us write one now: a price that holds, and a review in April."
     },
@@ -262,7 +262,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 20560,
-        "bytes": 994640,
+        "bytes": 107492,
         "language": "en",
         "transcript": "People say the language is being ruined by messages and shortcuts. Admittedly, a short message loses some precision; that said, more people write every day than at any point in our history, and a language that is written every day tends to survive. What worries me is not the shortening. It is the schools that stopped teaching the long form."
     },
@@ -274,7 +274,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 23200,
-        "bytes": 1121360,
+        "bytes": 121438,
         "language": "en",
         "transcript": "The scheme costs 1.8 million a year and carries about four hundred thousand journeys, which is roughly four and a half per journey against sixty for a taxi. While the cost is significant, the payback appears within five years once the late-night subsidies are counted. I am not asking for a network. I am asking for two corridors and a date."
     },
@@ -286,7 +286,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 22200,
-        "bytes": 1073360,
+        "bytes": 116134,
         "language": "en",
         "transcript": "The prose is spare, almost stubbornly so. Whole years pass in a paragraph, and a single afternoon takes forty pages. For all its slowness, the novel earns its ending, and the last thirty pages are as controlled as anything published this year. The weakness is not the pace. It is the dialogue, which occasionally explains what the scene has already shown."
     },
@@ -298,7 +298,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 26080,
-        "bytes": 1259600,
+        "bytes": 136577,
         "language": "en",
         "transcript": "Admittedly, a crossing costs money, and I will not pretend it does not. Yet the alternative has already been paid for, twice in six years, in the only currency that matters. We are asked to choose between speed and safety. That is the wrong question: a crossing is not slower for the driver, it is slower for the street, and the street is where the children live. So I ask for one thing: a date."
     },
@@ -310,7 +310,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 17080,
-        "bytes": 827600,
+        "bytes": 90099,
         "language": "en",
         "transcript": "The tenant shall pay within fourteen days of the date of each invoice. The landlord may charge interest on any sum unpaid after that period. The tenant may end this agreement on 30 days written notice, provided that no sum remains unpaid at the date of the notice, save for sums disputed in writing before that date."
     },
@@ -322,7 +322,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         ],
         "questions": 3,
         "durationMs": 19080,
-        "bytes": 923600,
+        "bytes": 100032,
         "language": "en",
         "transcript": "The Arabic image mentions breaking a world, and a literal rendering would be nonsense in English. I translated the intention instead: the event was a huge success. I lost the picture and kept the meaning, which is the choice a translator makes every page. Where the picture mattered more than the meaning, I would have explained it in a clause."
     }

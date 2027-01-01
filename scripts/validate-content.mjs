@@ -105,9 +105,9 @@ for (const pkg of CONTENT.levels) {
                 if (sorted(e.answer) !== sorted(e.words.join(' '))) err(`${e.id}: answer does not use the given words`);
             }
             if (e.kind === 'listen') {
-                const file = path.join(audioDir, `${e.audioId}.wav`);
-                if (!fs.existsSync(file)) err(`${e.id}: missing audio ${e.audioId}.wav`);
-                else if (fs.statSync(file).size < 8000) err(`${e.id}: audio ${e.audioId}.wav is too small`);
+                const file = path.join(audioDir, `${e.audioId}.m4a`);
+                if (!fs.existsSync(file)) err(`${e.id}: missing audio ${e.audioId}.m4a`);
+                else if (fs.statSync(file).size < 2000) err(`${e.id}: audio ${e.audioId}.m4a is too small`);
             }
         }
     }

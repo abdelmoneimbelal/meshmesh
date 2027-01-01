@@ -1,11 +1,12 @@
 # Performance
 
-Measured, not assumed. Numbers from this build (12.0, versionCode 26):
+Measured, not assumed. Numbers from this build (12.1, versionCode 27):
 
 | Metric | Value | How it was measured |
 | --- | --- | --- |
-| APK size | 51.7 MB | `ls -l` on the signed apk |
-| Audio inside the apk | 49 MB | `du -sh android/assets/www/audio` |
+| APK size | 7.6 MB (was 51.7 MB in 12.0) | `ls -l` on the signed apk |
+| Audio inside the apk | 5.4 MB of AAC (was 51.2 MB of WAV) | `du -sh android/assets/www/audio`, `du -cb` |
+| Largest single clip | 136,577 bytes (c2-lx-02, 26.1 s) | `ls -l` |
 | `app.js` | 1.10 MB | `ls -l android/assets/www/app.js` |
 | `app.css` | 189 KB | `ls -l android/assets/www/app.css` |
 | DOMContentLoaded | 112–131 ms | headless Chrome, `performance` navigation entry, three runs |
@@ -17,11 +18,12 @@ Startup is dominated by the deliberate 700 ms splash, not by work: the app is
 mounted and interactive well before the splash clears. Nothing in the startup
 path was changed, because nothing there measured slow.
 
-The real weight is audio: 49 MB of WAV. That is the one honest bottleneck. It is
-not fixed in this phase because re-encoding 159 clips changes every asset and
-needs a listening pass over the result, and the phase's rule is to fix measured
-bottlenecks without rewriting what is not one. It is recorded in
-`10-limitations-and-roadmap.md` as the first thing to do next.
+The real weight was audio: 51.2 MB of WAV. In 12.1 all 175 bundled clips were
+re-encoded to AAC in `.m4a`, mono, 24 kHz, 40 kbps: 5,565,588 bytes in total, so
+the apk fell from 51.7 MB to 7.6 MB. Every clip was verified after encoding:
+decodes cleanly, non-empty, duration within 0.2 s of the WAV it replaced, 175
+files with no duplicate contents, and the browser suite plays a listening clip
+and a pronunciation clip and reads their real lengths from the app.
 
 ## Lists and screens
 

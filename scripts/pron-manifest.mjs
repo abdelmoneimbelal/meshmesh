@@ -21,8 +21,8 @@ const words = CONTENT.levels.flatMap((p) => p.vocabulary.map((w) => w.id));
 const present = [];
 const missing = [];
 for (const id of words) {
-    const file = path.join(audioDir, `pron-${id}.wav`);
-    if (fs.existsSync(file) && fs.statSync(file).size > 8000) present.push(id);
+    const file = path.join(audioDir, `pron-${id}.m4a`);
+    if (fs.existsSync(file) && fs.statSync(file).size > 2000) present.push(id);
     else missing.push(id);
 }
 

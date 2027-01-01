@@ -40,9 +40,9 @@ test('the section ships only when every audio file is present', () => {
     }
     assert.ok(engine.SECTIONS.some((s) => s.key === 'listening'));
     for (const item of LISTENING) {
-        const file = `${AUDIO_DIR}/${item.audioId}.wav`;
+        const file = `${AUDIO_DIR}/${item.audioId}.m4a`;
         assert.ok(fs.existsSync(file), `missing ${file}`);
-        assert.ok(fs.statSync(file).size > 8000, `${file} is too small to be speech`);
+        assert.ok(fs.statSync(file).size > 2000, `${file} is too small to be speech`);
     }
 });
 

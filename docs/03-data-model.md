@@ -31,3 +31,9 @@ an empty state rather than crashing.
 - Duplicate awards are impossible: an activity key is written when it first pays
   and refused afterwards.
 - Nothing here is shared, uploaded or backed up unless the learner exports it.
+
+## Audio assets
+
+Audio is AAC in `.m4a`, mono, 24 kHz, 40 kbps, in `android/assets/www/audio`.
+The WAV sources live in `audio-src/audio` and are not packaged; the build reads
+only the packaged `.m4a` files, so an id whose file is missing fails the build.

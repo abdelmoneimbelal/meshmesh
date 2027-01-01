@@ -46,13 +46,13 @@ for (const pkg of CONTENT.levels) {
 
 const assets = [];
 for (const [id, row] of [...index.entries()].sort()) {
-    const file = path.join(audioDir, `${id}.wav`);
+    const file = path.join(audioDir, `${id}.m4a`);
     if (!fs.existsSync(file)) {
         errors.push(`${id}: no audio file`);
         continue;
     }
     const bytes = fs.statSync(file).size;
-    if (bytes < 8000) errors.push(`${id}: audio file is too small (${bytes} bytes)`);
+    if (bytes < 2000) errors.push(`${id}: audio file is too small (${bytes} bytes)`);
     if (row.levels.size > 1) errors.push(`${id}: used by more than one level (${[...row.levels].join(', ')})`);
     const transcript = TRANSCRIPTS[id];
     if (!transcript || !transcript.trim()) errors.push(`${id}: no transcript`);

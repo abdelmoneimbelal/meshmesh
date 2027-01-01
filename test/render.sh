@@ -327,7 +327,7 @@ check "a lesson shows its explanation" "$d" 'الشرح'
 check "English inside Arabic is isolated for bidi" "$d" '<bdi dir="ltr">'
 check "the English run keeps its full stop" "$d" 'ten.</bdi>'
 d=$(dom "theme=dark&lang=ar&profile=1&click=التعلّم|استماع: في الكافيه")
-check "a listening lesson carries its clips" "$d" 'audio/a1-lx-01.wav'
+check "a listening lesson carries its clips" "$d" 'audio/a1-lx-01.m4a'
 check "the clip has a player" "$d" 'm-player-btn'
 
 echo "== phase 03: the placement test"
@@ -442,5 +442,15 @@ d=$(dom "theme=dark&lang=ar&profile=1&rewards=1&click=%D8%AD%D8%B3%D8%A7%D8%A8%D
 check "an export carries its format name" "$d" 'meshmesh-backup'
 check "an export reports its parts and size" "$d" 'جزء ·'
 check "an export can be copied" "$d" 'انسخ النص'
+
+echo "== audio after the swap"
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B9&pick=0")
+check "a listening clip plays from an m4a file" "$d" 'audio/a1-lx-01.m4a'
+check "the listening clip reports a real length" "$d" ' / 0:0'
+checknot "the listening clip is not zero length" "$d" '0:00 / 0:00'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85")
+check "a pronunciation clip plays from an m4a file" "$d" 'audio/pron-'
+check "the pronunciation clip reports a real length" "$d" ' / 0:0'
+checknot "the pronunciation clip is not zero length" "$d" '0:00 / 0:00'
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }

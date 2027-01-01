@@ -44,7 +44,7 @@ function QuestionView(props: {
         <>
             {q.audioId ? (
                 <Card>
-                    <Player src={`audio/${q.audioId}.wav`} label={t('تسجيل السؤال', 'Question audio')} />
+                    <Player src={`audio/${q.audioId}.m4a`} label={t('تسجيل السؤال', 'Question audio')} />
                 </Card>
             ) : null}
             {passage ? (

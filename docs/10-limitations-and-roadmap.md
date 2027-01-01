@@ -2,8 +2,9 @@
 
 ## Known limitations, shipped as they are
 
-- Audio is WAV and takes 49 MB of a 51 MB apk. The first thing worth doing next
-  is re-encoding to a compressed format with a listening pass.
+- Audio is AAC at 40 kbps mono, 5.4 MB for all 175 clips; the WAV sources stay
+  in `audio-src/` and are not packaged. Re-encoding again would be a second lossy
+  generation, so any future change should start from the sources.
 - Learning time starts at version 11.0; earlier days hold no number, by design.
 - Listening questions are not stored as scores, so listening has no assessment
   block; speaking is never scored; writing has no placement section.
@@ -21,11 +22,10 @@
 
 ## Deferred improvements
 
-1. Compress the audio, with a listening check.
-2. Store listening scores so listening can have an assessment.
-3. A per-skill history chart once there is enough data to make one honest.
-4. Un-mark a lesson, with the XP rule that goes with it.
-5. Device testing on a real phone: keyboard, dark theme, long names.
+1. Store listening scores so listening can have an assessment.
+2. A per-skill history chart once there is enough data to make one honest.
+3. Un-mark a lesson, with the XP rule that goes with it.
+4. Device testing on a real phone: keyboard, dark theme, long names.
 
 ## What the app will not do
 

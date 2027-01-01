@@ -81,7 +81,7 @@ export function Listening(props: { onBack: () => void }) {
                         <h3 className="m-head">{open.id}</h3>
                         <Chip brand>{open.level}</Chip>
                     </div>
-                    <Player src={`audio/${open.id}.wav`} label={`${open.level} · ${clock(open.durationMs)}`} transcript={open.transcript} />
+                    <Player src={`audio/${open.id}.m4a`} label={`${open.level} · ${clock(open.durationMs)}`} transcript={open.transcript} />
                     <p className="m-tiny" style={{ marginTop: 10 }}>{t('الأسئلة', 'Questions')}</p>
                     <ExerciseRunner exercises={questionsFor(open)} onFinish={() => earnedNow('listening', open.id)} />
                     <Button block variant="quiet" onClick={() => setOpenId(null)}>{t('اقفل', 'Close')}</Button>

@@ -51,5 +51,5 @@ test('the index has no duplicates and every id is a bundled file name', () => {
 test('a missing asset is a build failure, not a silent gap', () => {
     // The generator exits non-zero on a missing file or transcript; here we assert
     // the invariant it protects: nothing indexed may be empty.
-    assert.ok(AUDIO_ASSETS.every((a) => a.bytes > 8000));
+    assert.ok(AUDIO_ASSETS.every((a) => a.bytes > 2000));
 });
