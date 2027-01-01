@@ -200,6 +200,16 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D
 check "speaking reports the device capabilities" "$d" 'إمكانيات الجهاز'
 check "speaking is honest about scoring" "$d" 'مش بيقيس نطقك'
 check "speaking offers listen and repeat" "$d" 'اسمع وكرر'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8")
+check "practice links to conversation practice" "$d" 'تدريب المحادثة'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%AF%D8%AB%D8%A9")
+check "the tutor lists scenarios" "$d" 'السيناريوهات'
+check "the tutor names the one provider that runs" "$d" 'حوار مُعد مسبقًا'
+check "the tutor says the other providers are not built" "$d" 'مش مبني'
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%AF%D8%AB%D8%A9%7C%D8%AA%D8%B9%D8%B1%D9%81%20%D8%B9%D9%84%D9%89%20%D8%AD%D8%AF%20%D8%AC%D8%AF%D9%8A%D8%AF")
+check "a scenario opens with the character" "$d" 'Sara'
+check "the conversation screen says it is not AI" "$d" 'مش ذكاء اصطناعي'
+check "the conversation offers suggestions" "$d" 'اقتراحات'
 d=$(dom "theme=light&lang=ar&profile=1&click=التعلّم")
 check "learn lists the first unit" "$d" 'أول كلام'
 check "learn lists the second unit" "$d" 'في البيت'

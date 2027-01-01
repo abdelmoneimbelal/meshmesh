@@ -16,6 +16,7 @@ import { Vocabulary } from './screens/Vocabulary';
 import { Grammar } from './screens/Grammar';
 import { Listening } from './screens/Listening';
 import { Speaking } from './screens/Speaking';
+import { Tutor } from './screens/Tutor';
 import { clearDraft, emptyDraft, loadDraft, loadProfile, newProfile, saveDraft, saveProfile } from './store/profile';
 import type { Draft, Profile as ProfileModel } from './store/profile';
 import { loadAttempts, loadInProgress } from './store/attempts';
@@ -97,6 +98,7 @@ export function App() {
                         onGrammar={() => go('grammar')}
                         onListening={() => go('listening')}
                         onSpeaking={() => go('speaking')}
+                        onTutor={() => go('tutor')}
                     />
                 );
             case 'review':
@@ -109,6 +111,8 @@ export function App() {
                 return <Listening onBack={() => go('practice')} />;
             case 'speaking':
                 return <Speaking level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
+            case 'tutor':
+                return <Tutor level={profile.cefrLevel || 'A1'} onBack={() => go('practice')} />;
             case 'profile':
                 return <Profile profile={profile} onSave={save} onGo={go} lastAttempt={attempts[0] || null} />;
             case 'settings':
@@ -134,7 +138,7 @@ export function App() {
         }
     }, [ready, profile, draft, route, recovered, attempts, inProgress]);
 
-    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' ? 'practice' : route;
+    const tab: Route = route === 'settings' ? 'profile' : route === 'placement' ? 'home' : route === 'review' || route === 'vocabulary' || route === 'grammar' || route === 'listening' || route === 'speaking' || route === 'tutor' ? 'practice' : route;
 
     return (
         <div className="m-app">
