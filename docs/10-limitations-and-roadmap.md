@@ -2,7 +2,7 @@
 
 ## Known limitations, shipped as they are
 
-- Audio is AAC at 40 kbps mono, 5.4 MB for all 175 clips; the WAV sources stay
+- Audio is AAC at 40 kbps mono, 5.57 MB for all 175 clips; the WAV sources stay
   in `audio-src/` and are not packaged. Re-encoding again would be a second lossy
   generation, so any future change should start from the sources.
 - Learning time starts at version 11.0; earlier days hold no number, by design.
