@@ -45,12 +45,21 @@ cat > "$DIR/www/seed.js" <<SEEDJS
         answers: [{ qid: 'v-a1-01', given: 0, correct: true }], result: res }]));
     }
     if (q.get('rewards') === '1') {
+      var today = new Date();
+      function keyBack(n) { var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+      var d1 = keyBack(1);
+      var d3 = keyBack(3);
+      var days = {};
+      days[d1] = { day: d1, xp: 25, lesson: 1, review: 1, listening: 0, grammar: 0, reading: 0, writing: 0, conversation: 0 };
+      days[d3] = { day: d3, xp: 30, lesson: 0, review: 0, listening: 1, grammar: 0, reading: 0, writing: 0, conversation: 0 };
       localStorage.setItem('meshmesh:rewards.v1', JSON.stringify({ schema: 1, xp: 145,
-        awarded: ['lesson:a1-u1-l1', 'review:a1-w-name:2026-01-01'],
-        days: { '2026-01-01': { day: '2026-01-01', xp: 25, lesson: 1, review: 1, listening: 0, grammar: 0, reading: 0, writing: 0, conversation: 0 } },
-        streak: { current: 4, longest: 9, lastActive: '2026-01-01' },
-        achievements: { 'first-lesson': '2026-01-01' }, challenges: null }));
-      localStorage.setItem('meshmesh:lessons.v1', JSON.stringify({ schema: 1, done: { 'a1-u1-l1': '2026-01-01' } }));
+        awarded: ['lesson:a1-u1-l1', 'review:a1-w-name:' + d1, 'listening:a1-lx-01:' + d3],
+        days: days,
+        streak: { current: 4, longest: 9, lastActive: d1 },
+        achievements: { 'first-lesson': d1 }, challenges: null }));
+      localStorage.setItem('meshmesh:lessons.v1', JSON.stringify({ schema: 1, done: { 'a1-u1-l1': d1 } }));
+      localStorage.setItem('meshmesh:time.v1', JSON.stringify({ schema: 1, days: { [d1]: 420, [d3]: 240 } }));
+      localStorage.setItem('meshmesh:speaking.v1', JSON.stringify({ schema: 1, attempts: [{ ref: 'a1-w-name', day: d1, at: d1 + 'T09:00:00.000Z' }] }));
     }
     if (q.get('resume') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE));
     if (q.get('resumeFill') === '1') localStorage.setItem('meshmesh:attempts.progress.v1', JSON.stringify(FIXTURE_FILL));
@@ -379,5 +388,31 @@ d=$(dom "theme=light&lang=ar&profile=1&click=%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%9
 check "answering every exercise finishes the lesson" "$d" 'خلصت التمارين'
 check "finishing it celebrates the first achievement" "$d" 'إنجاز جديد'
 check "the celebration names the achievement" "$d" 'أول درس'
+
+echo "== dashboard"
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A")
+check "the dashboard shows the current level" "$d" 'مستواك الحالي'
+check "the dashboard counts finished lessons" "$d" 'دروس خلصتها'
+check "the dashboard counts units" "$d" 'وحدات كاملة'
+check "the dashboard states learning time is measured" "$d" 'مقاس بالساعة الحقيقية'
+check "the dashboard says activity is not mastery" "$d" 'النشاط مش دليل إتقان'
+check "a skill block separates activity from assessment" "$d" 'نتيجة فحص'
+check "a skill block says when there is no estimate" "$d" 'مفيش تقدير'
+check "the chart labels what a bar counts" "$d" 'كل عمود يوم'
+check "the recommendations state a rule source" "$d" 'من قواعد متبنية'
+d=$(dom "theme=dark&lang=ar&profile=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A")
+check "an empty dashboard shows zeros honestly" "$d" 'مفيش نشاط متسجل في الفترة دي'
+check "an empty dashboard recommends nothing" "$d" 'مفيش توصية دلوقتي'
+d=$(dom "theme=light&lang=ar&profile=1&rewards=1&click=%D8%AA%D9%82%D8%AF%D9%91%D9%85%D9%8A%7C%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B3%D8%AC%D9%84")
+check "the history screen opens" "$d" 'آخر 14 يوم'
+check "it summarises weeks" "$d" 'ملخص أسبوعي'
+check "it says a week runs Monday to Sunday" "$d" 'من الاثنين للأحد'
+check "it summarises months" "$d" 'ملخص شهري'
+check "it lists finished lessons" "$d" 'الدروس اللي خلصتها'
+check "it lists placement tests" "$d" 'اختبارات تحديد المستوى'
+check "it states the promotion rule" "$d" 'الترقية بتحتاج مستوى كامل أعلى'
+check "it says nothing leaves the device" "$d" 'مفيش تحليلات بتتبعت'
+d=$(dom "theme=dark&lang=en&profile=1&click=Progress")
+check "the dashboard renders in english" "$d" 'Your current level'
 
 [ "$fail" = 0 ] && echo "RENDER GREEN" || { echo "RENDER RED"; exit 1; }
