@@ -205,9 +205,25 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * The system's answer, asked every time: the runtime permission where the
+     * version has one, whether the app may post at all, and whether the daily
+     * channel itself was switched off. Reading one of the three and caching it
+     * was what made a granted permission show up as blocked.
+     */
     private boolean notificationsAllowed() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true;
-        return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm == null) return true;
+        if (!nm.areNotificationsEnabled()) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            android.app.NotificationChannel channel = nm.getNotificationChannel(Reminder.CHANNEL);
+            if (channel != null && channel.getImportance() == android.app.NotificationManager.IMPORTANCE_NONE) return false;
+        }
+        return true;
     }
 
     /** The page reads text aloud through the platform engine, one run per language. */
@@ -323,6 +339,16 @@ public class MainActivity extends Activity {
      * front closes first, then one screen at a time, and the app only leaves
      * from the home screen, where a second press within two seconds exits.
      */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Back from the notification settings screen, or from the launcher: the
+        // row and the toggle correct themselves without a restart.
+        if (web != null) {
+            web.evaluateJavascript("window.__reminderRefresh && window.__reminderRefresh(" + reminderStatus() + ")", null);
+        }
+    }
+
     @Override
     protected void onPause() {
         if (tts != null) tts.stop();

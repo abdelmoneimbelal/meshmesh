@@ -63,6 +63,34 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
         };
     }, []);
 
+    // The permission can change outside the app: the system settings screen, or
+    // the user switching notifications off for the whole app. Ask again every
+    // time the screen is looked at instead of trusting the answer from startup.
+    React.useEffect(() => {
+        const w = window as unknown as { __reminderRefresh?: (s: ReminderStatus) => void };
+        w.__reminderRefresh = (next: ReminderStatus) => {
+            setNative(next);
+            setReminder((prev) => {
+                const updated = { ...prev, enabled: next.enabled, hour: next.hour, minute: next.minute };
+                saveReminder(updated);
+                return updated;
+            });
+        };
+        const recheck = () => {
+            if (document.visibilityState === 'hidden') return;
+            setNative(nativeStatus(loadReminder()));
+        };
+        document.addEventListener('visibilitychange', recheck);
+        window.addEventListener('focus', recheck);
+        window.addEventListener('pageshow', recheck);
+        return () => {
+            delete w.__reminderRefresh;
+            document.removeEventListener('visibilitychange', recheck);
+            window.removeEventListener('focus', recheck);
+            window.removeEventListener('pageshow', recheck);
+        };
+    }, []);
+
     const facts = React.useMemo(() => {
         const today = dateKey(new Date());
         return { streak: loadRewards().streak.current, dueWords: dueItems(loadSrs(), today).length };
