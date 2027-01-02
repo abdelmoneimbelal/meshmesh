@@ -213,7 +213,7 @@ export function Review(props: { level: Cefr; onBack: () => void }) {
                             </div>
                         ))
                     ) : (
-                        <p className="m-small">{t('مفيش كلمة متعلّمة صعبة.', 'No word is marked difficult.')}</p>
+                        <p className="m-small">{t('مفيش كلمات صعبة لحد دلوقتي.', 'No word is marked difficult.')}</p>
                     )}
                 </Card>
 

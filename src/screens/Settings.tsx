@@ -109,7 +109,7 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
                 <div style={{ marginTop: 10 }}>
                     <Seg<Lang> value={lang} options={[{ key: 'ar', label: 'العربية' }, { key: 'en', label: 'English' }]} onPick={(k) => { setLang(k); patch({ interfaceLanguage: k }); }} />
                 </div>
-                <p className="m-small" style={{ marginTop: 10 }}>{t('لغة الواجهة غير لغة التعلّم: التطبيق بيتعلم إنجليزي.', 'The interface language is separate from the learning language: the app teaches English.')}</p>
+                <p className="m-small" style={{ marginTop: 10 }}>{t('لغة الواجهة غير لغة التعلّم: التطبيق بيعلّم إنجليزي.', 'The interface language is separate from the learning language: the app teaches English.')}</p>
             </Card>
 
             <Card>
