@@ -68,7 +68,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "lessons": [
             "a1-u4-l4"
         ],
-        "questions": 2,
+        "questions": 3,
         "durationMs": 10760,
         "bytes": 56521,
         "language": "en",
@@ -80,7 +80,7 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "lessons": [
             "a1-u4-l4"
         ],
-        "questions": 2,
+        "questions": 4,
         "durationMs": 8360,
         "bytes": 44124,
         "language": "en",

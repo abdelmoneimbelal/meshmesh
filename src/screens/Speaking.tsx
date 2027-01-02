@@ -121,26 +121,11 @@ export function Speaking(props: { level: string; onBack: () => void }) {
                             <Chip brand={c.state === 'available'}>{stateLabel(c.state)}</Chip>
                         </div>
                         <p className="m-small" style={{ marginTop: 4 }}>{t(c.detail.ar, c.detail.en)}</p>
-                        {c.key === 'tts' ? (
-                            <div className="m-row" style={{ marginTop: 8, gap: 8, flexWrap: 'wrap' }}>
-                                {c.state === 'available' ? (
-                                    <>
-                                        <Button
-                                            variant="quiet"
-                                            onClick={() => {
-                                                const status = ttsStatus();
-                                                speak(t('أنا بتكلم عربي، وI learn English كل يوم.', 'I am reading this in English, and بعربية كمان.'), { english: Boolean(status?.english) });
-                                            }}
-                                        >
-                                            {t('جرّب القراءة', 'Try it')}
-                                        </Button>
-                                        <Button variant="ghost" onClick={stopSpeaking}>{t('وقّف', 'Stop')}</Button>
-                                    </>
-                                ) : (
-                                    <Button variant="quiet" onClick={openTtsSettings}>
-                                        {t('افتح إعدادات النطق', 'Open speech settings')}
-                                    </Button>
-                                )}
+                        {c.key === 'tts' && c.state !== 'available' ? (
+                            <div style={{ marginTop: 8 }}>
+                                <button type="button" className="m-chip" onClick={() => openTtsSettings()}>
+                                    {t('افتح إعدادات النطق', 'Open speech settings')}
+                                </button>
                             </div>
                         ) : null}
                     </div>

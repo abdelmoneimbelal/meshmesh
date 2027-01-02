@@ -461,7 +461,9 @@ echo "== reading text aloud goes through the platform, not the browser"
 d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85")
 check "the speech row is probed on the device" "$d" 'قراءة النص بصوت'
 check "a browser says there is no engine instead of pretending" "$d" 'مفيش محرك نطق'
-checknot "a browser offers no read-aloud control it cannot honour" "$d" 'اقرا بصوت'
+# the speaking screen's own "read aloud" mode button is not the TTS control;
+# the TTS control is the chip labelled exactly اقرا بصوت, so check the exact label
+checknot "a browser offers no read-aloud control it cannot honour" "$d" '>اقرا بصوت<'
 checknot "the old dead wording is gone" "$d" 'مفيش قراءة صوتية للنص على الجهاز ده'
 
 echo "== long pages scroll, the sheet is bounded and closes, back walks history"
