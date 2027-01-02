@@ -5,8 +5,9 @@ import type { Lang } from '../i18n';
 import { setTheme, useTheme } from '../i18n/theme';
 import type { Theme } from '../i18n/theme';
 import { GOALS } from '../store/profile';
-import { clockOf, loadReminder, parseClock, reminderText, saveReminder } from '../store/reminder';
+import { clockOf, loadReminder, reminderText, saveReminder } from '../store/reminder';
 import { disableReminder, enableReminder, nativeStatus, openSystemSettings } from '../store/reminder-native';
+import { TimeSheet } from '../ds/time';
 import type { ReminderStatus } from '../store/reminder-native';
 import { loadRewards } from '../store/rewards';
 import { dueItems, loadSrs, dateKey } from '../store/srs';
@@ -45,6 +46,7 @@ function Toggle(props: { on: boolean; onChange: (v: boolean) => void; disabled?:
 export function Settings(props: { profile: Profile; onSave: (next: Profile) => void; onBack: () => void; onGo: (r: Route) => void }) {
     const [reminder, setReminder] = React.useState(() => loadReminder());
     const [native, setNative] = React.useState<ReminderStatus>(() => nativeStatus(loadReminder()));
+    const [picker, setPicker] = React.useState(false);
 
     // The shell answers after the system permission dialog, and the row must
     // show what the system actually said.
@@ -182,23 +184,12 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
                         {native.available && native.permission !== 'denied' ? (
                             <div className="m-spread" style={{ marginTop: 10 }}>
                                 <span className="m-small">{t('وقت التذكير', 'Reminder time')}</span>
-                                <input
-                                    className="m-input"
-                                    type="time"
-                                    aria-label={t('وقت التذكير', 'Reminder time')}
-                                    value={clockOf(reminder.hour, reminder.minute)}
-                                    style={{ maxWidth: 140 }}
-                                    onChange={(e) => {
-                                        const parsed = parseClock(e.target.value);
-                                        if (!parsed) return;
-                                        if (native.enabled) scheduleReminder(parsed.hour, parsed.minute);
-                                        else {
-                                            const state = { ...reminder, hour: parsed.hour, minute: parsed.minute };
-                                            saveReminder(state);
-                                            setReminder(state);
-                                        }
-                                    }}
-                                />
+                                <Button
+                                    variant="quiet"
+                                    onClick={() => setPicker(true)}
+                                >
+                                    {clockOf(reminder.hour, reminder.minute)}
+                                </Button>
                             </div>
                         ) : null}
                         {native.permission === 'denied' ? (
@@ -206,6 +197,26 @@ export function Settings(props: { profile: Profile; onSave: (next: Profile) => v
                                 <Button block variant="quiet" onClick={openSystemSettings}>{t('افتح إعدادات الإشعارات', 'Open notification settings')}</Button>
                             </div>
                         ) : null}
+                        <TimeSheet
+                            open={picker}
+                            hour={reminder.hour}
+                            minute={reminder.minute}
+                            title={t('وقت التذكير', 'Reminder time')}
+                            done={t('تم', 'Done')}
+                            cancel={t('إلغاء', 'Cancel')}
+                            hourLabel={t('الساعة', 'Hour')}
+                            minuteLabel={t('الدقيقة', 'Minute')}
+                            onClose={() => setPicker(false)}
+                            onPick={(hour, minute) => {
+                                setPicker(false);
+                                if (native.enabled) scheduleReminder(hour, minute);
+                                else {
+                                    const state = { ...reminder, hour, minute };
+                                    saveReminder(state);
+                                    setReminder(state);
+                                }
+                            }}
+                        />
                     </div>
                 </div>
             </Card>
