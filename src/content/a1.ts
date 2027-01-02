@@ -9,6 +9,7 @@ import { A1_U3_LESSONS } from './a1-u3';
 import { A1_U4_LESSONS } from './a1-u4';
 import { A1_U5_LESSONS } from './a1-u5';
 import { A1_U6_LESSONS } from './a1-u6';
+import { A1_U7_LESSONS } from './a1-u7';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -63,8 +64,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'أماكن المدينة، والاتجاهات، والمترو والتذاكر.', en: 'City places, directions, and the metro and tickets.' },
             lessonIds: A1_U6_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u7',
+            level: 'A1',
+            order: 7,
+            title: { ar: 'التسوق والأسعار', en: 'Shopping and prices' },
+            summary: { ar: 'تسأل عن السعر والمقاس واللون، وتدفع وتاخد الباقي.', en: 'Ask about price, size and colour, then pay and take the change.' },
+            lessonIds: A1_U7_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -121,6 +130,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-bank', level: 'A1', word: 'bank', meaning: { ar: 'بنك' }, ipa: '/bæŋk/', example: 'The bank is opposite the station.', category: 'city' },
         { id: 'a1-w-square', level: 'A1', word: 'square', meaning: { ar: 'ميدان' }, ipa: '/skweə/', example: 'The square is very big.', category: 'city' },
         { id: 'a1-w-corner', level: 'A1', word: 'corner', meaning: { ar: 'ناصية' }, ipa: '/ˈkɔːnə/', example: 'Turn left at the corner.', category: 'city' },
+        { id: 'a1-w-shop', level: 'A1', word: 'shop', meaning: { ar: 'محل' }, ipa: '/ʃɒp/', example: 'The shop is open.', category: 'shopping' },
+        { id: 'a1-w-market', level: 'A1', word: 'market', meaning: { ar: 'سوق' }, ipa: '/ˈmɑːkɪt/', example: 'The market is very big.', category: 'shopping' },
+        { id: 'a1-w-size', level: 'A1', word: 'size', meaning: { ar: 'مقاس' }, ipa: '/saɪz/', example: 'What size is it?', category: 'shopping' },
+        { id: 'a1-w-colour', level: 'A1', word: 'colour', meaning: { ar: 'لون' }, ipa: '/ˈkʌlə/', example: 'I like this colour.', category: 'shopping' },
+        { id: 'a1-w-money', level: 'A1', word: 'money', meaning: { ar: 'فلوس' }, ipa: '/ˈmʌni/', example: 'I have no money today.', category: 'shopping' },
+        { id: 'a1-w-bag', level: 'A1', word: 'bag', meaning: { ar: 'شنطة' }, ipa: '/bæɡ/', example: 'Can I have a bag?', category: 'shopping' },
+        { id: 'a1-w-cash', level: 'A1', word: 'cash', meaning: { ar: 'كاش' }, ipa: '/kæʃ/', example: 'I pay in cash.', category: 'shopping' },
+        { id: 'a1-w-change', level: 'A1', word: 'change', meaning: { ar: 'الباقي' }, ipa: '/tʃeɪndʒ/', example: 'Here is your change.', category: 'shopping' },
     ],
     grammar: [
         {
@@ -317,6 +334,51 @@ export const A1: LevelPackage = {
                 { wrong: 'The bank is between the station.', right: 'The bank is between the station and the square.', why: { ar: 'between محتاجة حاجتين.', en: 'Between needs two things.' } },
             ],
             practiceIds: ['a1-u6-l2-e2', 'a1-u6-l2-e5', 'a1-u6-l6-e7'],
+        },
+        {
+            id: 'a1-g-how-much',
+            level: 'A1',
+            title: { ar: 'how much و how many', en: 'how much and how many' },
+            explanation: {
+                ar: ['السعر بيتسأل بـhow much: how much is it?', 'how many للحاجات اللي بتتعد: how many bags?', 'how much كمان بتيجي مع اللي مش بيتعد: money، water، time.'],
+                en: ['A price takes how much: how much is it?', 'How many goes with things you count: how many bags?', 'How much also goes with things you do not count: money, water, time.'],
+            },
+            examples: ['How much is this bag?', 'How many bags do you want?', 'How much water?'],
+            commonMistakes: [
+                { wrong: 'How many is it?', right: 'How much is it?', why: { ar: 'السعر بـhow much.', en: 'A price takes how much.' } },
+                { wrong: 'How much bags?', right: 'How many bags?', why: { ar: 'bags بتتعد فبتاخد how many.', en: 'Bags are counted, so how many.' } },
+            ],
+            practiceIds: ['a1-u7-l2-e1', 'a1-u7-l2-e2', 'a1-u7-l2-e7'],
+        },
+        {
+            id: 'a1-g-this-that',
+            level: 'A1',
+            title: { ar: 'this / that / these / those', en: 'this, that, these, those' },
+            explanation: {
+                ar: ['this للقريب المفرد، وthat للبعيد المفرد.', 'these للقريب الجمع، وthose للبعيد الجمع.', 'في المحل الكلمات دي بتحدد الحاجة بالظبط من غير إشارة بالإيد.'],
+                en: ['This is the near singular, that the far singular.', 'These is the near plural, those the far plural.', 'In a shop these words pin down the item without pointing.'],
+            },
+            examples: ['Can I have this one?', 'That bag is expensive.', 'How much are these?', 'Those two are black.'],
+            commonMistakes: [
+                { wrong: 'These bag is big.', right: 'This bag is big.', why: { ar: 'these للجمع، وbag مفرد.', en: 'These is plural, and bag is singular.' } },
+                { wrong: 'I want that bags.', right: 'I want those bags.', why: { ar: 'الجمع البعيد those.', en: 'The far plural is those.' } },
+            ],
+            practiceIds: ['a1-u7-l3-e2', 'a1-u7-l3-e3', 'a1-u7-l3-e8'],
+        },
+        {
+            id: 'a1-g-polite-request',
+            level: 'A1',
+            title: { ar: 'الطلب المؤدب: can I have', en: 'Polite requests: can I have' },
+            explanation: {
+                ar: ['الطلب في المحل بيبقى can I have + الحاجة + please.', 'give me أمر جاف، ومش بيتقال للبايع.', 'الرد الثابت لما حد بيسلمك حاجة: here you are.'],
+                en: ['A shop request is can I have plus the thing plus please.', 'Give me is blunt and is not used with a seller.', 'The fixed answer when something is handed over is here you are.'],
+            },
+            examples: ['Can I have this bag, please?', 'Can I have the receipt?', 'Here you are.'],
+            commonMistakes: [
+                { wrong: 'Give me a bag.', right: 'Can I have a bag, please?', why: { ar: 'give me جافة في المحل.', en: 'Give me sounds blunt in a shop.' } },
+                { wrong: 'I want have a bag.', right: 'Can I have a bag?', why: { ar: 'الصيغة can I have مش want have.', en: 'The form is can I have, not want have.' } },
+            ],
+            practiceIds: ['a1-u7-l3-e1', 'a1-u7-l3-e5', 'a1-u7-l8-e4'],
         },
     ],
 };

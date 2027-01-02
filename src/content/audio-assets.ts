@@ -100,6 +100,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "Hello, my name is Hana. I am a nurse at a small hospital in Cairo. I start work at seven in the morning and finish at three. I work five days a week, and I am free on Friday. My brother is a driver. He works in the city centre."
     },
     {
+        "id": "a1-lx-08",
+        "level": "A1",
+        "lessons": [
+            "a1-u7-l4"
+        ],
+        "questions": 5,
+        "durationMs": 20680,
+        "bytes": 108609,
+        "language": "en",
+        "transcript": "Hello. How much is this bag? It is two hundred pounds. Do you have it in black? Yes, we have black and brown. I take the black one. Do you pay in cash or by card? Cash, please. Here is your change."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [

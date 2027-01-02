@@ -194,4 +194,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got both steps first time, try listening without pausing. That is the street exactly.',
         },
     },
+    {
+        id: 'a1-u7-l4',
+        level: 'A1',
+        unitId: 'a1-u7',
+        order: 4,
+        title: { ar: 'استماع: في المحل', en: 'Listening: in the shop' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع حوار شراء وتفهم السعر.', en: 'Hear a purchase and understand the price.' },
+            { ar: 'تلقط الألوان المتاحة في المحل.', en: 'Catch which colours the shop has.' },
+            { ar: 'تعرف طريقة الدفع من الكلام.', en: 'Get the payment method from the words.' },
+        ],
+        explanation: {
+            ar: [
+                'الحوار ده فيه تلات حاجات بيتسألوا في أي محل: بكام، وفيه إيه، وهتدفع إزاي. كل واحدة ليها سطر.',
+                'السعر بييجي بعد how much على طول، فلو سمعت how much، استنى الرقم في الجملة اللي بعدها.',
+                'آخر جملة here is your change بتقول إن الدفع خلص، والبايع بيرجع الباقي. مش محتاج تفهم كل كلمة، المهم الرقم وطريقة الدفع.',
+            ],
+            en: [
+                'This dialogue holds the three things every shop asks: how much, what we have, and how you pay. One line each.',
+                'The price comes straight after how much, so when you hear it, wait for the number in the next sentence.',
+                'The last line, here is your change, says the payment is done and the seller is returning the difference. You do not need every word; the number and the payment method matter.',
+            ],
+        },
+        examples: [
+            { text: 'How much is this bag?', note: { ar: 'السؤال الأول في الحوار.', en: 'The first question of the dialogue.' } },
+            { text: 'We have black and brown.', note: { ar: 'الألوان المتاحة.', en: 'The colours available.' } },
+            { text: 'Here is your change.', note: { ar: 'آخر خطوة في الدفع.', en: 'The last step of paying.' } },
+        ],
+        exercises: [
+            { id: 'a1-u7-l4-e1', kind: 'listen', prompt: 'What is the customer asking about?', audioId: 'a1-lx-08', options: ['A bag', 'A shirt', 'Shoes', 'A ticket'], answer: 0, explanation: { ar: 'السؤال الأول عن الشنتة.', en: 'The first question is about the bag.' } },
+            { id: 'a1-u7-l4-e2', kind: 'listen', prompt: 'How much is the bag?', audioId: 'a1-lx-08', options: ['Two hundred pounds', 'One hundred pounds', 'Two hundred and fifty pounds', 'Three hundred pounds'], answer: 0, explanation: { ar: 'الرد: two hundred pounds.', en: 'The answer is two hundred pounds.' } },
+            { id: 'a1-u7-l4-e3', kind: 'listen', prompt: 'Which colours does the shop have?', audioId: 'a1-lx-08', options: ['Black and brown', 'Black and blue', 'Brown and white', 'Only black'], answer: 0, explanation: { ar: 'قال black and brown.', en: 'The seller says black and brown.' } },
+            { id: 'a1-u7-l4-e4', kind: 'listen', prompt: 'Which one does the customer take?', audioId: 'a1-lx-08', options: ['The black one', 'The brown one', 'Both of them', 'Neither of them'], answer: 0, explanation: { ar: 'قال I take the black one.', en: 'The customer says I take the black one.' } },
+            { id: 'a1-u7-l4-e5', kind: 'listen', prompt: 'How does the customer pay?', audioId: 'a1-lx-08', options: ['In cash', 'By card', 'By phone', 'With a ticket'], answer: 0, explanation: { ar: 'الرد: cash, please.', en: 'The answer is cash, please.' } },
+            { id: 'a1-u7-l4-e6', kind: 'fill', prompt: 'From the dialogue: the bag costs two ___ pounds.', accepted: ['hundred'], explanation: { ar: 'الرقم اللي سمعته: two hundred.', en: 'The number you heard was two hundred.' } },
+            { id: 'a1-u7-l4-e7', kind: 'trueFalse', prompt: 'The shop has no brown bags.', answer: false, explanation: { ar: 'المحل عنده أسود وبني.', en: 'The shop has black and brown.' } },
+            { id: 'a1-u7-l4-e8', kind: 'order', prompt: 'Put the question in the order you hear it.', words: ['How', 'much', 'is', 'this', 'bag'], answer: 'How much is this bag', explanation: { ar: 'نفس ترتيب السؤال في الحوار.', en: 'The same order as the question in the dialogue.' } },
+            { id: 'a1-u7-l4-e9', kind: 'translate', prompt: 'Translate into English: بكام الشنتة دي؟', source: 'بكام الشنتة دي؟', accepted: ['How much is this bag?', 'How much is this bag'], explanation: { ar: 'how much + is + this bag.', en: 'How much, is, this bag.' } },
+        ],
+        feedback: {
+            ar: 'لو جبت السعر وطريقة الدفع من أول مرة، جرّب تسمع تاني وإنت مش بتبص على الأسئلة. ده اللي بيحصل في المحل.',
+            en: 'If you got the price and the payment first time, listen again without looking at the questions. That is what a shop is like.',
+        },
+    },
 ];
