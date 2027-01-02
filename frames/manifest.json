@@ -1,10 +1,10 @@
 {
-    "apk": "Meshmesh_13.9.apk",
-    "apkSha256": "40cafad723830866484e69c1650ecdc06fb176fd760ea91f95624904147902a5",
-    "commit": "e491593418d41e9973fa7075c65b9f7709ce4aff",
-    "versionName": "13.9",
-    "versionCode": "42",
-    "shotAt": "2027-01-02T14:10:13+02:00",
+    "apk": "Meshmesh_13.10.apk",
+    "apkSha256": "e1ac5f604ff8658032558f9dea166ef7cd8debdecb85e8a4fc4b5e9da5f50fb5",
+    "commit": "6e9202cfc9600e34885055b9e7fc24fc066c8d71",
+    "versionName": "13.10",
+    "versionCode": "43",
+    "shotAt": "2027-01-02T14:19:59+02:00",
     "frames": [
   "account_reset_dark.png",
   "account_reset_light.png",
