@@ -8,6 +8,7 @@ import { A1_U2_LESSONS } from './a1-u2';
 import { A1_U3_LESSONS } from './a1-u3';
 import { A1_U4_LESSONS } from './a1-u4';
 import { A1_U5_LESSONS } from './a1-u5';
+import { A1_U6_LESSONS } from './a1-u6';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -54,8 +55,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'مهن الناس، وفين بيشتغلوا، وإزاي تسأل حد عن شغله.', en: 'Jobs, where people work, and how to ask about work.' },
             lessonIds: A1_U5_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u6',
+            level: 'A1',
+            order: 6,
+            title: { ar: 'المدينة والمواصلات', en: 'The city and transport' },
+            summary: { ar: 'أماكن المدينة، والاتجاهات، والمترو والتذاكر.', en: 'City places, directions, and the metro and tickets.' },
+            lessonIds: A1_U6_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -104,6 +113,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-manager', level: 'A1', word: 'manager', meaning: { ar: 'مدير' }, ipa: '/ˈmænɪdʒə/', example: 'The manager is busy.', category: 'work' },
         { id: 'a1-w-salary', level: 'A1', word: 'salary', meaning: { ar: 'مرتّب' }, ipa: '/ˈsæləri/', example: 'My salary is good.', category: 'work' },
         { id: 'a1-w-shift', level: 'A1', word: 'shift', meaning: { ar: 'وردية' }, ipa: '/ʃɪft/', example: 'I work the night shift.', category: 'work' },
+        { id: 'a1-w-street', level: 'A1', word: 'street', meaning: { ar: 'شارع' }, ipa: '/striːt/', example: 'We live on a small street.', category: 'city' },
+        { id: 'a1-w-station', level: 'A1', word: 'station', meaning: { ar: 'محطة' }, ipa: '/ˈsteɪʃn/', example: 'The station is near here.', category: 'city' },
+        { id: 'a1-w-bus', level: 'A1', word: 'bus', meaning: { ar: 'أتوبيس' }, ipa: '/bʌs/', example: 'I take the bus to work.', category: 'transport' },
+        { id: 'a1-w-metro', level: 'A1', word: 'metro', meaning: { ar: 'مترو' }, ipa: '/ˈmetrəʊ/', example: 'The metro is fast.', category: 'transport' },
+        { id: 'a1-w-ticket', level: 'A1', word: 'ticket', meaning: { ar: 'تذكرة' }, ipa: '/ˈtɪkɪt/', example: 'One ticket, please.', category: 'transport' },
+        { id: 'a1-w-bank', level: 'A1', word: 'bank', meaning: { ar: 'بنك' }, ipa: '/bæŋk/', example: 'The bank is opposite the station.', category: 'city' },
+        { id: 'a1-w-square', level: 'A1', word: 'square', meaning: { ar: 'ميدان' }, ipa: '/skweə/', example: 'The square is very big.', category: 'city' },
+        { id: 'a1-w-corner', level: 'A1', word: 'corner', meaning: { ar: 'ناصية' }, ipa: '/ˈkɔːnə/', example: 'Turn left at the corner.', category: 'city' },
     ],
     grammar: [
         {
@@ -255,6 +272,51 @@ export const A1: LevelPackage = {
                 { wrong: 'He works on a hospital.', right: 'He works in a hospital.', why: { ar: 'on للسطح، والمستشفى مكان بتشتغل جواه.', en: 'On is for a surface; a hospital is a place you work inside.' } },
             ],
             practiceIds: ['a1-u5-l2-e5', 'a1-u5-l2-e6', 'a1-u5-l8-e8'],
+        },
+        {
+            id: 'a1-g-imperative',
+            level: 'A1',
+            title: { ar: 'أوامر الاتجاه', en: 'Direction orders' },
+            explanation: {
+                ar: ['الأمر في الإنجليزي بيبدأ بالفعل من غير فاعل: go straight، turn left.', 'please بتلطّف الأمر، وبتيجي في الأول أو الآخر.', 'الخطوات بتترتب بـthen وafter that، وكل جملة خطوة واحدة.'],
+                en: ['An order starts with the verb and no subject: go straight, turn left.', 'Please softens it, at the start or the end.', 'Steps are ordered with then and after that, one step per sentence.'],
+            },
+            examples: ['Go straight.', 'Turn left at the bank.', 'Take the second street, please.'],
+            commonMistakes: [
+                { wrong: 'You go straight.', right: 'Go straight.', why: { ar: 'الأمر مش محتاج you.', en: 'An order does not need you.' } },
+                { wrong: 'Turn left in the corner.', right: 'Turn left at the corner.', why: { ar: 'at هي اللي بتجي مع الناصية.', en: 'At goes with the corner.' } },
+            ],
+            practiceIds: ['a1-u6-l2-e1', 'a1-u6-l2-e6', 'a1-u6-l2-e7'],
+        },
+        {
+            id: 'a1-g-asking-way',
+            level: 'A1',
+            title: { ar: 'السؤال عن الطريق', en: 'Asking the way' },
+            explanation: {
+                ar: ['السؤال المؤدب بيبدأ بـexcuse me، وبعده where is أو how do I get to.', 'هل فيه حاجة قريبة بيتسأل بـis there: is there a bank near here?', 'المواصلات بتاخد by، والمشي on foot.'],
+                en: ['A polite question opens with excuse me, then where is or how do I get to.', 'Whether something is near takes is there: is there a bank near here?', 'Transport takes by, and walking takes on foot.'],
+            },
+            examples: ['Excuse me, where is the station?', 'Is there a bank near here?', 'I go by metro, not on foot.'],
+            commonMistakes: [
+                { wrong: 'I go by foot.', right: 'I go on foot.', why: { ar: 'المشي دايمًا on foot.', en: 'Walking is always on foot.' } },
+                { wrong: 'Where is station?', right: 'Where is the station?', why: { ar: 'المكان المعروف بياخد the.', en: 'A known place takes the.' } },
+            ],
+            practiceIds: ['a1-u6-l3-e1', 'a1-u6-l3-e3', 'a1-u6-l3-e5'],
+        },
+        {
+            id: 'a1-g-near-places',
+            level: 'A1',
+            title: { ar: 'next to و opposite و between', en: 'next to, opposite, between' },
+            explanation: {
+                ar: ['next to معناها جنب، وopposite معناها قصاد على الناحية التانية.', 'between بتيجي مع حاجتين: between the bank and the shop.', 'at the corner وon the street تعبيرات ثابتة، بتتحفظ زي ما هي.'],
+                en: ['Next to means beside, and opposite means facing across.', 'Between takes two things: between the bank and the shop.', 'At the corner and on the street are fixed phrases, learned as they are.'],
+            },
+            examples: ['The shop is next to the metro.', 'The bank is opposite the station.', 'The cafe is between the bank and the shop.'],
+            commonMistakes: [
+                { wrong: 'The shop is next the metro.', right: 'The shop is next to the metro.', why: { ar: 'next لوحدها ناقصة؛ لازم to.', en: 'Next alone is incomplete; it needs to.' } },
+                { wrong: 'The bank is between the station.', right: 'The bank is between the station and the square.', why: { ar: 'between محتاجة حاجتين.', en: 'Between needs two things.' } },
+            ],
+            practiceIds: ['a1-u6-l2-e2', 'a1-u6-l2-e5', 'a1-u6-l6-e7'],
         },
     ],
 };

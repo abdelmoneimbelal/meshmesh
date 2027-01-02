@@ -147,4 +147,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got the numbers first time, try listening to the whole clip without pausing. That is closer to real life.',
         },
     },
+    {
+        id: 'a1-u6-l4',
+        level: 'A1',
+        unitId: 'a1-u6',
+        order: 4,
+        title: { ar: 'استماع: أسأل عن المحطة', en: 'Listening: asking for the station' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع سؤال عن مكان وتفهمه.', en: 'Hear a question about a place and understand it.' },
+            { ar: 'تلقط اتجاهين في نفس الجملة.', en: 'Catch two directions in one sentence.' },
+            { ar: 'تعرف المكان اللي عندنا بنلف.', en: 'Know the place where the turn happens.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل ده حوار قصير جدًا في الشارع: واحد بيسأل عن المحطة، وواحد تاني بيرد بخطوتين. الخطوتين هما كل حاجة.',
+                'الرد في الشارع بيتقال بسرعة، فمش مطلوب منك تفهم كل كلمة. مطلوب تلقط الفعل والاتجاه: go straight، turn left.',
+                'استنى كلمة at في آخر الرد: هي اللي بتقول لك عند أي مكان هتلف. من غيرها الاتجاه مش كامل.',
+            ],
+            en: [
+                'This clip is a very short street exchange: one person asks for the station, another answers with two steps. The two steps are everything.',
+                'Street answers come fast, so you are not expected to catch every word. You need the verb and the direction: go straight, turn left.',
+                'Wait for at at the end of the answer: it names the place where you turn. Without it the direction is not complete.',
+            ],
+        },
+        examples: [
+            { text: 'Where is the station?', note: { ar: 'السؤال المباشر عن المكان.', en: 'The direct question about a place.' } },
+            { text: 'Go straight.', note: { ar: 'الخطوة الأولى.', en: 'The first step.' } },
+            { text: 'Turn left at the bank.', note: { ar: 'الاتجاه + المكان.', en: 'The direction plus the place.' } },
+        ],
+        exercises: [
+            { id: 'a1-u6-l4-e1', kind: 'listen', prompt: 'What is the person looking for?', audioId: 'a1-lx-04', options: ['The station', 'The bank', 'The square', 'The metro'], answer: 0, explanation: { ar: 'أول جملة: where is the station.', en: 'The first line asks where the station is.' } },
+            { id: 'a1-u6-l4-e2', kind: 'listen', prompt: 'Which way do they go first?', audioId: 'a1-lx-04', options: ['Straight', 'Left', 'Right', 'Back'], answer: 0, explanation: { ar: 'الرد بيبدأ بـgo straight.', en: 'The answer starts with go straight.' } },
+            { id: 'a1-u6-l4-e3', kind: 'listen', prompt: 'Where do they turn left?', audioId: 'a1-lx-04', options: ['At the bank', 'At the station', 'At the square', 'At the corner'], answer: 0, explanation: { ar: 'آخر الرد: turn left at the bank.', en: 'The end of the answer says at the bank.' } },
+            { id: 'a1-u6-l4-e4', kind: 'listen', prompt: 'What comes right after go straight?', audioId: 'a1-lx-04', options: ['Turn left', 'Turn right', 'Take the metro', 'Go back'], answer: 0, explanation: { ar: 'بعدها على طول turn left.', en: 'Turn left follows straight away.' } },
+            { id: 'a1-u6-l4-e5', kind: 'listen', prompt: 'How many steps does the answer give?', audioId: 'a1-lx-04', options: ['Two', 'One', 'Three', 'Four'], answer: 0, explanation: { ar: 'خطوتين: على طول، وبعدها شمال.', en: 'Two: straight, then left.' } },
+            { id: 'a1-u6-l4-e6', kind: 'fill', prompt: 'From the clip: go ___ and then turn left.', accepted: ['straight'], explanation: { ar: 'الكلمة اللي سمعتها: straight.', en: 'The word you heard was straight.' } },
+            { id: 'a1-u6-l4-e7', kind: 'trueFalse', prompt: 'The clip says to turn right.', answer: false, explanation: { ar: 'التسجيل بيقول turn left، مش right.', en: 'The clip says turn left, not right.' } },
+            { id: 'a1-u6-l4-e8', kind: 'order', prompt: 'Put the directions in the order you hear them.', words: ['Go', 'straight', 'and', 'turn', 'left'], answer: 'Go straight and turn left', explanation: { ar: 'نفس ترتيب التسجيل.', en: 'The same order as the clip.' } },
+            { id: 'a1-u6-l4-e9', kind: 'translate', prompt: 'Translate into English: امشي على طول وبعدها خد شمال عند البنك.', source: 'امشي على طول وبعدها خد شمال عند البنك.', accepted: ['Go straight and then turn left at the bank', 'Go straight, then turn left at the bank'], explanation: { ar: 'نفس الرد اللي في التسجيل.', en: 'The same answer as the clip.' } },
+        ],
+        feedback: {
+            ar: 'لو عرفت تجيب الخطوتين من أول مرة، جرّب تسمع من غير ما توقف. الشارع كده بالظبط.',
+            en: 'If you got both steps first time, try listening without pausing. That is the street exactly.',
+        },
+    },
 ];

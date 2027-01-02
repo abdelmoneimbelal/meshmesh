@@ -54,9 +54,10 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "id": "a1-lx-04",
         "level": "A1",
         "lessons": [
-            "a1-u4-l4"
+            "a1-u4-l4",
+            "a1-u6-l4"
         ],
-        "questions": 1,
+        "questions": 6,
         "durationMs": 7680,
         "bytes": 40480,
         "language": "en",
