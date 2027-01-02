@@ -160,6 +160,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "My neighbour is an old man with white hair and glasses. He is short and he walks slowly. He lives in the big house with the green door. He has a small garden with many flowers, and he sits there every morning."
     },
     {
+        "id": "a1-lx-13",
+        "level": "A1",
+        "lessons": [
+            "a1-u12-l4"
+        ],
+        "questions": 6,
+        "durationMs": 24680,
+        "bytes": 129133,
+        "language": "en",
+        "transcript": "Hello. My name is Samir. I live in a small flat in Cairo with my family. I work as a driver, and I start at seven every morning. On Friday I do not work, so I go to the market with my sister and we buy bread and fruit. In the evening I like watching films at home."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [

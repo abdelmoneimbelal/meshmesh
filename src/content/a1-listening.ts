@@ -429,4 +429,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got the hair, glasses and door colour first time, listen without looking at the questions. That is a real description in the street.',
         },
     },
+    {
+        id: 'a1-u12-l4',
+        level: 'A1',
+        unitId: 'a1-u12',
+        order: 4,
+        title: { ar: 'استماع: حكاية سمير', en: 'Listening: Samir’s story' },
+        skill: 'listening',
+        minutes: 15,
+        difficulty: 3,
+        objectives: [
+            { ar: 'تسمع نص كامل وتفهم فكرته.', en: 'Hear a full text and follow its idea.' },
+            { ar: 'تلقط المهنة والمواعيد.', en: 'Catch the job and the times.' },
+            { ar: 'تعرف إيه اللي بيعمله في وقت فاضي.', en: 'Get what he does in his free time.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل ده تلخيص لمستوى كامل: اسم، وسكن، وشغل، ومواعيد، ويوم راحة، ووقت فاضي. كل حاجة اتعلمتها في جملة واحدة.',
+                'اسمعه مرة كاملة من غير ما توقف، وبعدها جاوب. ده أقرب لموقف حقيقي من إنك توقف عند كل كلمة.',
+                'لو فاتتك معلومة، التسجيل بيمشي بالترتيب: الاسم، البيت، الشغل، الجمعة، وبعدين المسا. دور على مكان المعلومة.',
+            ],
+            en: [
+                'This clip is a summary of the whole level: a name, a home, a job, times, a day off, and free time. Everything the level taught, one sentence each.',
+                'Listen once all the way through without stopping, then answer. That is closer to a real moment than stopping at every word.',
+                'If you miss a fact, the clip runs in order: name, home, work, Friday, then evening. Go to the place in the story.',
+            ],
+        },
+        examples: [
+            { text: 'I work as a driver.', note: { ar: 'المهنة.', en: 'The job.' } },
+            { text: 'On Friday I do not work.', note: { ar: 'يوم الراحة.', en: 'The day off.' } },
+            { text: 'I like watching films at home.', note: { ar: 'وقت فاضي.', en: 'Free time.' } },
+        ],
+        exercises: [
+            { id: 'a1-u12-l4-e1', kind: 'listen', prompt: 'What is Samir’s job?', audioId: 'a1-lx-13', options: ['A driver', 'A nurse', 'A teacher', 'A shop assistant'], answer: 0, explanation: { ar: 'قال I work as a driver.', en: 'He says he works as a driver.' } },
+            { id: 'a1-u12-l4-e2', kind: 'listen', prompt: 'Where does Samir live?', audioId: 'a1-lx-13', options: ['In a small flat in Cairo', 'In a big house', 'In Alexandria', 'Near the market'], answer: 0, explanation: { ar: 'a small flat in Cairo.', en: 'A small flat in Cairo.' } },
+            { id: 'a1-u12-l4-e3', kind: 'listen', prompt: 'What time does he start work?', audioId: 'a1-lx-13', options: ['Seven', 'Eight', 'Six', 'Nine'], answer: 0, explanation: { ar: 'I start at seven every morning.', en: 'He starts at seven.' } },
+            { id: 'a1-u12-l4-e4', kind: 'listen', prompt: 'What does he do on Friday?', audioId: 'a1-lx-13', options: ['He goes to the market', 'He works all day', 'He travels', 'He stays at home'], answer: 0, explanation: { ar: 'on Friday … we go to the market.', en: 'On Friday they go to the market.' } },
+            { id: 'a1-u12-l4-e5', kind: 'listen', prompt: 'What do they buy at the market?', audioId: 'a1-lx-13', options: ['Bread and fruit', 'Meat and rice', 'Clothes', 'Tickets'], answer: 0, explanation: { ar: 'we buy bread and fruit.', en: 'Bread and fruit.' } },
+            { id: 'a1-u12-l4-e6', kind: 'listen', prompt: 'What does he like in the evening?', audioId: 'a1-lx-13', options: ['Watching films', 'Reading books', 'Playing football', 'Cooking'], answer: 0, explanation: { ar: 'I like watching films at home.', en: 'He likes watching films.' } },
+            { id: 'a1-u12-l4-e7', kind: 'fill', prompt: 'From the clip: he lives with his ___. (the people)', accepted: ['family'], explanation: { ar: 'with my family.', en: 'With his family.' } },
+            { id: 'a1-u12-l4-e8', kind: 'trueFalse', prompt: 'Samir works on Friday.', answer: false, explanation: { ar: 'قال I do not work on Friday.', en: 'He says he does not work on Friday.' } },
+            { id: 'a1-u12-l4-e9', kind: 'translate', prompt: 'Translate into English: هو بيشتغل سواق وبيبدأ الساعة سبعة.', source: 'هو بيشتغل سواق وبيبدأ الساعة سبعة.', accepted: ['He works as a driver and he starts at seven', 'He is a driver and he starts at seven'], explanation: { ar: 'work as + المهنة، وstarts مع he.', en: 'Work as the job, starts with he.' } },
+        ],
+        feedback: {
+            ar: 'لو فهمت التسجيل ده كامل، يبقى المستوى خلص فعلاً: الاسم والشغل والمواعيد والوقت الفاضي كله في حكاية واحدة.',
+            en: 'If you followed this clip whole, the level is genuinely done: name, job, times and free time in one story.',
+        },
+    },
 ];

@@ -14,6 +14,7 @@ import { A1_U8_LESSONS } from './a1-u8';
 import { A1_U9_LESSONS } from './a1-u9';
 import { A1_U10_LESSONS } from './a1-u10';
 import { A1_U11_LESSONS } from './a1-u11';
+import { A1_U12_LESSONS } from './a1-u12';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -108,8 +109,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'توصف شكل الناس والمكان، وتلاقي حد بوصفه.', en: 'Describe how people and places look, and find someone by description.' },
             lessonIds: A1_U11_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u12',
+            level: 'A1',
+            order: 12,
+            title: { ar: 'مراجعة A1 ومشروع', en: 'A1 review and project' },
+            summary: { ar: 'مراجعة المستوى كله، ومشروع كتابة وكلام عن نفسك.', en: 'Review the whole level, with a writing and speaking project about yourself.' },
+            lessonIds: A1_U12_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS, ...A1_U10_LESSONS, ...A1_U11_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS, ...A1_U10_LESSONS, ...A1_U11_LESSONS, ...A1_U12_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
