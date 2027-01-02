@@ -7,6 +7,7 @@ import { A1_U1_LESSONS } from './a1-u1';
 import { A1_U2_LESSONS } from './a1-u2';
 import { A1_U3_LESSONS } from './a1-u3';
 import { A1_U4_LESSONS } from './a1-u4';
+import { A1_U5_LESSONS } from './a1-u5';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -45,8 +46,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'أيام الأسبوع، والساعة، ويومك في جمل.', en: 'The days, the clock, and your day in sentences.' },
             lessonIds: A1_U4_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u5',
+            level: 'A1',
+            order: 5,
+            title: { ar: 'الشغل والمهن', en: 'Work and jobs' },
+            summary: { ar: 'مهن الناس، وفين بيشتغلوا، وإزاي تسأل حد عن شغله.', en: 'Jobs, where people work, and how to ask about work.' },
+            lessonIds: A1_U5_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -87,6 +96,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-price', level: 'A1', word: 'price', meaning: { ar: 'سعر' }, ipa: '/praɪs/', example: 'What is the price?', category: 'shopping' },
         { id: 'a1-w-order', level: 'A1', word: 'order', meaning: { ar: 'يطلب' }, ipa: '/ˈɔːdə/', example: 'I order tea every morning.', category: 'food' },
         { id: 'a1-w-menu', level: 'A1', word: 'menu', meaning: { ar: 'قائمة الطعام' }, ipa: '/ˈmenjuː/', example: 'Can I see the menu?', category: 'food' },
+        { id: 'a1-w-nurse', level: 'A1', word: 'nurse', meaning: { ar: 'ممرض / ممرضة' }, ipa: '/nɜːs/', example: 'My sister is a nurse.', category: 'work' },
+        { id: 'a1-w-driver', level: 'A1', word: 'driver', meaning: { ar: 'سواق' }, ipa: '/ˈdraɪvə/', example: 'He is a taxi driver.', category: 'work' },
+        { id: 'a1-w-engineer', level: 'A1', word: 'engineer', meaning: { ar: 'مهندس' }, ipa: '/ˌendʒɪˈnɪə/', example: 'My father is an engineer.', category: 'work' },
+        { id: 'a1-w-office', level: 'A1', word: 'office', meaning: { ar: 'مكتب' }, ipa: '/ˈɒfɪs/', example: 'I work in an office.', category: 'work' },
+        { id: 'a1-w-job', level: 'A1', word: 'job', meaning: { ar: 'شغل / وظيفة' }, ipa: '/dʒɒb/', example: 'My job is new.', category: 'work' },
+        { id: 'a1-w-manager', level: 'A1', word: 'manager', meaning: { ar: 'مدير' }, ipa: '/ˈmænɪdʒə/', example: 'The manager is busy.', category: 'work' },
+        { id: 'a1-w-salary', level: 'A1', word: 'salary', meaning: { ar: 'مرتّب' }, ipa: '/ˈsæləri/', example: 'My salary is good.', category: 'work' },
+        { id: 'a1-w-shift', level: 'A1', word: 'shift', meaning: { ar: 'وردية' }, ipa: '/ʃɪft/', example: 'I work the night shift.', category: 'work' },
     ],
     grammar: [
         {
@@ -193,6 +210,51 @@ export const A1: LevelPackage = {
                 { wrong: 'I like read.', right: 'I like reading.', why: { ar: 'بعد like الفعل التاني بياخد ing.', en: 'After like the second verb takes -ing.' } },
             ],
             practiceIds: ['a1-u3-l2-e1', 'a1-u3-l2-e2', 'a1-u3-l2-e4'],
+        },
+        {
+            id: 'a1-g-jobs-articles',
+            level: 'A1',
+            title: { ar: 'a و an مع المهن', en: 'a and an with jobs' },
+            explanation: {
+                ar: ['اسم المهنة في الإنجليزي بيتاخد قبلها a أو an: she is a nurse.', 'a قبل الصوت الساكن، وan قبل الصوت المتحرك: a driver، an engineer.', 'من غير الأداة دي الجملة ناقصة، ومحدش بيقول she is nurse.'],
+                en: ['A job name takes a or an before it: she is a nurse.', 'A before a consonant sound, an before a vowel sound: a driver, an engineer.', 'Without it the sentence is incomplete, and nobody says she is nurse.'],
+            },
+            examples: ['She is a nurse.', 'He is an engineer.', 'I am a driver.'],
+            commonMistakes: [
+                { wrong: 'He is engineer.', right: 'He is an engineer.', why: { ar: 'المهنة المفردة لازم قبلها أداة.', en: 'A single job name needs an article.' } },
+                { wrong: 'She is an nurse.', right: 'She is a nurse.', why: { ar: 'nurse بتبدأ بصوت ساكن فبتاخد a.', en: 'Nurse starts with a consonant sound, so a.' } },
+            ],
+            practiceIds: ['a1-u5-l2-e1', 'a1-u5-l2-e2', 'a1-u5-l2-e3'],
+        },
+        {
+            id: 'a1-g-do-does',
+            level: 'A1',
+            title: { ar: 'الأسئلة: do و does', en: 'Questions: do and does' },
+            explanation: {
+                ar: ['السؤال في المضارع البسيط بيبدأ بـDo أو Does، والفعل بييجي بعدهم في شكله الأصلي.', 'Do مع I وyou وwe وthey، وdoes مع he وshe وit.', 'الفعل بعد does بيرجع من غير s، لأن الـs اتنقلت لـdoes.'],
+                en: ['A present simple question starts with Do or Does, and the verb follows in its plain form.', 'Do with I/you/we/they, does with he/she/it.', 'The verb after does loses its s, because the s has moved onto does.'],
+            },
+            examples: ['Do you work here?', 'Where does she work?', 'Does he work on Friday?'],
+            commonMistakes: [
+                { wrong: 'Does he works here?', right: 'Does he work here?', why: { ar: 'الـs مش بتتكرر بعد does.', en: 'The s does not appear twice.' } },
+                { wrong: 'Do she work here?', right: 'Does she work here?', why: { ar: 'she بتاخد does مش do.', en: 'She takes does, not do.' } },
+            ],
+            practiceIds: ['a1-u5-l3-e1', 'a1-u5-l3-e4', 'a1-u5-l3-e7'],
+        },
+        {
+            id: 'a1-g-work-place',
+            level: 'A1',
+            title: { ar: 'مكان الشغل: in / at / as', en: 'The workplace: in, at, as' },
+            explanation: {
+                ar: ['مكان الشغل بياخد in أو at: in a hospital، in an office، at a factory.', 'لو عايز تقول المهنة نفسها بعد الفعل work، بتستخدم as: I work as a driver.', 'in للمكان اللي جواه، وat للمكان كنقطة أو مكان عام.'],
+                en: ['The workplace takes in or at: in a hospital, in an office, at a factory.', 'For the job itself after the verb work, use as: I work as a driver.', 'In is inside a place, at is a point or a public place.'],
+            },
+            examples: ['I work in an office.', 'She works at a school.', 'He works as a driver.'],
+            commonMistakes: [
+                { wrong: 'I work as an office.', right: 'I work in an office.', why: { ar: 'as للمهنة، وin للمكان.', en: 'As is for the job, in for the place.' } },
+                { wrong: 'He works on a hospital.', right: 'He works in a hospital.', why: { ar: 'on للسطح، والمستشفى مكان بتشتغل جواه.', en: 'On is for a surface; a hospital is a place you work inside.' } },
+            ],
+            practiceIds: ['a1-u5-l2-e5', 'a1-u5-l2-e6', 'a1-u5-l8-e8'],
         },
     ],
 };

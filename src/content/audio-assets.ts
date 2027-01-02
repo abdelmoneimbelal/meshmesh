@@ -87,6 +87,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "The train leaves at seven thirty. Please be at the platform ten minutes early."
     },
     {
+        "id": "a1-lx-07",
+        "level": "A1",
+        "lessons": [
+            "a1-u5-l4"
+        ],
+        "questions": 8,
+        "durationMs": 24640,
+        "bytes": 129315,
+        "language": "en",
+        "transcript": "Hello, my name is Hana. I am a nurse at a small hospital in Cairo. I start work at seven in the morning and finish at three. I work five days a week, and I am free on Friday. My brother is a driver. He works in the city centre."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [

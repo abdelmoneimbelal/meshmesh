@@ -100,4 +100,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'Listening improves with repetition, not speed. Play the same clip again a day later and it will feel easier.',
         },
     },
+    {
+        id: 'a1-u5-l4',
+        level: 'A1',
+        unitId: 'a1-u5',
+        order: 4,
+        title: { ar: 'استماع: حكاية شغل', en: 'Listening: a story about work' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع حد بيوصف شغله وتفهم المهنة والمكان.', en: 'Hear someone describe their job and get the job and the place.' },
+            { ar: 'تلقط الأوقات وعدد أيام الشغل من الكلام.', en: 'Catch the times and the number of work days from speech.' },
+            { ar: 'تفهم كلام عن شغل حد تاني في نفس التسجيل.', en: 'Understand a second person\u2019s job in the same clip.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل هنا حكاية قصيرة: واحدة بتقول اسمها وشغلها وميعادها، وبعدين بتتكلم عن أخوها. الحكاية بتمشي بترتيب، والترتيب نفسه بيساعدك.',
+                'قبل ما تشغّل، اقرا الأسئلة. إنت مش بتحفظ التسجيل، إنت بتدور على معلومة واحدة في المرة.',
+                'الأرقام هي أصعب حاجة في الاستماع: seven و three قريبين في السرعة. ركّز على الكلمة اللي قبل الرقم (start أو finish) عشان تعرف الرقم ده بتاع إيه.',
+            ],
+            en: [
+                'The clip is a short story: a woman gives her name, her job and her hours, then talks about her brother. A story moves in order, and the order helps you.',
+                'Read the questions before you play it. You are not memorising the clip, you are looking for one fact at a time.',
+                'Numbers are the hardest part of listening: seven and three pass quickly. Listen for the word before the number (start or finish) so you know what the number belongs to.',
+            ],
+        },
+        examples: [
+            { text: 'I start work at seven.', note: { ar: 'start + الرقم اللي بتدوّر عليه.', en: 'Start plus the number you need.' } },
+            { text: 'I work five days a week.', note: { ar: 'عدد الأيام بييجي قبل days.', en: 'The number comes before days.' } },
+            { text: 'My brother is a driver.', note: { ar: 'شغل شخص تاني في نفس التسجيل.', en: 'A second person\u2019s job in the same clip.' } },
+        ],
+        exercises: [
+            { id: 'a1-u5-l4-e1', kind: 'listen', prompt: 'What is Hana\u2019s job?', audioId: 'a1-lx-07', options: ['A nurse', 'A driver', 'A manager', 'An engineer'], answer: 0, explanation: { ar: 'قالت I am a nurse في أول التسجيل.', en: 'She says I am a nurse at the start.' } },
+            { id: 'a1-u5-l4-e2', kind: 'listen', prompt: 'Where does Hana work?', audioId: 'a1-lx-07', options: ['In a small hospital', 'In a big office', 'In a school', 'In a shop'], answer: 0, explanation: { ar: 'قالت at a small hospital in Cairo.', en: 'She says at a small hospital in Cairo.' } },
+            { id: 'a1-u5-l4-e3', kind: 'listen', prompt: 'What time does Hana start work?', audioId: 'a1-lx-07', options: ['Seven', 'Three', 'Five', 'Nine'], answer: 0, explanation: { ar: 'I start work at seven in the morning.', en: 'She says she starts at seven in the morning.' } },
+            { id: 'a1-u5-l4-e4', kind: 'listen', prompt: 'What time does Hana finish work?', audioId: 'a1-lx-07', options: ['Three', 'Seven', 'Five', 'Nine'], answer: 0, explanation: { ar: 'وfinish at three — التلاتة بعد الضهر.', en: 'She finishes at three in the afternoon.' } },
+            { id: 'a1-u5-l4-e5', kind: 'listen', prompt: 'How many days a week does Hana work?', audioId: 'a1-lx-07', options: ['Five', 'Six', 'Seven', 'Four'], answer: 0, explanation: { ar: 'I work five days a week.', en: 'She works five days a week.' } },
+            { id: 'a1-u5-l4-e6', kind: 'listen', prompt: 'Which day is Hana free?', audioId: 'a1-lx-07', options: ['Friday', 'Sunday', 'Monday', 'Saturday'], answer: 0, explanation: { ar: 'وقالت I am free on Friday.', en: 'She says she is free on Friday.' } },
+            { id: 'a1-u5-l4-e7', kind: 'listen', prompt: 'What does Hana\u2019s brother do?', audioId: 'a1-lx-07', options: ['He is a driver', 'He is a nurse', 'He is a manager', 'He is a teacher'], answer: 0, explanation: { ar: 'My brother is a driver — الشغل التاني في التسجيل.', en: 'She says her brother is a driver.' } },
+            { id: 'a1-u5-l4-e8', kind: 'listen', prompt: 'Where does Hana\u2019s brother work?', audioId: 'a1-lx-07', options: ['In the city centre', 'In a hospital', 'In an office', 'At a school'], answer: 0, explanation: { ar: 'آخر جملة: he works in the city centre.', en: 'The last line says he works in the city centre.' } },
+            { id: 'a1-u5-l4-e9', kind: 'fill', prompt: 'From the clip: Hana is a ___. (her job)', accepted: ['nurse'], explanation: { ar: 'الكلمة اللي سمعتها: nurse.', en: 'The word you heard was nurse.' } },
+        ],
+        feedback: {
+            ar: 'لو عرفت تجاوب على الأرقام من أول مرة، جرّب تسمع التسجيل كله من غير ما توقف. ده أقرب لحاجة حقيقية.',
+            en: 'If you got the numbers first time, try listening to the whole clip without pausing. That is closer to real life.',
+        },
+    },
 ];
