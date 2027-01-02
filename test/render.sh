@@ -144,13 +144,23 @@ cat > "$DIR/www/seed.js" <<SEEDJS
     for (var c = 0; c < labels.length; c++) {
       if (labels[c].left <= 0) continue;
       var btns = document.querySelectorAll('button');
-      for (var i = 0; i < btns.length; i++) {
+      // A label that matches a button exactly wins over one that merely contains
+      // it, so "تدريب" opens the practice tab instead of wandering into a button
+      // called "تدريب الكلام" on the next screen.
+      var hit = null;
+      for (var i = 0; i < btns.length && !hit; i++) {
         var b = btns[i];
-        if ((b.textContent || '').indexOf(labels[c].text) >= 0 && b.offsetParent !== null) {
-          labels[c].left--;
-          b.click();
-          break;
-        }
+        if (b.offsetParent === null) continue;
+        if ((b.textContent || '').trim() === labels[c].text) hit = b;
+      }
+      for (var j = 0; j < btns.length && !hit; j++) {
+        var b2 = btns[j];
+        if (b2.offsetParent === null) continue;
+        if ((b2.textContent || '').indexOf(labels[c].text) >= 0) hit = b2;
+      }
+      if (hit) {
+        labels[c].left--;
+        hit.click();
       }
     }
     if (pick !== null && !picked) {
