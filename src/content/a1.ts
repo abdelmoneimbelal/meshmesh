@@ -13,6 +13,7 @@ import { A1_U7_LESSONS } from './a1-u7';
 import { A1_U8_LESSONS } from './a1-u8';
 import { A1_U9_LESSONS } from './a1-u9';
 import { A1_U10_LESSONS } from './a1-u10';
+import { A1_U11_LESSONS } from './a1-u11';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -99,8 +100,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'خطط السفر، والتذاكر، والفندق، والمطار.', en: 'Travel plans, tickets, the hotel and the airport.' },
             lessonIds: A1_U10_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u11',
+            level: 'A1',
+            order: 11,
+            title: { ar: 'الوصف: ناس وأماكن', en: 'Describing people and places' },
+            summary: { ar: 'توصف شكل الناس والمكان، وتلاقي حد بوصفه.', en: 'Describe how people and places look, and find someone by description.' },
+            lessonIds: A1_U11_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS, ...A1_U10_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS, ...A1_U10_LESSONS, ...A1_U11_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -189,6 +198,13 @@ export const A1: LevelPackage = {
         { id: 'a1-w-trip', level: 'A1', word: 'trip', meaning: { ar: 'رحلة' }, ipa: '/trɪp/', example: 'The trip is three days.', category: 'travel' },
         { id: 'a1-w-book-room', level: 'A1', word: 'book a room', meaning: { ar: 'يحجز أوضة' }, ipa: '/bʊk ə ruːm/', example: 'I book a room online.', category: 'travel' },
         { id: 'a1-w-arrive', level: 'A1', word: 'arrive', meaning: { ar: 'يوصل' }, ipa: '/əˈraɪv/', example: 'We arrive at nine.', category: 'travel' },
+        { id: 'a1-w-tall', level: 'A1', word: 'tall', meaning: { ar: 'طويل' }, ipa: '/tɔːl/', example: 'My brother is tall.', category: 'description' },
+        { id: 'a1-w-short', level: 'A1', word: 'short', meaning: { ar: 'قصير' }, ipa: '/ʃɔːt/', example: 'The street is short.', category: 'description' },
+        { id: 'a1-w-young', level: 'A1', word: 'young', meaning: { ar: 'صغير في السن' }, ipa: '/jʌŋ/', example: 'She is young.', category: 'description' },
+        { id: 'a1-w-hair', level: 'A1', word: 'hair', meaning: { ar: 'شعر' }, ipa: '/heə/', example: 'Her hair is long.', category: 'description' },
+        { id: 'a1-w-glasses', level: 'A1', word: 'glasses', meaning: { ar: 'نضارة' }, ipa: '/ˈɡlɑːsɪz/', example: 'He wears glasses.', category: 'description' },
+        { id: 'a1-w-quiet', level: 'A1', word: 'quiet', meaning: { ar: 'هادي' }, ipa: '/ˈkwaɪət/', example: 'The street is quiet.', category: 'description' },
+        { id: 'a1-w-noisy', level: 'A1', word: 'noisy', meaning: { ar: 'فيه دوشة' }, ipa: '/ˈnɔɪzi/', example: 'The market is noisy.', category: 'description' },
     ],
     grammar: [
         {
@@ -565,6 +581,51 @@ export const A1: LevelPackage = {
                 { wrong: 'What time is the check-out?', right: 'What time is check-out?', why: { ar: 'check-out في التعبير الثابت من غير the.', en: 'Check-out in the fixed phrase takes no the.' } },
             ],
             practiceIds: ['a1-u10-l7-e1', 'a1-u10-l7-e3', 'a1-u10-l7-e4'],
+        },
+        {
+            id: 'a1-g-adj-order',
+            level: 'A1',
+            title: { ar: 'الصفة قبل الاسم', en: 'The adjective before the noun' },
+            explanation: {
+                ar: ['الصفة في الإنجليزي بتيجي قبل الاسم: a tall man.', 'لو فيه صفتين، الحجم أو السن قبل اللون: a tall young man.', 'الصفة ما بتاخدش s مع الجمع: two tall men.'],
+                en: ['The adjective comes before the noun: a tall man.', 'With two adjectives, size or age comes before colour: a tall young man.', 'The adjective takes no s in the plural: two tall men.'],
+            },
+            examples: ['a quiet street', 'a small green door', 'two tall men'],
+            commonMistakes: [
+                { wrong: 'a man tall', right: 'a tall man', why: { ar: 'الصفة قبل الاسم.', en: 'The adjective comes first.' } },
+                { wrong: 'two talls men', right: 'two tall men', why: { ar: 'الصفة من غير s.', en: 'The adjective takes no s.' } },
+            ],
+            practiceIds: ['a1-u11-l2-e1', 'a1-u11-l2-e2', 'a1-u11-l2-e4'],
+        },
+        {
+            id: 'a1-g-has-wears',
+            level: 'A1',
+            title: { ar: 'has و wears في الوصف', en: 'has and wears in description' },
+            explanation: {
+                ar: ['is للصفة: he is tall.', 'has للجزء: he has short hair.', 'wears للملابس والنضارة: he wears glasses.'],
+                en: ['Is is for the adjective: he is tall.', 'Has is for the part: he has short hair.', 'Wears is for clothes and glasses: he wears glasses.'],
+            },
+            examples: ['He is tall.', 'She has long hair.', 'He wears glasses.'],
+            commonMistakes: [
+                { wrong: 'He have short hair.', right: 'He has short hair.', why: { ar: 'he بتاخد has.', en: 'He takes has.' } },
+                { wrong: 'He is glasses.', right: 'He wears glasses.', why: { ar: 'النضارة بتتلبس مش بتتوصف بـis.', en: 'Glasses are worn, not described with is.' } },
+            ],
+            practiceIds: ['a1-u11-l3-e1', 'a1-u11-l3-e3', 'a1-u11-l3-e4'],
+        },
+        {
+            id: 'a1-g-place-desc',
+            level: 'A1',
+            title: { ar: 'وصف المكان: with و opposite', en: 'Describing a place: with and opposite' },
+            explanation: {
+                ar: ['with للحاجة المميزة: the house with the green door.', 'opposite للموقع القصاد، وnext to للجنب.', 'التأكيد قبل ما تمشي: so, the green door next to the market?'],
+                en: ['With marks the feature: the house with the green door.', 'Opposite is across, and next to is beside.', 'The check before you walk: so, the green door next to the market?'],
+            },
+            examples: ['the house with a green door', 'opposite the bank', 'next to the market'],
+            commonMistakes: [
+                { wrong: 'the house has a green door with', right: 'the house with a green door', why: { ar: 'with بتيجي بعد الاسم مباشرة.', en: 'With follows the noun directly.' } },
+                { wrong: 'next the station', right: 'next to the station', why: { ar: 'next محتاجة to.', en: 'Next needs to.' } },
+            ],
+            practiceIds: ['a1-u11-l8-e1', 'a1-u11-l8-e2', 'a1-u11-l8-e3'],
         },
     ],
 };

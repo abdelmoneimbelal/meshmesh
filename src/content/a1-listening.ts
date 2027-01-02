@@ -382,4 +382,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got the destination and the time first time, listen again without looking. This is practice on a real plan.',
         },
     },
+    {
+        id: 'a1-u11-l4',
+        level: 'A1',
+        unitId: 'a1-u11',
+        order: 4,
+        title: { ar: 'استماع: وصف الجار', en: 'Listening: describing a neighbour' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع وصف شخص وتفهم شكله.', en: 'Hear a description and get how the person looks.' },
+            { ar: 'تلقط لون الباب ومكان البيت.', en: 'Catch the colour of the door and where the house is.' },
+            { ar: 'تعرف إيه اللي بيعمله كل يوم.', en: 'Get what he does every morning.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل ده وصف كامل لجار: شكله، وبيته، وحاجة بيعملها كل يوم. الحكاية بتمشي من الشخص للمكان.',
+                'الصفات بتتكرر: old وshort وwhite وsmall. لما تسمع صفة، استنى الاسم اللي بعدها على طول.',
+                'آخر جملة دايمًا فيها معلومة السؤال الأخير: sits there every morning. اسمع لآخر التسجيل قبل ما تجاوب.',
+            ],
+            en: [
+                'This clip is a full description of a neighbour: how he looks, his house, and what he does each day. The story moves from the person to the place.',
+                'The adjectives repeat: old, short, white, small. When you hear one, wait for the noun right after it.',
+                'The last sentence holds the final question: sits there every morning. Listen to the end before answering.',
+            ],
+        },
+        examples: [
+            { text: 'He has white hair and glasses.', note: { ar: 'وصف الشعر والنضارة.', en: 'Hair and glasses.' } },
+            { text: 'The house with the green door.', note: { ar: 'لون الباب.', en: 'The colour of the door.' } },
+            { text: 'He sits there every morning.', note: { ar: 'آخر معلومة.', en: 'The last fact.' } },
+        ],
+        exercises: [
+            { id: 'a1-u11-l4-e1', kind: 'listen', prompt: 'How old is the neighbour?', audioId: 'a1-lx-12', options: ['Old', 'Young', 'A child', 'The clip does not say'], answer: 0, explanation: { ar: 'قال an old man.', en: 'The clip says an old man.' } },
+            { id: 'a1-u11-l4-e2', kind: 'listen', prompt: 'What colour is his hair?', audioId: 'a1-lx-12', options: ['White', 'Black', 'Brown', 'Grey'], answer: 0, explanation: { ar: 'white hair.', en: 'The clip says white hair.' } },
+            { id: 'a1-u11-l4-e3', kind: 'listen', prompt: 'What does he wear?', audioId: 'a1-lx-12', options: ['Glasses', 'A hat', 'A coat', 'Nothing'], answer: 0, explanation: { ar: 'with white hair and glasses.', en: 'He has glasses.' } },
+            { id: 'a1-u11-l4-e4', kind: 'listen', prompt: 'What colour is his door?', audioId: 'a1-lx-12', options: ['Green', 'Blue', 'Brown', 'White'], answer: 0, explanation: { ar: 'the house with the green door.', en: 'The green door.' } },
+            { id: 'a1-u11-l4-e5', kind: 'listen', prompt: 'What is in his garden?', audioId: 'a1-lx-12', options: ['Many flowers', 'A car', 'A small tree only', 'Nothing'], answer: 0, explanation: { ar: 'a small garden with many flowers.', en: 'Many flowers.' } },
+            { id: 'a1-u11-l4-e6', kind: 'listen', prompt: 'What does he do every morning?', audioId: 'a1-lx-12', options: ['He sits in the garden', 'He walks to the market', 'He reads a book', 'He works'], answer: 0, explanation: { ar: 'he sits there every morning.', en: 'He sits there every morning.' } },
+            { id: 'a1-u11-l4-e7', kind: 'fill', prompt: 'From the clip: he is ___ and walks slowly. (the adjective for height)', accepted: ['short'], explanation: { ar: 'الكلمة اللي سمعتها: short.', en: 'The word you heard was short.' } },
+            { id: 'a1-u11-l4-e8', kind: 'trueFalse', prompt: 'The neighbour walks quickly.', answer: false, explanation: { ar: 'قال walks slowly.', en: 'The clip says walks slowly.' } },
+            { id: 'a1-u11-l4-e9', kind: 'translate', prompt: 'Translate into English: جاري راجل عجوز عنده نضارة.', source: 'جاري راجل عجوز عنده نضارة.', accepted: ['My neighbour is an old man with glasses', 'My neighbour is an old man and he has glasses'], explanation: { ar: 'with glasses في آخر الوصف.', en: 'With glasses at the end.' } },
+        ],
+        feedback: {
+            ar: 'لو جبت الشعر والنضارة ولون الباب من أول مرة، جرّب تسمع من غير ما تبص على الأسئلة. ده وصف حقيقي في الشارع.',
+            en: 'If you got the hair, glasses and door colour first time, listen without looking at the questions. That is a real description in the street.',
+        },
+    },
 ];

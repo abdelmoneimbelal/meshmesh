@@ -148,6 +148,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "We are going to Alexandria next Friday. The bus leaves at eight in the morning from the station. I have two tickets. We need a small bag and our passports. The journey is about three hours, so we arrive before lunch."
     },
     {
+        "id": "a1-lx-12",
+        "level": "A1",
+        "lessons": [
+            "a1-u11-l4"
+        ],
+        "questions": 6,
+        "durationMs": 22720,
+        "bytes": 118386,
+        "language": "en",
+        "transcript": "My neighbour is an old man with white hair and glasses. He is short and he walks slowly. He lives in the big house with the green door. He has a small garden with many flowers, and he sits there every morning."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [
