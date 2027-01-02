@@ -44,6 +44,9 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             { id: 'a1-u3-l4-e4', kind: 'listen', prompt: 'When is the shop closed?', audioId: 'a1-lx-02', options: ['Sunday', 'Friday', 'Saturday', 'Monday'], answer: 0, explanation: { ar: 'آخر جملة: closed on Sunday.', en: 'The last sentence says closed on Sunday.' } },
             { id: 'a1-u3-l4-e5', kind: 'listen', prompt: 'Where does the brother live?', audioId: 'a1-lx-03', options: ['In Cairo', 'In Alexandria', 'In London', 'In the city centre'], answer: 0, explanation: { ar: 'قال "lives in Cairo".', en: 'The clip says he lives in Cairo.' } },
             { id: 'a1-u3-l4-e6', kind: 'fill', prompt: 'From the first clip: they want two ___.', accepted: ['coffees'], explanation: { ar: 'الكلمة اللي سمعتها: coffees.', en: 'The word you heard was coffees.' } },
+            { id: 'a1-u3-l4-e7', kind: 'listen', prompt: 'Listen: where are they?', audioId: 'a1-lx-01', options: ['At a cafe', 'At a station', 'At a school', 'At home'], answer: 0, explanation: { ar: 'التسجيل بيقول I am at the cafe.', en: 'The clip says "I am at the cafe".' } },
+            { id: 'a1-u3-l4-e8', kind: 'listen', prompt: 'Listen: what time does the shop open?', audioId: 'a1-lx-02', options: ['Nine', 'Six', 'Ten', 'Seven'], answer: 0, explanation: { ar: 'المقطع بيقول opens at nine.', en: 'The clip says it opens at nine.' } },
+            { id: 'a1-u3-l4-e9', kind: 'listen', prompt: 'Listen: which day is the shop closed?', audioId: 'a1-lx-02', options: ['Sunday', 'Friday', 'Monday', 'Saturday'], answer: 0, explanation: { ar: 'It is closed on Sunday — يوم الأحد.', en: 'The clip says closed on Sunday.' } },
         ],
         feedback: {
             ar: 'لو عرفت تجاوب من أول مرة، جرّب في المرة الجاية تسمع من غير ما تقرا السؤال الأول. ده اللي بيحصل في الحياة.',
