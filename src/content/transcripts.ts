@@ -18,6 +18,7 @@ export const TRANSCRIPTS: Record<string, string> = {
     'a1-lx-08': 'Hello. How much is this bag? It is two hundred pounds. Do you have it in black? Yes, we have black and brown. I take the black one. Do you pay in cash or by card? Cash, please. Here is your change.',
     'a1-lx-09': 'Good morning. What is the problem? I have a bad headache and my back hurts. How long have you had it? Two days. Do you have a temperature? No, but I am very tired. Take this medicine twice a day, and come back on Thursday.',
     'a1-lx-10': 'In my free time I play football with my friends. We play every Friday in the square near my house. My sister does not like football. She likes reading and music, and she plays the piano at home. On Saturday we watch a film together.',
+    'a1-lx-11': 'We are going to Alexandria next Friday. The bus leaves at eight in the morning from the station. I have two tickets. We need a small bag and our passports. The journey is about three hours, so we arrive before lunch.',
     'a2-lx-01': 'Last Friday I went to the market with my brother. We bought bread, cheese and two kilos of tomatoes.',
     'a2-lx-02': 'The train to Alexandria leaves at six fifteen from platform two. It arrives at nine, so the journey is about three hours.',
     'a2-lx-03': 'I paid forty pounds for the shirt, but the receipt says thirty. I think the shop made a mistake.',

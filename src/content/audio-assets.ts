@@ -136,6 +136,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "In my free time I play football with my friends. We play every Friday in the square near my house. My sister does not like football. She likes reading and music, and she plays the piano at home. On Saturday we watch a film together."
     },
     {
+        "id": "a1-lx-11",
+        "level": "A1",
+        "lessons": [
+            "a1-u10-l4"
+        ],
+        "questions": 6,
+        "durationMs": 19400,
+        "bytes": 101806,
+        "language": "en",
+        "transcript": "We are going to Alexandria next Friday. The bus leaves at eight in the morning from the station. I have two tickets. We need a small bag and our passports. The journey is about three hours, so we arrive before lunch."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [

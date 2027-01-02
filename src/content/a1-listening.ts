@@ -335,4 +335,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got the sport and the instrument first time, listen again without looking. This clip is closer to a story than a test.',
         },
     },
+    {
+        id: 'a1-u10-l4',
+        level: 'A1',
+        unitId: 'a1-u10',
+        order: 4,
+        title: { ar: 'استماع: خطة سفر', en: 'Listening: a travel plan' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع خطة سفر وتفهم الوجهة واليوم.', en: 'Hear a travel plan and get the destination and the day.' },
+            { ar: 'تلقط ميعاد القيام ومدة الرحلة.', en: 'Catch the departure time and the length of the journey.' },
+            { ar: 'تعرف إيه اللي محتاجين ياخدوه.', en: 'Get what they need to take.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل ده خطة سفر كاملة: رايحين فين، إمتى، إزاي، ومحتاجين إيه. كل جملة معلومة.',
+                'الوقت والمدة بيتقالوا بأرقام: at eight، three hours. ركّز على الكلمة اللي قبل الرقم عشان تعرف الرقم بتاع إيه.',
+                'آخر جملة بتقول الوصول: arrive before lunch. لو سمعتها، تعرف إن الرحلة بتخلص قبل الضهر.',
+            ],
+            en: [
+                'This clip is a complete travel plan: where, when, how, and what they need. One fact per sentence.',
+                'The time and the length are numbers: at eight, three hours. Listen for the word before the number so you know what it belongs to.',
+                'The last sentence gives the arrival: before lunch. That tells you the trip ends before noon.',
+            ],
+        },
+        examples: [
+            { text: 'We are going to Alexandria next Friday.', note: { ar: 'الوجهة واليوم.', en: 'The destination and the day.' } },
+            { text: 'The bus leaves at eight.', note: { ar: 'ميعاد القيام.', en: 'The departure time.' } },
+            { text: 'We arrive before lunch.', note: { ar: 'الوصول.', en: 'The arrival.' } },
+        ],
+        exercises: [
+            { id: 'a1-u10-l4-e1', kind: 'listen', prompt: 'Where are they going?', audioId: 'a1-lx-11', options: ['Alexandria', 'Cairo', 'Aswan', 'The sea'], answer: 0, explanation: { ar: 'قال to Alexandria next Friday.', en: 'The clip says to Alexandria.' } },
+            { id: 'a1-u10-l4-e2', kind: 'listen', prompt: 'Which day are they travelling?', audioId: 'a1-lx-11', options: ['Friday', 'Saturday', 'Sunday', 'Monday'], answer: 0, explanation: { ar: 'next Friday.', en: 'Next Friday.' } },
+            { id: 'a1-u10-l4-e3', kind: 'listen', prompt: 'What time does the bus leave?', audioId: 'a1-lx-11', options: ['Eight in the morning', 'Nine in the morning', 'Eight in the evening', 'Ten in the morning'], answer: 0, explanation: { ar: 'at eight in the morning.', en: 'At eight in the morning.' } },
+            { id: 'a1-u10-l4-e4', kind: 'listen', prompt: 'How long is the journey?', audioId: 'a1-lx-11', options: ['About three hours', 'About two hours', 'About four hours', 'About one hour'], answer: 0, explanation: { ar: 'about three hours.', en: 'About three hours.' } },
+            { id: 'a1-u10-l4-e5', kind: 'listen', prompt: 'What do they need to take?', audioId: 'a1-lx-11', options: ['A small bag and their passports', 'Two big bags', 'Only tickets', 'A coat and a book'], answer: 0, explanation: { ar: 'a small bag and our passports.', en: 'A small bag and their passports.' } },
+            { id: 'a1-u10-l4-e6', kind: 'listen', prompt: 'How many tickets do they have?', audioId: 'a1-lx-11', options: ['Two', 'One', 'Three', 'Four'], answer: 0, explanation: { ar: 'I have two tickets.', en: 'They have two tickets.' } },
+            { id: 'a1-u10-l4-e7', kind: 'fill', prompt: 'From the clip: the bus leaves from the ___. (the place)', accepted: ['station'], explanation: { ar: 'الكلمة اللي سمعتها: station.', en: 'The word you heard was station.' } },
+            { id: 'a1-u10-l4-e8', kind: 'trueFalse', prompt: 'They arrive before lunch.', answer: true, explanation: { ar: 'آخر جملة: arrive before lunch.', en: 'The last line says before lunch.' } },
+            { id: 'a1-u10-l4-e9', kind: 'translate', prompt: 'Translate into English: الباص بيقوم تمانية الصبح.', source: 'الباص بيقوم تمانية الصبح.', accepted: ['The bus leaves at eight in the morning', 'The bus leaves at 8 in the morning'], explanation: { ar: 'leaves at + الوقت.', en: 'Leaves at plus the time.' } },
+        ],
+        feedback: {
+            ar: 'لو جبت الوجهة والميعاد من أول مرة، جرّب تسمع تاني وإنت مش بتبص. ده تمرين على خطة حقيقية.',
+            en: 'If you got the destination and the time first time, listen again without looking. This is practice on a real plan.',
+        },
+    },
 ];

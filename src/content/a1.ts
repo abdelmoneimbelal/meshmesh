@@ -12,6 +12,7 @@ import { A1_U6_LESSONS } from './a1-u6';
 import { A1_U7_LESSONS } from './a1-u7';
 import { A1_U8_LESSONS } from './a1-u8';
 import { A1_U9_LESSONS } from './a1-u9';
+import { A1_U10_LESSONS } from './a1-u10';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -90,8 +91,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'تقول بتحب إيه، وتلعب كورة وجيتار، وتتكلم عن وقتك الفاضي.', en: 'Say what you like, play a sport or an instrument, and talk about your free time.' },
             lessonIds: A1_U9_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u10',
+            level: 'A1',
+            order: 10,
+            title: { ar: 'السفر البسيط', en: 'Simple travel' },
+            summary: { ar: 'خطط السفر، والتذاكر، والفندق، والمطار.', en: 'Travel plans, tickets, the hotel and the airport.' },
+            lessonIds: A1_U10_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS, ...A1_U10_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -172,6 +181,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-guitar', level: 'A1', word: 'guitar', meaning: { ar: 'جيتار' }, ipa: '/ɡɪˈtɑː/', example: 'He plays the guitar.', category: 'free time' },
         { id: 'a1-w-weekend', level: 'A1', word: 'weekend', meaning: { ar: 'آخر الأسبوع' }, ipa: '/ˌwiːkˈend/', example: 'The weekend is short.', category: 'free time' },
         { id: 'a1-w-together', level: 'A1', word: 'together', meaning: { ar: 'مع بعض' }, ipa: '/təˈɡeðə/', example: 'We study together.', category: 'free time' },
+        { id: 'a1-w-travel', level: 'A1', word: 'travel', meaning: { ar: 'يسافر / سفر' }, ipa: '/ˈtrævl/', example: 'I like travel.', category: 'travel' },
+        { id: 'a1-w-plane', level: 'A1', word: 'plane', meaning: { ar: 'طيارة' }, ipa: '/pleɪn/', example: 'The plane is late.', category: 'travel' },
+        { id: 'a1-w-hotel', level: 'A1', word: 'hotel', meaning: { ar: 'فندق' }, ipa: '/həʊˈtel/', example: 'The hotel is near the sea.', category: 'travel' },
+        { id: 'a1-w-passport', level: 'A1', word: 'passport', meaning: { ar: 'جواز سفر' }, ipa: '/ˈpɑːspɔːt/', example: 'Where is my passport?', category: 'travel' },
+        { id: 'a1-w-luggage', level: 'A1', word: 'luggage', meaning: { ar: 'شنط السفر' }, ipa: '/ˈlʌɡɪdʒ/', example: 'My luggage is small.', category: 'travel' },
+        { id: 'a1-w-trip', level: 'A1', word: 'trip', meaning: { ar: 'رحلة' }, ipa: '/trɪp/', example: 'The trip is three days.', category: 'travel' },
+        { id: 'a1-w-book-room', level: 'A1', word: 'book a room', meaning: { ar: 'يحجز أوضة' }, ipa: '/bʊk ə ruːm/', example: 'I book a room online.', category: 'travel' },
+        { id: 'a1-w-arrive', level: 'A1', word: 'arrive', meaning: { ar: 'يوصل' }, ipa: '/əˈraɪv/', example: 'We arrive at nine.', category: 'travel' },
     ],
     grammar: [
         {
@@ -503,6 +520,51 @@ export const A1: LevelPackage = {
                 { wrong: 'Let’s to watch a film.', right: 'Let’s watch a film.', why: { ar: 'مفيش to بعد let’s.', en: 'No to after let’s.' } },
             ],
             practiceIds: ['a1-u9-l7-e3', 'a1-u9-l7-e4', 'a1-u9-l8-e1'],
+        },
+        {
+            id: 'a1-g-going-to',
+            level: 'A1',
+            title: { ar: 'الخطط: going to', en: 'Plans: going to' },
+            explanation: {
+                ar: ['الخطة بتتقال بـbe + going to + الفعل: I am going to travel.', 'be بتتغير مع الضمير: am مع I، is مع he وshe، are مع we وyou وthey.', 'النفي: am not going to، والسؤال بيبدأ بـbe.'],
+                en: ['A plan takes be plus going to plus the verb: I am going to travel.', 'Be changes with the subject: am with I, is with he and she, are with we, you, they.', 'The negative is am not going to, and the question starts with be.'],
+            },
+            examples: ['I am going to travel on Friday.', 'We are going to stay in a hotel.', 'Are you going to take the bus?'],
+            commonMistakes: [
+                { wrong: 'I am going travel.', right: 'I am going to travel.', why: { ar: 'to جزء من الصيغة.', en: 'To is part of the form.' } },
+                { wrong: 'We is going to stay.', right: 'We are going to stay.', why: { ar: 'we بتاخد are.', en: 'We takes are.' } },
+            ],
+            practiceIds: ['a1-u10-l2-e1', 'a1-u10-l2-e2', 'a1-u10-l2-e5'],
+        },
+        {
+            id: 'a1-g-timetables',
+            level: 'A1',
+            title: { ar: 'مواعيد المواصلات', en: 'Transport timetables' },
+            explanation: {
+                ar: ['مواعيد المواصلات بتتقال في المضارع البسيط: the bus leaves at eight.', 'المواصلة بتاخد by، والمشي on foot.', 'الرحلة من مكان لمكان: from ... to، والوصول بـat.'],
+                en: ['Transport times use the present simple: the bus leaves at eight.', 'Transport takes by, and walking takes on foot.', 'A trip runs from one place to another with from and to, and arrival takes at.'],
+            },
+            examples: ['The train arrives at nine.', 'We travel by plane.', 'From the station to the hotel.'],
+            commonMistakes: [
+                { wrong: 'The bus leave at eight.', right: 'The bus leaves at eight.', why: { ar: 'bus مفرد فالفعل بياخد s.', en: 'The bus is singular, so the verb takes s.' } },
+                { wrong: 'We travel in plane.', right: 'We travel by plane.', why: { ar: 'المواصلة بتاخد by.', en: 'Transport takes by.' } },
+            ],
+            practiceIds: ['a1-u10-l3-e1', 'a1-u10-l3-e2', 'a1-u10-l3-e5'],
+        },
+        {
+            id: 'a1-g-hotel-checkin',
+            level: 'A1',
+            title: { ar: 'تسجيل الدخول في الفندق', en: 'Checking in at a hotel' },
+            explanation: {
+                ar: ['الافتتاحية: I have a booking + الاسم.', 'الأسئلة: is breakfast included، what time is check-out.', 'كلمة booking بتوصل الاستقبال للاسم على طول.'],
+                en: ['The opening is I have a booking plus the name.', 'The questions are is breakfast included, and what time is check-out.', 'The word booking sends reception straight to your name.'],
+            },
+            examples: ['I have a booking.', 'Is breakfast included?', 'What time is check-out?'],
+            commonMistakes: [
+                { wrong: 'I have booking.', right: 'I have a booking.', why: { ar: 'booking مفردة فبتاخد a.', en: 'A single booking takes a.' } },
+                { wrong: 'What time is the check-out?', right: 'What time is check-out?', why: { ar: 'check-out في التعبير الثابت من غير the.', en: 'Check-out in the fixed phrase takes no the.' } },
+            ],
+            practiceIds: ['a1-u10-l7-e1', 'a1-u10-l7-e3', 'a1-u10-l7-e4'],
         },
     ],
 };
