@@ -112,6 +112,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "Hello. How much is this bag? It is two hundred pounds. Do you have it in black? Yes, we have black and brown. I take the black one. Do you pay in cash or by card? Cash, please. Here is your change."
     },
     {
+        "id": "a1-lx-09",
+        "level": "A1",
+        "lessons": [
+            "a1-u8-l4"
+        ],
+        "questions": 6,
+        "durationMs": 23200,
+        "bytes": 121571,
+        "language": "en",
+        "transcript": "Good morning. What is the problem? I have a bad headache and my back hurts. How long have you had it? Two days. Do you have a temperature? No, but I am very tired. Take this medicine twice a day, and come back on Thursday."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [

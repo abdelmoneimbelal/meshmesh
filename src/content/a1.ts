@@ -10,6 +10,7 @@ import { A1_U4_LESSONS } from './a1-u4';
 import { A1_U5_LESSONS } from './a1-u5';
 import { A1_U6_LESSONS } from './a1-u6';
 import { A1_U7_LESSONS } from './a1-u7';
+import { A1_U8_LESSONS } from './a1-u8';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -72,8 +73,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'تسأل عن السعر والمقاس واللون، وتدفع وتاخد الباقي.', en: 'Ask about price, size and colour, then pay and take the change.' },
             lessonIds: A1_U7_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u8',
+            level: 'A1',
+            order: 8,
+            title: { ar: 'الصحة والجسم', en: 'Health and the body' },
+            summary: { ar: 'تقول إيه اللي وجعانك، وتاخد نصيحة، وتشتري دوا.', en: 'Say what hurts, take advice, and buy medicine.' },
+            lessonIds: A1_U8_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -138,6 +147,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-bag', level: 'A1', word: 'bag', meaning: { ar: 'شنطة' }, ipa: '/bæɡ/', example: 'Can I have a bag?', category: 'shopping' },
         { id: 'a1-w-cash', level: 'A1', word: 'cash', meaning: { ar: 'كاش' }, ipa: '/kæʃ/', example: 'I pay in cash.', category: 'shopping' },
         { id: 'a1-w-change', level: 'A1', word: 'change', meaning: { ar: 'الباقي' }, ipa: '/tʃeɪndʒ/', example: 'Here is your change.', category: 'shopping' },
+        { id: 'a1-w-head', level: 'A1', word: 'head', meaning: { ar: 'راس' }, ipa: '/hed/', example: 'My head hurts.', category: 'health' },
+        { id: 'a1-w-hand', level: 'A1', word: 'hand', meaning: { ar: 'إيد' }, ipa: '/hænd/', example: 'Wash your hands.', category: 'health' },
+        { id: 'a1-w-back', level: 'A1', word: 'back', meaning: { ar: 'ضهر' }, ipa: '/bæk/', example: 'My back is bad today.', category: 'health' },
+        { id: 'a1-w-ill', level: 'A1', word: 'ill', meaning: { ar: 'مريض' }, ipa: '/ɪl/', example: 'I am ill today.', category: 'health' },
+        { id: 'a1-w-medicine', level: 'A1', word: 'medicine', meaning: { ar: 'دوا' }, ipa: '/ˈmedsn/', example: 'Take this medicine.', category: 'health' },
+        { id: 'a1-w-hospital', level: 'A1', word: 'hospital', meaning: { ar: 'مستشفى' }, ipa: '/ˈhɒspɪtl/', example: 'He is in hospital.', category: 'health' },
+        { id: 'a1-w-tired', level: 'A1', word: 'tired', meaning: { ar: 'تعبان' }, ipa: '/ˈtaɪəd/', example: 'I am very tired.', category: 'health' },
+        { id: 'a1-w-pain', level: 'A1', word: 'pain', meaning: { ar: 'وجع' }, ipa: '/peɪn/', example: 'I have a pain here.', category: 'health' },
     ],
     grammar: [
         {
@@ -379,6 +396,51 @@ export const A1: LevelPackage = {
                 { wrong: 'I want have a bag.', right: 'Can I have a bag?', why: { ar: 'الصيغة can I have مش want have.', en: 'The form is can I have, not want have.' } },
             ],
             practiceIds: ['a1-u7-l3-e1', 'a1-u7-l3-e5', 'a1-u7-l8-e4'],
+        },
+        {
+            id: 'a1-g-symptoms',
+            level: 'A1',
+            title: { ar: 'الشكوى: have a و hurts', en: 'Complaints: have a and hurts' },
+            explanation: {
+                ar: ['الشكوى ليها شكلين: I have a headache، أو my head hurts.', 'مع have بنقول a قبل الشكوى، ومع hurts الجزء هو الفاعل.', 'مع الأجزاء الجمع الفعل بيبقى hurt من غير s: my eyes hurt.'],
+                en: ['A complaint has two shapes: I have a headache, or my head hurts.', 'With have we use a before the complaint; with hurts the body part is the subject.', 'With plural parts the verb is hurt without an s: my eyes hurt.'],
+            },
+            examples: ['I have a bad headache.', 'My back hurts.', 'My eyes hurt.'],
+            commonMistakes: [
+                { wrong: 'I have headache.', right: 'I have a headache.', why: { ar: 'الشكوى المفردة بتاخد a.', en: 'A single complaint takes a.' } },
+                { wrong: 'My back hurt.', right: 'My back hurts.', why: { ar: 'back مفرد فالفعل بياخد s.', en: 'Back is singular, so the verb takes s.' } },
+            ],
+            practiceIds: ['a1-u8-l2-e1', 'a1-u8-l2-e2', 'a1-u8-l2-e5'],
+        },
+        {
+            id: 'a1-g-should',
+            level: 'A1',
+            title: { ar: 'النصيحة: should', en: 'Advice: should' },
+            explanation: {
+                ar: ['النصيحة بتتقال بـshould + الفعل الأصلي: you should rest.', 'النفي shouldn’t: you shouldn’t work today.', 'should ما بتتغيرش مع الضمائر، والفعل بعدها من غير to.'],
+                en: ['Advice is should plus the plain verb: you should rest.', 'The negative is shouldn’t: you shouldn’t work today.', 'Should never changes with the subject, and the verb after it takes no to.'],
+            },
+            examples: ['You should rest.', 'You shouldn’t drive.', 'She should see a doctor.'],
+            commonMistakes: [
+                { wrong: 'You should to rest.', right: 'You should rest.', why: { ar: 'مفيش to بعد should.', en: 'No to after should.' } },
+                { wrong: 'She shoulds rest.', right: 'She should rest.', why: { ar: 'should ثابتة مع كل الضمائر.', en: 'Should does not change with the subject.' } },
+            ],
+            practiceIds: ['a1-u8-l3-e1', 'a1-u8-l3-e2', 'a1-u8-l3-e5'],
+        },
+        {
+            id: 'a1-g-since-for',
+            level: 'A1',
+            title: { ar: 'المدة: since و for', en: 'Duration: since and for' },
+            explanation: {
+                ar: ['since بتيجي مع نقطة البداية: since yesterday، since Monday.', 'for بتيجي مع طول المدة: for two days، for a week.', 'في الكلام العادي عن الوجع، الاتنين بيتفهموا، والمهم إنك تقول المدة.'],
+                en: ['Since takes the starting point: since yesterday, since Monday.', 'For takes the length: for two days, for a week.', 'In ordinary talk about an ache both are understood, and what matters is that you say the duration.'],
+            },
+            examples: ['My back hurts since yesterday.', 'I have a cough for three days.', 'I have had it for a week.'],
+            commonMistakes: [
+                { wrong: 'since two days', right: 'for two days', why: { ar: 'طول المدة بياخد for.', en: 'A length takes for.' } },
+                { wrong: 'for yesterday', right: 'since yesterday', why: { ar: 'نقطة البداية بتاخد since.', en: 'A starting point takes since.' } },
+            ],
+            practiceIds: ['a1-u8-l6-e4', 'a1-u8-l6-e6', 'a1-u8-l7-e2'],
         },
     ],
 };

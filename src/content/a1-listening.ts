@@ -241,4 +241,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got the price and the payment first time, listen again without looking at the questions. That is what a shop is like.',
         },
     },
+    {
+        id: 'a1-u8-l4',
+        level: 'A1',
+        unitId: 'a1-u8',
+        order: 4,
+        title: { ar: 'استماع: عند الدكتور', en: 'Listening: at the doctor' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع شكوى وتفهم إيه اللي وجعان الشخص.', en: 'Hear a complaint and get what hurts.' },
+            { ar: 'تلقط المدة من الكلام.', en: 'Catch how long it has lasted.' },
+            { ar: 'تفهم النصيحة والجرعة.', en: 'Understand the advice and the dose.' },
+        ],
+        explanation: {
+            ar: [
+                'الحوار ده زيارة قصيرة للدكتور: سؤال، شكوى، سؤال عن المدة، نصيحة، وميعاد رجوع. خمس خطوات.',
+                'الشكوى بتتقال مرتين في الحوار: صداع وضهر. لو سمعت واحدة بس، رجّع التسجيل مرة تانية قبل ما تجاوب.',
+                'الجرعة بتتقال بأرقام ومرات: twice a day. الرقم اللي بعد take هو اللي بيتسأل عنه.',
+            ],
+            en: [
+                'This dialogue is a short doctor visit: a question, a complaint, a question about duration, advice, and a return date. Five steps.',
+                'The complaint appears twice: a headache and the back. If you caught only one, replay before answering.',
+                'The dose is said with numbers and counts: twice a day. The number after take is the one the questions ask about.',
+            ],
+        },
+        examples: [
+            { text: 'What is the problem?', note: { ar: 'أول سؤال في الحوار.', en: 'The first question of the dialogue.' } },
+            { text: 'Two days.', note: { ar: 'مدة الشكوى.', en: 'How long it has lasted.' } },
+            { text: 'Take this medicine twice a day.', note: { ar: 'النصيحة والجرعة.', en: 'The advice and the dose.' } },
+        ],
+        exercises: [
+            { id: 'a1-u8-l4-e1', kind: 'listen', prompt: 'What is the first complaint in the dialogue?', audioId: 'a1-lx-09', options: ['A headache', 'A cough', 'A temperature', 'A pain in the hand'], answer: 0, explanation: { ar: 'قال I have a bad headache.', en: 'The patient says a bad headache.' } },
+            { id: 'a1-u8-l4-e2', kind: 'listen', prompt: 'Which other part of the body hurts?', audioId: 'a1-lx-09', options: ['The back', 'The hand', 'The head', 'The eyes'], answer: 0, explanation: { ar: 'وmy back hurts.', en: 'The back hurts too.' } },
+            { id: 'a1-u8-l4-e3', kind: 'listen', prompt: 'How long has the patient had it?', audioId: 'a1-lx-09', options: ['Two days', 'Two weeks', 'One day', 'Four days'], answer: 0, explanation: { ar: 'الرد: two days.', en: 'The answer is two days.' } },
+            { id: 'a1-u8-l4-e4', kind: 'listen', prompt: 'Does the patient have a temperature?', audioId: 'a1-lx-09', options: ['No', 'Yes', 'Only at night', 'The doctor does not ask'], answer: 0, explanation: { ar: 'الرد: no, but I am very tired.', en: 'The answer is no, but very tired.' } },
+            { id: 'a1-u8-l4-e5', kind: 'listen', prompt: 'How many times a day is the medicine?', audioId: 'a1-lx-09', options: ['Twice', 'Once', 'Three times', 'Four times'], answer: 0, explanation: { ar: 'take this medicine twice a day.', en: 'Twice a day.' } },
+            { id: 'a1-u8-l4-e6', kind: 'listen', prompt: 'When does the patient come back?', audioId: 'a1-lx-09', options: ['On Thursday', 'On Tuesday', 'Tomorrow', 'In a month'], answer: 0, explanation: { ar: 'come back on Thursday.', en: 'The doctor says come back on Thursday.' } },
+            { id: 'a1-u8-l4-e7', kind: 'fill', prompt: 'From the dialogue: I have a bad ___. (what hurts first)', accepted: ['headache'], explanation: { ar: 'الكلمة اللي سمعتها: headache.', en: 'The word you heard was headache.' } },
+            { id: 'a1-u8-l4-e8', kind: 'trueFalse', prompt: 'The patient says they are very tired.', answer: true, explanation: { ar: 'قال I am very tired.', en: 'The patient says they are very tired.' } },
+            { id: 'a1-u8-l4-e9', kind: 'translate', prompt: 'Translate into English: هو عنده صداع من امبارح.', source: 'هو عنده صداع من امبارح.', accepted: ['He has a headache since yesterday', 'He has had a headache since yesterday'], explanation: { ar: 'has مع he، وsince مع نقطة البداية.', en: 'Has with he, since with the starting point.' } },
+        ],
+        feedback: {
+            ar: 'لو جبت الشكوتين من أول مرة، جرّب تسمع من غير ما توقف. الدكتور كمان مش بيوقف.',
+            en: 'If you got both complaints first time, try listening without pausing. A doctor does not pause either.',
+        },
+    },
 ];
