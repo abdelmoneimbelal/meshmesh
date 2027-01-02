@@ -91,6 +91,9 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             { id: 'a1-u4-l4-e4', kind: 'listen', prompt: 'What time does the train leave?', audioId: 'a1-lx-06', options: ['Seven thirty', 'Seven fifteen', 'Eight thirty', 'Six thirty'], answer: 0, explanation: { ar: 'قال "at seven thirty".', en: 'The clip says seven thirty.' } },
             { id: 'a1-u4-l4-e5', kind: 'listen', prompt: 'How early should you be at the platform?', audioId: 'a1-lx-06', options: ['Ten minutes', 'Five minutes', 'Twenty minutes', 'Thirty minutes'], answer: 0, explanation: { ar: 'قال "ten minutes early".', en: 'The clip says ten minutes early.' } },
             { id: 'a1-u4-l4-e6', kind: 'fill', prompt: 'From the last clip: the train leaves at seven ___.', accepted: ['thirty'], explanation: { ar: 'الكلمة اللي سمعتها: thirty.', en: 'The word you heard was thirty.' } },
+            { id: 'a1-u4-l4-e7', kind: 'listen', prompt: 'Listen: what time does the train leave?', audioId: 'a1-lx-06', options: ['Seven thirty', 'Seven thirteen', 'Six thirty', 'Eight thirty'], answer: 0, explanation: { ar: 'المقطع بيقول seven thirty.', en: 'The clip says seven thirty.' } },
+            { id: 'a1-u4-l4-e8', kind: 'listen', prompt: 'Listen: how early should you be at the platform?', audioId: 'a1-lx-06', options: ['Ten minutes', 'Two minutes', 'Twenty minutes', 'One hour'], answer: 0, explanation: { ar: 'ten minutes early.', en: 'The clip says ten minutes early.' } },
+            { id: 'a1-u4-l4-e9', kind: 'listen', prompt: 'Listen: which classes does the speaker have today?', audioId: 'a1-lx-05', options: ['English, Arabic and maths', 'English and maths', 'Arabic and science', 'One class only'], answer: 0, explanation: { ar: 'المقطع بيعدّ التلاتة: English, Arabic, maths.', en: 'The clip lists English, Arabic and maths.' } },
         ],
         feedback: {
             ar: 'الاستماع بيتحسن بالتكرار مش بالسرعة. اسمع نفس التسجيل تاني بعد يوم، هتلاقيه أسهل.',
