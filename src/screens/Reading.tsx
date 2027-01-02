@@ -11,6 +11,7 @@ import { PASSAGES } from '../content/readings';
 import type { Passage } from '../content/readings';
 import type { Cefr } from '../content/types';
 import { Button, Card, Chip, Note, Screen } from '../ds/ui';
+import { SpeakButton } from '../ds/speak';
 import { t } from '../i18n';
 import { lastReading, loadPractice, recordReading, savePractice } from '../store/practice';
 import { earnedNow } from '../rewards/celebrate';
@@ -82,6 +83,10 @@ export function Reading(props: { onBack: () => void }) {
                 </Card>
 
                 <Card>
+                    <div className="m-spread" style={{ marginBottom: 8 }}>
+                        <p className="m-tiny">{t('النص كامل', 'The whole passage')}</p>
+                        <SpeakButton text={passage.paragraphs.join(' ')} />
+                    </div>
                     {passage.paragraphs.map((para, i) => (
                         <p
                             key={i}

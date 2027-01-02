@@ -457,6 +457,13 @@ check "a pronunciation clip plays from an m4a file" "$d" 'audio/pron-'
 check "the pronunciation player is on the page" "$d" 'm-player-time'
 checknot "the pronunciation clip is not zero length" "$d" '0:00 / 0:00'
 
+echo "== reading text aloud goes through the platform, not the browser"
+d=$(dom "theme=light&lang=ar&profile=1&click=%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%7C%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85")
+check "the speech row is probed on the device" "$d" 'قراءة النص بصوت'
+check "a browser says there is no engine instead of pretending" "$d" 'مفيش محرك نطق'
+checknot "a browser offers no read-aloud control it cannot honour" "$d" 'اقرا بصوت'
+checknot "the old dead wording is gone" "$d" 'مفيش قراءة صوتية للنص على الجهاز ده'
+
 echo "== long pages scroll, the sheet is bounded and closes, back walks history"
 d=$(dom "theme=light&lang=ar&profile=1&probe=scrollsheet" 12000)
 pj=$(printf '%s' "$d" | sed -n 's/.*id="probe-out">\([^<]*\)<.*/\1/p' | head -1 | sed 's/&quot;/"/g; s/&amp;/\&/g')

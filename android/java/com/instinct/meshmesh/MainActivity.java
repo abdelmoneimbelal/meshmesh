@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     private int pendingMinute = 30;
 
     private WebView web;
+    private Tts tts;
     private long lastRootBack = 0L;
     private ValueCallback<Uri[]> fileCallback;
     private byte[] pendingSave;
@@ -66,6 +67,8 @@ public class MainActivity extends Activity {
         // decides where they land. No storage permission is involved.
         web.addJavascriptInterface(new BackupBridge(), "MeshmeshFiles");
         web.addJavascriptInterface(new ReminderBridge(), "MeshmeshReminder");
+        tts = new Tts(this);
+        web.addJavascriptInterface(new TtsBridge(), "MeshmeshTts");
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -207,6 +210,29 @@ public class MainActivity extends Activity {
         return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
+    /** The page reads text aloud through the platform engine, one run per language. */
+    private class TtsBridge {
+        @JavascriptInterface
+        public String status() {
+            return tts != null ? tts.status() : "{}";
+        }
+
+        @JavascriptInterface
+        public boolean speak(String text, String language) {
+            return tts != null && tts.speak(text, language);
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            if (tts != null) tts.stop();
+        }
+
+        @JavascriptInterface
+        public void openSettings() {
+            if (tts != null) tts.openSettings();
+        }
+    }
+
     /** The page's view of the reminder: real state, including the system's answer. */
     private String reminderStatus() {
         boolean allowed = notificationsAllowed();
@@ -297,6 +323,18 @@ public class MainActivity extends Activity {
      * front closes first, then one screen at a time, and the app only leaves
      * from the home screen, where a second press within two seconds exits.
      */
+    @Override
+    protected void onPause() {
+        if (tts != null) tts.stop();
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
+    }
+
     @Override
     public void onBackPressed() {
         if (web == null) {

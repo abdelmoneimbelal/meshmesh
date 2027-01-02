@@ -6,6 +6,7 @@ import React, { useMemo, useState } from 'react';
 import { CONTENT } from '../content';
 import type { Cefr, VocabularyEntry } from '../content/types';
 import { Button, Card, Chip, Dialog, Note, Screen } from '../ds/ui';
+import { SpeakButton } from '../ds/speak';
 import { PronButton } from '../ds/pron';
 import { t } from '../i18n';
 import { categoriesOf, levelsOf, searchWords } from '../store/vocab';
@@ -134,7 +135,10 @@ export function Vocabulary(props: { onBack: () => void }) {
                         </div>
                         <p className="m-body">{open.meaning.ar}</p>
                         <p className="m-small">{t('في جملة', 'In a sentence')}</p>
-                        <p className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{open.example}</p>
+                        <div className="m-spread">
+                            <p className="m-body" dir="ltr" style={{ textAlign: 'start' }}>{open.example}</p>
+                            <SpeakButton text={`${open.word}. ${open.example}`} />
+                        </div>
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                             <Chip>{open.level}</Chip>
                             <Chip>{open.category}</Chip>

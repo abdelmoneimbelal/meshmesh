@@ -21,6 +21,8 @@ export type Env = {
     mediaDevices?: { getUserMedia?: unknown } | undefined;
     mediaRecorder?: unknown;
     speechSynthesis?: unknown;
+    /** The Android engine's own report, or null when there is no shell. */
+    nativeTts?: { engine: boolean; ready: boolean; arabic: boolean; english: boolean } | null;
     speechRecognition?: unknown;
     audio?: unknown;
 };
@@ -61,13 +63,30 @@ export function probe(env: Env): Capability[] {
         });
     }
 
-    out.push({
-        key: 'tts',
-        state: env.speechSynthesis ? 'available' : 'unsupported',
-        detail: env.speechSynthesis
-            ? { ar: 'النظام يقدر يقرا نص بصوت، حسب الأصوات المثبتة.', en: 'The system can read text aloud, depending on the installed voices.' }
-            : { ar: 'مفيش قراءة صوتية للنص على الجهاز ده.', en: 'No text to speech in this webview.' },
-    });
+    // Reading aloud goes through the Android engine, not the browser: the WebView
+    // has no speechSynthesis. The row reports what the engine itself said.
+    const tts = env.nativeTts;
+    if (tts && tts.engine && tts.ready) {
+        out.push(
+            tts.arabic
+                ? {
+                      key: 'tts',
+                      state: 'available',
+                      detail: { ar: 'النظام بيقرا العربي والإنجليزي بصوت، وكل جملة بلغتها.', en: 'The system reads Arabic and English aloud, each in its own language.' },
+                  }
+                : {
+                      key: 'tts',
+                      state: 'blocked',
+                      detail: { ar: 'محرك النطق موجود بس مفيش صوت عربي متثبت، فالنص العربي مش هيتقرا.', en: 'The engine is there but no Arabic voice is installed, so Arabic text cannot be read.' },
+                  }
+        );
+    } else {
+        out.push({
+            key: 'tts',
+            state: 'unsupported',
+            detail: { ar: 'مفيش محرك نطق على الجهاز ده، فمفيش قراءة صوتية للنص.', en: 'No text-to-speech engine on this device, so text cannot be read aloud.' },
+        });
+    }
 
     out.push({
         key: 'recognition',
@@ -88,6 +107,16 @@ export function readEnv(): Env {
         mediaDevices: (nav?.mediaDevices as Env['mediaDevices']) || undefined,
         mediaRecorder: w.MediaRecorder,
         speechSynthesis: w.speechSynthesis,
+        nativeTts: (() => {
+            const b = (w as { MeshmeshTts?: { status(): string } }).MeshmeshTts;
+            if (!b) return null;
+            try {
+                const raw = JSON.parse(b.status() || '{}') as { engine?: boolean; ready?: boolean; arabic?: boolean; english?: boolean };
+                return { engine: raw.engine === true, ready: raw.ready === true, arabic: raw.arabic === true, english: raw.english === true };
+            } catch {
+                return { engine: false, ready: false, arabic: false, english: false };
+            }
+        })(),
         speechRecognition: w.SpeechRecognition || w.webkitSpeechRecognition,
         audio: w.Audio,
     };

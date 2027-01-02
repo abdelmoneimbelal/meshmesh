@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Mascot } from '../brand/mascot';
 import { BidiText, Button, Card, Chip, Dialog, Empty, Note, Ring, Screen } from '../ds/ui';
+import { SpeakButton } from '../ds/speak';
 import { CONTENT } from '../content';
 import { Player } from '../ds/player';
 import type { Lesson } from '../content/types';
@@ -104,7 +105,10 @@ export function Learn() {
                         {open.objectives.map((o, i) => (
                             <p key={i} className="m-body">· {t(o.ar, o.en)}</p>
                         ))}
-                        <p className="m-tiny" style={{ marginTop: 6 }}>{t('الشرح', 'Explanation')}</p>
+                        <div className="m-spread" style={{ marginTop: 6 }}>
+                            <p className="m-tiny">{t('الشرح', 'Explanation')}</p>
+                            <SpeakButton text={t(open.explanation.ar.join(' '), open.explanation.en.join(' '))} />
+                        </div>
                         {open.explanation.ar.map((para, i) => (
                             <BidiText key={i} className="m-body" text={t(para, open.explanation.en[i] || para)} />
                         ))}
