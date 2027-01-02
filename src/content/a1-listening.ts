@@ -288,4 +288,51 @@ export const A1_LISTENING_LESSONS: Lesson[] = [
             en: 'If you got both complaints first time, try listening without pausing. A doctor does not pause either.',
         },
     },
+    {
+        id: 'a1-u9-l4',
+        level: 'A1',
+        unitId: 'a1-u9',
+        order: 4,
+        title: { ar: 'استماع: وقت فاضي', en: 'Listening: free time' },
+        skill: 'listening',
+        minutes: 14,
+        difficulty: 2,
+        objectives: [
+            { ar: 'تسمع حد بيوصف هوايته وتفهمها.', en: 'Hear someone describe a hobby and get it.' },
+            { ar: 'تلقط اليوم والآلة من الكلام.', en: 'Catch the day and the instrument from speech.' },
+            { ar: 'تعرف هواية حد تاني في نفس التسجيل.', en: 'Get a second person’s hobby in the same clip.' },
+        ],
+        explanation: {
+            ar: [
+                'التسجيل ده واحد بيتكلم عن وقته الفاضي: بيلعب إيه، إمتى، وأخته بتحب إيه. الحكاية بتمشي بالترتيب.',
+                'الأفعال اللي بتتكرر: play وlike. لما تسمع play، استنى الرياضة أو الآلة اللي بعدها.',
+                'السؤال الأخير دايمًا بيكون عن حاجة في الآخر: فيلم مع مين، أو إمتى. اسمع لآخر التسجيل قبل ما تجاوب.',
+            ],
+            en: [
+                'This clip is one person on their free time: what they play, when, and what their sister likes. The story moves in order.',
+                'The verbs that repeat are play and like. When you hear play, wait for the sport or the instrument after it.',
+                'The last question is always about something at the end: a film with whom, or when. Listen to the end before answering.',
+            ],
+        },
+        examples: [
+            { text: 'I play football with my friends.', note: { ar: 'رياضة من غير the.', en: 'A sport with no the.' } },
+            { text: 'She plays the piano.', note: { ar: 'آلة بـthe.', en: 'An instrument with the.' } },
+            { text: 'We watch a film together.', note: { ar: 'آخر التسجيل.', en: 'The end of the clip.' } },
+        ],
+        exercises: [
+            { id: 'a1-u9-l4-e1', kind: 'listen', prompt: 'What does the speaker play?', audioId: 'a1-lx-10', options: ['Football', 'Tennis', 'The guitar', 'The piano'], answer: 0, explanation: { ar: 'قال I play football.', en: 'The speaker says football.' } },
+            { id: 'a1-u9-l4-e2', kind: 'listen', prompt: 'When do they play?', audioId: 'a1-lx-10', options: ['Every Friday', 'Every Saturday', 'Every Sunday', 'Every Monday'], answer: 0, explanation: { ar: 'We play every Friday.', en: 'The clip says every Friday.' } },
+            { id: 'a1-u9-l4-e3', kind: 'listen', prompt: 'Where do they play?', audioId: 'a1-lx-10', options: ['In the square near the house', 'At school', 'In a club', 'In the park'], answer: 0, explanation: { ar: 'in the square near my house.', en: 'The square near the house.' } },
+            { id: 'a1-u9-l4-e4', kind: 'listen', prompt: 'What does the sister like?', audioId: 'a1-lx-10', options: ['Reading and music', 'Football', 'Films only', 'Nothing'], answer: 0, explanation: { ar: 'قالت likes reading and music.', en: 'She likes reading and music.' } },
+            { id: 'a1-u9-l4-e5', kind: 'listen', prompt: 'Which instrument does the sister play?', audioId: 'a1-lx-10', options: ['The piano', 'The guitar', 'The drums', 'No instrument'], answer: 0, explanation: { ar: 'plays the piano at home.', en: 'She plays the piano at home.' } },
+            { id: 'a1-u9-l4-e6', kind: 'listen', prompt: 'What do they do on Saturday?', audioId: 'a1-lx-10', options: ['They watch a film', 'They play football', 'They read books', 'They play music'], answer: 0, explanation: { ar: 'On Saturday we watch a film.', en: 'On Saturday they watch a film.' } },
+            { id: 'a1-u9-l4-e7', kind: 'fill', prompt: 'From the clip: they play every ___. (the day)', accepted: ['Friday'], explanation: { ar: 'الكلمة اللي سمعتها: Friday.', en: 'The word you heard was Friday.' } },
+            { id: 'a1-u9-l4-e8', kind: 'trueFalse', prompt: 'The sister likes football.', answer: false, explanation: { ar: 'قالت she does not like football.', en: 'The clip says she does not like football.' } },
+            { id: 'a1-u9-l4-e9', kind: 'translate', prompt: 'Translate into English: بلعب كورة كل جمعة.', source: 'بلعب كورة كل جمعة.', accepted: ['I play football every Friday', 'I play football every Friday.'], explanation: { ar: 'play football + every Friday.', en: 'Play football, every Friday.' } },
+        ],
+        feedback: {
+            ar: 'لو جبت الرياضة والآلة من أول مرة، جرّب تسمع تاني وإنت مش بتبص. التسجيل ده أقرب لحكاية من امتحان.',
+            en: 'If you got the sport and the instrument first time, listen again without looking. This clip is closer to a story than a test.',
+        },
+    },
 ];

@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { Avatar } from '../brand/mascot';
-import { Button, Card, Chip, Footer, Note, Screen } from '../ds/ui';
+import { Button, Card, Chip, Dialog, Footer, Note, Screen } from '../ds/ui';
 import { formatDate, t } from '../i18n';
 import { AVATARS, GOALS, NAME_MAX, PURPOSES, SKILLS, validName } from '../store/profile';
 import type { Cefr, Profile as ProfileModel, Purpose, Skill } from '../store/profile';
 import type { Route } from '../nav/tabbar';
 import type { Attempt } from '../store/attempts';
+import { exportBackup } from '../store/backup';
+import { saveBackupFile } from '../store/backup-file';
+import { resetAccount, RESET_WORD } from '../store/reset';
+import { APP_VERSION } from './Settings';
 
 const PURPOSE_LABEL: Record<Purpose, [string, string]> = {
     work: ['الشغل', 'Work'],
@@ -33,6 +37,9 @@ export function Profile(props: {
 }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState<ProfileModel>(props.profile);
+    const [wipe, setWipe] = useState(false);
+    const [word, setWord] = useState('');
+    const [backupMade, setBackupMade] = useState(false);
     const p = editing ? draft : props.profile;
     const nameOk = validName(draft.displayName);
     const measured = props.lastAttempt ? props.lastAttempt.result.level : null;
@@ -185,7 +192,104 @@ export function Profile(props: {
                             <Button block variant="quiet" onClick={() => props.onGo('settings')}>{t('افتح الإعدادات', 'Open settings')}</Button>
                         </div>
                     </Card>
+                    <Card>
+                        <div className="m-spread" style={{ marginBottom: 8 }}>
+                            <h3 className="m-head" style={{ color: 'var(--m-danger)' }}>{t('ابدأ من الأول', 'Start over')}</h3>
+                        </div>
+                        <p className="m-small">
+                            {t(
+                                'ده بيمسح كل حاجة على الموبايل ويرجّعك لأول التطبيق. مفيش رجوع بعد التأكيد.',
+                                'This wipes everything on this phone and takes you back to the first run. There is no undo after you confirm.',
+                            )}
+                        </p>
+                        <div className="m-stack" style={{ marginTop: 12 }}>
+                            <button
+                                type="button"
+                                className="m-btn m-btn-block"
+                                style={{ color: 'var(--m-danger)', border: '1px solid var(--m-danger)', background: 'var(--m-danger-soft)' }}
+                                onClick={() => {
+                                    setWord('');
+                                    setBackupMade(false);
+                                    setWipe(true);
+                                }}
+                            >
+                                {t('امسح حسابي وأبدأ من الأول', 'Reset my account')}
+                            </button>
+                        </div>
+                    </Card>
                     <Note>{t('كل ده متخزن على الموبايل بس. مفيش حساب ولا إيميل ولا سيرفر.', 'All of this lives on this phone. No account, no email, no server.')}</Note>
+                    <Dialog
+                        open={wipe}
+                        title={t('تبدأ من الأول؟', 'Start over?')}
+                        onClose={() => setWipe(false)}
+                        actions={
+                            <>
+                                <Button variant="quiet" onClick={() => setWipe(false)}>{t('إلغاء', 'Cancel')}</Button>
+                                <button
+                                    type="button"
+                                    className="m-btn"
+                                    disabled={word.trim() !== RESET_WORD}
+                                    style={{
+                                        color: word.trim() === RESET_WORD ? 'var(--m-on-brand)' : 'var(--m-muted)',
+                                        background: word.trim() === RESET_WORD ? 'var(--m-danger)' : 'var(--m-surface-2)',
+                                        border: '1px solid var(--m-danger)',
+                                    }}
+                                    onClick={() => {
+                                        const out = resetAccount(word);
+                                        if (!out.ok) return;
+                                        setWipe(false);
+                                        window.location.hash = '';
+                                        window.location.reload();
+                                    }}
+                                >
+                                    {t('امسح كل حاجة', 'Erase everything')}
+                                </button>
+                            </>
+                        }
+                    >
+                        <p className="m-body" style={{ marginBottom: 8 }}>{t('هيضيع:', 'You will lose:')}</p>
+                        <ul className="m-small" style={{ margin: '0 0 12px', paddingInlineStart: 18 }}>
+                            <li>{t('الدروس اللي خلصتها والتقدم كله', 'Lessons finished and all progress')}</li>
+                            <li>{t('السلسلة والنقط والإنجازات', 'Streak, XP and achievements')}</li>
+                            <li>{t('المراجعة والكلمات الصعبة', 'Review history and difficult words')}</li>
+                            <li>{t('القواعد والتدريب والكلام والوقت', 'Grammar, practice, speaking and time')}</li>
+                            <li>{t('اختبارات المستوى ومحاولاتك', 'Placement tests and attempts')}</li>
+                        </ul>
+                        <p className="m-body" style={{ marginBottom: 8 }}>{t('مش هيضيع:', 'You will keep:')}</p>
+                        <ul className="m-small" style={{ margin: '0 0 12px', paddingInlineStart: 18 }}>
+                            <li>{t('أي نسخة احتياطية نزّلتها بنفسك (ملف على الموبايل)', 'Any backup you downloaded yourself (a file on the phone)')}</li>
+                            <li>{t('التطبيق نفسه، زي ما هو', 'The app itself, unchanged')}</li>
+                        </ul>
+                        <p className="m-small" style={{ marginBottom: 10 }}>
+                            {t(
+                                'لو عايز ترجع للبيانات دي بعدين، نزّل نسخة احتياطية دلوقتي. بعد المسح مفيش حاجة ترجعها غير النسخة دي.',
+                                'If you might want this data later, download a backup now. After the wipe nothing can bring it back except that file.',
+                            )}
+                        </p>
+                        <div className="m-stack" style={{ marginBottom: 14 }}>
+                            <Button
+                                block
+                                variant="quiet"
+                                onClick={() => {
+                                    const out = exportBackup(new Date(), APP_VERSION);
+                                    saveBackupFile(out.json, out.createdAt);
+                                    setBackupMade(true);
+                                }}
+                            >
+                                {backupMade ? t('نزّلت النسخة ✔', 'Backup downloaded ✔') : t('نزّل نسخة احتياطية الأول', 'Download a backup first')}
+                            </Button>
+                        </div>
+                        <p className="m-small" style={{ marginBottom: 6 }}>
+                            {t(`اكتب «${RESET_WORD}» عشان تأكد إنك قاصد.`, `Type “${RESET_WORD}” to confirm you mean it.`)}
+                        </p>
+                        <input
+                            className="m-input"
+                            value={word}
+                            onChange={(e) => setWord(e.target.value)}
+                            aria-label={t('كلمة التأكيد', 'Confirmation word')}
+                            autoComplete="off"
+                        />
+                    </Dialog>
                 </>
             )}
         </Screen>

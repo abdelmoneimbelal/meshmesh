@@ -11,6 +11,7 @@ import { A1_U5_LESSONS } from './a1-u5';
 import { A1_U6_LESSONS } from './a1-u6';
 import { A1_U7_LESSONS } from './a1-u7';
 import { A1_U8_LESSONS } from './a1-u8';
+import { A1_U9_LESSONS } from './a1-u9';
 
 export const A1: LevelPackage = {
     version: 3,
@@ -81,8 +82,16 @@ export const A1: LevelPackage = {
             summary: { ar: 'تقول إيه اللي وجعانك، وتاخد نصيحة، وتشتري دوا.', en: 'Say what hurts, take advice, and buy medicine.' },
             lessonIds: A1_U8_LESSONS.map((l) => l.id),
         },
+        {
+            id: 'a1-u9',
+            level: 'A1',
+            order: 9,
+            title: { ar: 'الهوايات والوقت الفاضي', en: 'Hobbies and free time' },
+            summary: { ar: 'تقول بتحب إيه، وتلعب كورة وجيتار، وتتكلم عن وقتك الفاضي.', en: 'Say what you like, play a sport or an instrument, and talk about your free time.' },
+            lessonIds: A1_U9_LESSONS.map((l) => l.id),
+        },
     ],
-    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS],
+    lessons: [...A1_U1_LESSONS, ...A1_U2_LESSONS, ...A1_U3_LESSONS, ...A1_U4_LESSONS, ...A1_U5_LESSONS, ...A1_U6_LESSONS, ...A1_U7_LESSONS, ...A1_U8_LESSONS, ...A1_U9_LESSONS],
     vocabulary: [
         { id: 'a1-w-name', level: 'A1', word: 'name', meaning: { ar: 'اسم' }, ipa: '/neɪm/', example: 'My name is Omar.', category: 'introductions' },
         { id: 'a1-w-hello', level: 'A1', word: 'hello', meaning: { ar: 'أهلاً / سلام' }, ipa: '/həˈləʊ/', example: 'Hello, I am Sara.', category: 'greetings' },
@@ -155,6 +164,14 @@ export const A1: LevelPackage = {
         { id: 'a1-w-hospital', level: 'A1', word: 'hospital', meaning: { ar: 'مستشفى' }, ipa: '/ˈhɒspɪtl/', example: 'He is in hospital.', category: 'health' },
         { id: 'a1-w-tired', level: 'A1', word: 'tired', meaning: { ar: 'تعبان' }, ipa: '/ˈtaɪəd/', example: 'I am very tired.', category: 'health' },
         { id: 'a1-w-pain', level: 'A1', word: 'pain', meaning: { ar: 'وجع' }, ipa: '/peɪn/', example: 'I have a pain here.', category: 'health' },
+        { id: 'a1-w-hobby', level: 'A1', word: 'hobby', meaning: { ar: 'هواية' }, ipa: '/ˈhɒbi/', example: 'My hobby is reading.', category: 'free time' },
+        { id: 'a1-w-football', level: 'A1', word: 'football', meaning: { ar: 'كورة قدم' }, ipa: '/ˈfʊtbɔːl/', example: 'We play football on Friday.', category: 'free time' },
+        { id: 'a1-w-music', level: 'A1', word: 'music', meaning: { ar: 'موسيقى' }, ipa: '/ˈmjuːzɪk/', example: 'I like music.', category: 'free time' },
+        { id: 'a1-w-film', level: 'A1', word: 'film', meaning: { ar: 'فيلم' }, ipa: '/fɪlm/', example: 'We watch a film at home.', category: 'free time' },
+        { id: 'a1-w-book', level: 'A1', word: 'book', meaning: { ar: 'كتاب' }, ipa: '/bʊk/', example: 'This book is good.', category: 'free time' },
+        { id: 'a1-w-guitar', level: 'A1', word: 'guitar', meaning: { ar: 'جيتار' }, ipa: '/ɡɪˈtɑː/', example: 'He plays the guitar.', category: 'free time' },
+        { id: 'a1-w-weekend', level: 'A1', word: 'weekend', meaning: { ar: 'آخر الأسبوع' }, ipa: '/ˌwiːkˈend/', example: 'The weekend is short.', category: 'free time' },
+        { id: 'a1-w-together', level: 'A1', word: 'together', meaning: { ar: 'مع بعض' }, ipa: '/təˈɡeðə/', example: 'We study together.', category: 'free time' },
     ],
     grammar: [
         {
@@ -441,6 +458,51 @@ export const A1: LevelPackage = {
                 { wrong: 'for yesterday', right: 'since yesterday', why: { ar: 'نقطة البداية بتاخد since.', en: 'A starting point takes since.' } },
             ],
             practiceIds: ['a1-u8-l6-e4', 'a1-u8-l6-e6', 'a1-u8-l7-e2'],
+        },
+        {
+            id: 'a1-g-like-ing',
+            level: 'A1',
+            title: { ar: 'like + الفعل بـing', en: 'like plus the -ing verb' },
+            explanation: {
+                ar: ['لما بتحب فعل، الفعل التاني بياخد ing: I like reading.', 'لما بتحب اسم، الاسم بيفضل زي ما هو: I like music.', 'النفي don’t like، ومع he وshe بيبقى doesn’t like.'],
+                en: ['When you like an action, the second verb takes -ing: I like reading.', 'When you like a thing, the noun stays as it is: I like music.', 'The negative is don’t like, and with he or she it is doesn’t like.'],
+            },
+            examples: ['I like reading.', 'I like music.', 'She doesn’t like football.'],
+            commonMistakes: [
+                { wrong: 'I like read.', right: 'I like reading.', why: { ar: 'بعد like الفعل بياخد ing.', en: 'After like the verb takes -ing.' } },
+                { wrong: 'She don’t like music.', right: 'She doesn’t like music.', why: { ar: 'مع she بنقول doesn’t.', en: 'With she the negative is doesn’t.' } },
+            ],
+            practiceIds: ['a1-u9-l2-e1', 'a1-u9-l2-e2', 'a1-u9-l2-e5'],
+        },
+        {
+            id: 'a1-g-play-sport',
+            level: 'A1',
+            title: { ar: 'play مع الرياضة والآلة', en: 'play with sports and instruments' },
+            explanation: {
+                ar: ['الرياضة بتاخد play من غير the: play football.', 'الآلة الموسيقية بتاخد play the: play the guitar.', 'فيه أفعال تانية: go swimming، وdo exercise.'],
+                en: ['A sport takes play with no the: play football.', 'An instrument takes play the: play the guitar.', 'Other hobbies take other verbs: go swimming, do exercise.'],
+            },
+            examples: ['We play football.', 'She plays the guitar.', 'I go swimming in summer.'],
+            commonMistakes: [
+                { wrong: 'I play the football.', right: 'I play football.', why: { ar: 'الرياضة من غير the.', en: 'A sport takes no the.' } },
+                { wrong: 'He plays guitar.', right: 'He plays the guitar.', why: { ar: 'الآلة بتاخد the.', en: 'An instrument takes the.' } },
+            ],
+            practiceIds: ['a1-u9-l3-e1', 'a1-u9-l3-e2', 'a1-u9-l3-e6'],
+        },
+        {
+            id: 'a1-g-suggest',
+            level: 'A1',
+            title: { ar: 'الاقتراح: do you want وlet’s', en: 'Suggestions: do you want and let’s' },
+            explanation: {
+                ar: ['الاقتراح بيبقى do you want to + الفعل: do you want to play on Friday?', 'أو let’s + الفعل: let’s watch a film.', 'الرد بالقبول: yes, let’s، أو بالرفض بلطف: sorry, I can’t.'],
+                en: ['A suggestion is do you want to plus the verb: do you want to play on Friday.', 'Or let’s plus the verb: let’s watch a film.', 'The answer is yes, let’s, or a gentle no: sorry, I can’t.'],
+            },
+            examples: ['Do you want to play on Friday?', 'Let’s watch a film.', 'Sorry, I can’t.'],
+            commonMistakes: [
+                { wrong: 'Do you want play?', right: 'Do you want to play?', why: { ar: 'want to + الفعل.', en: 'Want takes to before the verb.' } },
+                { wrong: 'Let’s to watch a film.', right: 'Let’s watch a film.', why: { ar: 'مفيش to بعد let’s.', en: 'No to after let’s.' } },
+            ],
+            practiceIds: ['a1-u9-l7-e3', 'a1-u9-l7-e4', 'a1-u9-l8-e1'],
         },
     ],
 };

@@ -124,6 +124,18 @@ export const AUDIO_ASSETS: AudioAsset[] = [
         "transcript": "Good morning. What is the problem? I have a bad headache and my back hurts. How long have you had it? Two days. Do you have a temperature? No, but I am very tired. Take this medicine twice a day, and come back on Thursday."
     },
     {
+        "id": "a1-lx-10",
+        "level": "A1",
+        "lessons": [
+            "a1-u9-l4"
+        ],
+        "questions": 6,
+        "durationMs": 19280,
+        "bytes": 101250,
+        "language": "en",
+        "transcript": "In my free time I play football with my friends. We play every Friday in the square near my house. My sister does not like football. She likes reading and music, and she plays the piano at home. On Saturday we watch a film together."
+    },
+    {
         "id": "a1-u2-lx-01",
         "level": "A1",
         "lessons": [
